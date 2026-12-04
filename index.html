@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Barrique Coffee - Auditoria & EUDR</title>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&display=swap" rel="stylesheet">
+<style>
+body{font-family:Arial,sans-serif;margin:0;background:#f7f5f2;color:#222;padding-bottom:85px}
+header{background:#3b2314;color:#fff;padding:12px 18px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+.logo-svg{height:50px;width:auto}
+/* Offline-Font-Stack: Nimmt Caveat wenn online, sonst Systemschrift */
+.font-handwriting { font-family: 'Caveat', 'Segoe Script', 'Brush Script MT', 'Comic Sans MS', cursive; }
+.wrap{max-width:980px;margin:16px auto;padding:0 12px}
+.card{background:#fff;border-radius:10px;padding:16px;margin-bottom:14px;border:1px solid #e0dcd5}
+h2{margin:0 0 12px;font-size:1.05rem;color:#3b2314;border-bottom:2px solid #c88a36;padding-bottom:5px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(195px,1fr));gap:10px}
+label{display:block;font-size:.78rem;font-weight:600;margin-bottom:3px;color:#666}
+input,select,textarea{width:100%;padding:7px;border:1px solid #ccc;border-radius:6px;box-sizing:border-box;font-size:.9rem}
+.btn{background:#3b2314;color:#fff;border:none;padding:8px 12px;border-radius:6px;cursor:pointer;font-weight:600;font-size:.82rem;margin:2px;text-decoration:none;display:inline-block}
+.btn-a{background:#c88a36}.btn-g{background:#009b65}.btn-o{background:#fff;border:1px solid #3b2314;color:#3b2314}
+.lbtn{background:rgba(255,255,255,.2);color:#fff;border:1px solid #fff;padding:5px 9px;border-radius:4px;cursor:pointer;font-weight:bold}
+.lbtn.active{background:#c88a36;border-color:#c88a36}
+.qrow{padding:8px 0;border-bottom:1px solid #eee}
+.sbtn{width:30px;height:30px;border:1px solid #ccc;background:#fafafa;border-radius:4px;cursor:pointer;margin:2px;font-weight:bold}
+.sbtn.active{background:#3b2314;color:#fff}
+.ibox{background:#f4f1ea;border-left:4px solid #c88a36;padding:9px;margin-top:10px;font-size:.85rem}
+.footer{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:2px solid #3b2314;padding:10px 16px;display:flex;justify-content:space-between;align-items:center;z-index:100}
+.cert{display:none}
+@media print{header,.no-print,.footer,.sbtns{display:none!important}body{background:#fff;padding:0}.cert{display:block!important;border:6px double #1b5e91;padding:20px;text-align:center;margin-bottom:20px}}
+</style>
+</head>
+<body>
+<header>
+<div style="display:flex;align-items:center;gap:10px">
+<svg class="logo-svg" viewBox="0 0 400 120" xmlns="http://www.w3.org/2000/svg">
+<text x="20" y="95" font-family="Arial, sans-serif" font-weight="900" font-size="75" fill="#999999" letter-spacing="-2">Coffee</text>
+<text class="font-handwriting" x="30" y="70" font-weight="700" font-size="55" fill="#00d98f" transform="rotate(-12 60 70)">Barrique</text>
+</svg>
+<div><strong id="t_head" style="color:#fff">Barrique Coffee - Auditoria & EUDR</strong><br><small style="color:#ccc">Cafe Export Colombia • NIT 700155848_3</small></div>
+</div>
+<div><button type="button" class="lbtn active" id="bes" onclick="setLang('es')">ES</button> <button type="button" class="lbtn" id="ben" onclick="setLang('en')">EN</button> <button type="button" class="lbtn" id="bde" onclick="setLang('de')">DE</button></div>
+</header>
+<div class="wrap">
+<div class="cert">
+<div style="display:flex;justify-content:space-between;align-items:center">
+<div style="text-align:left;font-size:.8rem"><strong>CAFE EXPORT COLOMBIA</strong><br>NIT 700155848_3<br>Calle 127 B Bis 52-68, Bogota</div>
+<svg class="logo-svg" viewBox="0 0 400 120" xmlns="http://www.w3.org/2000/svg" style="height:60px">
+<text x="20" y="95" font-family="Arial, sans-serif" font-weight="900" font-size="75" fill="#999999" letter-spacing="-2">Coffee</text>
+<text class="font-handwriting" x="30" y="70" font-weight="700" font-size="55" fill="#00d98f" transform="rotate(-12 60 70)">Barrique</text>
+</svg>
+</div>
+<h1 style="font-family:Georgia,serif">Certificado de Auditoria de Finca Cafetera</h1>
+<h2 id="cfinca" style="border:none;font-size:1.8rem">---</h2>
+<h3 id="cprod">---</h3>
+<p id="clugar">---</p>
+<p id="cpts" style="font-weight:bold;color:#1b5e91"></p>
+<div style="display:flex;justify-content:space-around;margin-top:30px">
+<div><svg width="140" height="40" viewBox="0 0 200 60"><path d="M15,45 C22,12 32,12 28,45 C38,25 48,25 45,42 C55,30 62,42 72,38 C82,22 92,15 88,45 C98,28 112,28 110,42 C122,35 145,38 175,35" fill="none" stroke="#222" stroke-width="2.5"/></svg><div style="border-top:1px solid #333;font-size:.8rem"><strong>KLAUS KLEIN</strong> • CEO</div></div>
+<div><div style="height:40px;line-height:40px;font-weight:bold" id="cdate"></div><div style="border-top:1px solid #333;font-size:.8rem">Fecha</div></div>
+<div><div style="height:40px;line-height:40px;font-style:italic" id="cfsign"></div><div style="border-top:1px solid #333;font-size:.8rem">Productor</div></div>
+</div>
+<p style="font-size:.75rem;color:#555;margin-top:15px">+57 310 679 89 88 • kk@barrique.coffee • www.barrique.coffee</p>
+</div>
+<div class="card no-print"><h2>Gestion & Respaldo (Offline)</h2>
+<select id="savedSel" style="max-width:230px;margin-right:6px" onchange="loadFinca(this.value)"><option value="">-- Nueva Auditoria --</option></select>
+<button type="button" class="btn" id="b_save" onclick="saveFinca()">Guardar</button>
+<button type="button" class="btn btn-o" id="b_new" onclick="newFinca()">Nueva</button>
+<button type="button" class="btn btn-a" onclick="exportGeo()">GeoJSON</button>
+<button type="button" class="btn btn-g" id="b_pdf" onclick="doPrint()">Certificado / PDF</button>
+<button type="button" class="btn btn-o" onclick="exportBak()">Backup</button>
+<button type="button" class="btn btn-o" onclick="exportCSV()">CSV</button>
+<div id="msg" style="color:#2e7d32;font-size:.82rem;margin-top:6px"></div>
+</div>
+<div class="card"><h2 id="t_s1">1. Datos Generales, Produccion y Rendimiento</h2><div class="grid">
+<div><label>Codigo</label><input id="auditId" value="AUD-2026-001"></div>
+<div><label>Fecha</label><input type="date" id="auditDate"></div>
+<div><label>Finca Nr.</label><input id="fincaNum" value="186"></div>
+<div><label>Productor</label><input id="nombre"></div>
+<div><label>Nombre Finca</label><input id="nombreFinca"></div>
+<div><label>Ciudad / Municipio</label><input id="ciudad"></div>
+<div><label>Departamento</label><select id="departamento"></select></div>
+<div><label>Altitud (m)</label><input type="number" id="altitud"></div>
+<div><label>Hectareas en Cafe</label><input type="number" step="0.01" id="hectareas" oninput="calcYield()"></div>
+<div><label>Variedades</label><select id="variedades"></select></div>
+<div><label>Plantas</label><input type="number" id="plantas"></div>
+<div><label>Proceso</label><select id="fermentacion"><option>Lavado</option><option>Honey</option><option>Natural</option></select></div>
+<div><label>Horas Fermentacion</label><input type="number" step="0.5" id="fermHoras"></div>
+<div><label>Lote / Sacos</label><input id="loteSacos"></div>
+<div><label>Cosecha</label><input id="cosecha"></div>
+<div><label>Mitaca</label><input id="mitaca"></div>
+<div><label>Trabajadores Fijos</label><input type="number" id="trabFijo"></div>
+<div><label>Trabajadores Temp.</label><input type="number" id="trabTemp"></div>
+<div><label>Administrador</label><input id="administrador"></div>
+<div><label>Marca Propia</label><input id="propioMarca"></div>
+<div><label>Telefono</label><input id="telefono"></div>
+<div><label>Produccion CPS</label><input type="number" id="prodCPS" oninput="calcYield()"></div>
+<div><label>Unidad</label><select id="prodUnit" onchange="calcYield()"><option value="cargas">Cargas (125 kg)</option><option value="kg">Kilogramos (kg)</option><option value="arrobas">Arrobas (12.5 kg)</option></select></div>
+<div><label>Factor Rendimiento</label><input type="number" step="0.5" id="factorRend" value="92" oninput="calcYield()"></div>
+</div><div class="ibox" id="yieldBox">Produccion: 0 kg CPS → 0 kg Cafe Excelso</div></div>
+<div class="card"><h2 id="t_s2">2. Geolocalizacion EUDR & Importador UE</h2><div class="grid">
+<div><label>Verificacion</label><select id="geoStatus"><option>Capturado en campo</option><option>Verificado</option><option>Auto-reportado</option></select></div>
+<div><label>Geometria</label><select id="geoType"><option value="Point">Punto (≤ 4 ha)</option><option value="Polygon">Poligono (&gt; 4 ha)</option></select></div>
+<div><label>Deforestacion</label><select id="whispResult"><option>Pendiente</option><option>APROBADO - Cero Deforestacion post-2020</option></select></div>
+</div><div class="no-print" style="margin-top:10px">
+<button type="button" class="btn" onclick="getGPS()">📍 Capturar GPS</button>
+<button type="button" class="btn btn-o" onclick="addGPS()">Manual</button>
+<button type="button" class="btn btn-o" onclick="coords.pop();showGPS()">Deshacer</button>
+<button type="button" class="btn btn-o" onclick="coords=[];showGPS()">Borrar</button>
+</div><div id="gpsOut" style="font-family:monospace;font-size:.82rem;margin-top:8px;background:#f9f6f0;padding:8px;border-radius:6px">Sin coordenadas.</div>
+<canvas id="polyCv" width="260" height="150" style="border:1px solid #ccc;margin-top:8px;background:#fff"></canvas></div>
+<div class="card"><h2 id="t_s3">3. Protocolo Catacion SCA</h2><div class="grid" id="scaBox"></div>
+<div class="grid" style="margin-top:8px"><div><label>Defectos</label><input type="number" step="0.25" id="scaDef" value="0" oninput="calcSCA()"></div><div><label>Notas Cata</label><input id="scaNotes"></div></div>
+<div class="ibox">Puntaje SCA: <strong id="scaTot">0.00</strong> / 100</div></div>
+<div class="card"><h2 id="t_s4">4. Cuestionario de 60 Preguntas</h2><div id="qBox"></div>
+<div class="ibox" style="margin-top:12px"><strong>Total Preguntas:</strong> <span id="qTotal">0</span> / 600 | <strong>SCA:</strong> <span id="qSCA">0</span> / 95 | <strong>GRAND TOTAL:</strong> <span id="qGrand">0</span> / 695<div id="qSpecialty" style="margin-top:6px;font-weight:bold;color:#009b65"></div></div></div>
+<div class="card"><h2 id="t_s5">5. Fotos, Plan de Mejora & Ley 1581</h2>
+<div class="no-print" style="margin-bottom:10px"><input type="file" id="photoInput" accept="image/*" capture="environment" multiple onchange="addPhotos(event)" style="display:none"> <button type="button" class="btn" onclick="document.getElementById('photoInput').click()">📷 Agregar Fotos</button></div>
+<div id="photoBox" style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px"></div>
+<div><label>Plan de Mejora / Observaciones</label><textarea id="mejora" rows="5" placeholder="Ej: Instalar camas africanas, controlar BRIX..."></textarea></div>
+<div style="margin-top:10px"><label><input type="checkbox" id="ley1581"> Acepto tratamiento de datos segun Ley 1581 de 2012 (Colombia)</label></div>
+<div style="margin-top:10px"><label>Firma del Productor</label>
+<canvas id="signCanvas" width="300" height="120" style="border:1px solid #ccc;border-radius:6px;background:#fff;touch-action:none"></canvas>
+<button type="button" class="btn btn-o" onclick="clearSign()" style="margin-top:4px">Borrar Firma</button></div></div>
+</div>
+<div class="footer no-print"><div><strong>Total:</strong> <span id="fTotal">0</span> / 695 <span id="fSpec" style="margin-left:8px;color:#009b65;font-weight:bold"></span></div>
+<div><button type="button" class="btn btn-g" onclick="doPrint()">📄 PDF</button> <button type="button" class="btn btn-a" onclick="shareWhatsApp()">📱 WhatsApp</button> <button type="button" class="btn" onclick="shareEmail()">✉️ Email</button></div></div>
+<script>
+var DEPTOS=["Cundinamarca","Antioquia","Huila","Tolima","Caldas","Risaralda","Quindio","Cauca","Narino","Valle del Cauca","Santander","Norte de Santander","Boyaca","Cesar","Magdalena","La Guajira","Meta","Casanare","Caqueta","Putumayo","Bolivar","Cordoba","Sucre","Atlantico","Choco","Arauca","Guaviare","Guainia","Vaupes","Vichada","Amazonas","San Andres y Providencia","Bogota D.C."];
+var VARS=["Ar\u00e1bigo","Borb\u00f3n","Borb\u00f3n aj\u00ed","Borb\u00f3n rayado","Borb\u00f3n rosado","Castillo 2.0","Castillo El Rosario","Castillo El Tambo","Castillo General","Castillo La Trinidad","Castillo Naranjal","Castillo Paraguaicito","Castillo Pueblo Bello","Castillo Santa B\u00e1rbara","Castillo Zonal Centro","Castillo Zonal Norte","Castillo Zonal Sur","Catimor","Catua\u00ed","Caturra","Caturra Chiroso","Caturra Papayo","Caturr\u00f3n","Cenicaf\u00e9 1","Chiroso","Colombia","Criollo","Geisha","Java","Laurina","Maragogipe","Moka","Mundo Novo","Nacional","Pacamara","Pajarito","Papayo","Pink Bourbon","San Bernardo","Sidra","SL28","Tabi","T\u00edpica","Wush Wush","Otro"];
+var SCA_FIELDS=[{id:"s1",name:"Fragrance/Aroma"},{id:"s2",name:"Flavor"},{id:"s3",name:"Aftertaste"},{id:"s4",name:"Acidity"},{id:"s5",name:"Body"},{id:"s6",name:"Balance"},{id:"s7",name:"Uniformity"},{id:"s8",name:"Clean Cup"},{id:"s9",name:"Sweetness"},{id:"s10",name:"Overall"}];
+var QUES=["1. Has catado tu propio Cafe?","2. Tienes plantas jovenes (Chapolas)?","3. Controlas grados BRIX?","4. Acidez del suelo?","5. Conoces puntos SCA?","6. Has probado Honey o natural?","7. Tienes Honey o natural?","8. pH durante fermentacion?","9. Humedad del cafe?","10. Secado al sol?","11. Secado en Secador?","12. Secado a maquina?","13. Camas africanas?","14. Hora secado (M=10,MD=8,T=4,N=1)?","15. Pescas granos flotantes?","16. Mezclas variedades?","17. Horas Fermentacion (12-18=6,18.5-24=7,24.5-30=8,30.5-36=9,>36.5=10)?","18. Fermentacion controlada?","19. Pre-Fermentacion?","20. Variedades (Geisha=10,Bourbon=9,Java=8,Marago=7,Tabi=6,Resto=5)?","21. Anos de los Cafetales?","22. Ultima soca?","23. Probado tu cafe?","24. Chemex?","25. Aeropress?","26. Prensa Francesa?","27. Cappuchinera?","28. Sacos GrainPRO?","29. Sacos yute?","30. Bolsas alimentacion?","31. En Lonas?","32. Lugar oscuro?","33. Protegido humedad?","34. Control humedad/temp secador?","35. Filtras aguas residuales?","36. Fertilizante compost?","37. Usas quimicos? (10=No)","38. Lombrices de tierra?","39. Conoces Supermagro?","40. Quemas tierra? (10=Nunca)","41. Separacion residuos?","42. Distancia cafetos (<1.5x1.2=0,>1.5x1.2=6,2x1.8=10)?","43. Contra Broca?","44. Crecimiento (Sol=6,Sombra=8,Parcial=10)?","45. Arbol sombrio?","46. Limpieza Beneficio?","47. Limpieza general?","48. Control basuras?","49. Orden general?","50. Libro procesos?","51. Libro fermentacion?","52. Limpia plantacion post-cosecha?","53. Limpia piso post-cosecha?","54. Clasifica manualmente?","55. Sierra manual (<1min=10,1-3=6,>3=1)?","56. Espacio herramientas?","57. Permiso exportacion?","58. Medios financieros (~6M COP)?","59. Cursos produccion?","60. Pago justo recolector?"];
+var ans={},coords=[],photos=[],lang="es";
+var L={es:{t:"Barrique Coffee - Auditoria & EUDR",g:"Guardar",n:"Nueva",p:"Certificado / PDF",s1:"1. Datos Generales, Produccion y Rendimiento",s2:"2. Geolocalizacion EUDR & Importador UE",s3:"3. Protocolo Catacion SCA",s4:"4. Cuestionario de 60 Preguntas",s5:"5. Fotos, Plan de Mejora & Ley 1581",spec:"¡ESPECIALTY COFFEE!",nospec:"No alcanza estandar Specialty"},en:{t:"Barrique Coffee - Farm Audit & EUDR",g:"Save",n:"New",p:"Certificate / PDF",s1:"1. General Farm Data, Yield & Conversion",s2:"2. EUDR Geolocation & EU Importer",s3:"3. SCA Cupping Protocol",s4:"4. 60-Question Audit",s5:"5. Photos, Action Plan & Legal",spec:"SPECIALTY COFFEE!",nospec:"Does not meet Specialty standard"},de:{t:"Barrique Coffee - Finca-Audit & EUDR",g:"Speichern",n:"Neu",p:"Zertifikat / PDF",s1:"1. Stammdaten, Ertrag & Umrechnung",s2:"2. EUDR-Geolokalisierung & EU-Importeur",s3:"3. SCA-Cupping-Protokoll",s4:"4. 60-Fragen-Katalog",s5:"5. Fotos, Verbesserungsplan & Datenschutz",spec:"SPECIALTY COFFEE!",nospec:"Erreicht Specialty-Standard nicht"}};
+window.onload=function(){fillSelect('departamento',DEPTOS);fillSelect('variedades',VARS);buildSCA();buildQuestions();setLang('es');document.getElementById('auditDate').value=new Date().toISOString().slice(0,10);initSignCanvas();loadSavedList()};
+function fillSelect(id,arr){var sel=document.getElementById(id);sel.innerHTML="";for(var i=0;i<arr.length;i++){var o=document.createElement('option');o.value=arr[i];o.textContent=arr[i];sel.appendChild(o)}}
+function buildSCA(){var defaults={s1:7.50,s2:7.50,s3:7.50,s4:7.50,s5:7.50,s6:7.50,s7:10,s8:10,s9:10,s10:8.00};var h="";for(var i=0;i<SCA_FIELDS.length;i++){var id=SCA_FIELDS[i].id;var readonly=(id==='s7'||id==='s8'||id==='s9')?"readonly style='background:#e8f5e9;font-weight:bold'":"";h+="<div><label>"+SCA_FIELDS[i].name+"</label><input type='number' step='0.25' min='0' max='10' id='"+id+"' value='"+defaults[id]+"' "+readonly+" oninput='calcSCA()'></div>";}document.getElementById('scaBox').innerHTML=h}
+function buildQuestions(){var h="";for(var i=0;i<QUES.length;i++){var n=i+1,b="";for(var v=0;v<=10;v++)b+="<button type='button' class='sbtn' id='qb"+n+"_"+v+"' onclick='setQ("+n+","+v+")'>"+v+"</button>";h+="<div class='qrow'><strong>"+QUES[i]+"</strong><div class='sbtns no-print'>"+b+"</div></div>"}document.getElementById('qBox').innerHTML=h}
+function setLang(l){lang=l;var t=L[l];document.getElementById('t_head').textContent=t.t;document.getElementById('t_s1').textContent=t.s1;document.getElementById('t_s2').textContent=t.s2;document.getElementById('t_s3').textContent=t.s3;document.getElementById('t_s4').textContent=t.s4;document.getElementById('t_s5').textContent=t.s5;document.getElementById('b_save').textContent=t.g;document.getElementById('b_new').textContent=t.n;document.getElementById('b_pdf').textContent=t.p;document.getElementById('bes').className='lbtn'+(l==='es'?' active':'');document.getElementById('ben').className='lbtn'+(l==='en'?' active':'');document.getElementById('bde').className='lbtn'+(l==='de'?' active':'')}
+function setQ(n,v){ans[n]=v;for(var i=0;i<=10;i++){var b=document.getElementById('qb'+n+'_'+i);if(b)b.className='sbtn'+(i===v?' active':'')}calcTotal()}
+function calcSCA(){var s=0;for(var i=0;i<SCA_FIELDS.length;i++)s+=parseFloat(document.getElementById(SCA_FIELDS[i].id).value)||0;var d=parseFloat(document.getElementById('scaDef').value)||0;var f=s-d;document.getElementById('scaTot').textContent=f.toFixed(2);calcTotal()}
+function calcTotal(){var q=0;for(var n in ans)q+=ans[n];var sca=parseFloat(document.getElementById('scaTot').textContent)||0;var g=q+sca;document.getElementById('qTotal').textContent=q;document.getElementById('qSCA').textContent=sca.toFixed(2);document.getElementById('qGrand').textContent=g.toFixed(2);document.getElementById('fTotal').textContent=g.toFixed(2);var sp="";if(q>=360&&sca>=83)sp="✓ "+L[lang].spec;else if(q>0||sca>0)sp="✗ "+L[lang].nospec;document.getElementById('qSpecialty').textContent=sp;document.getElementById('fSpec').textContent=sp}
+function calcYield(){var p=parseFloat(document.getElementById('prodCPS').value)||0;var u=document.getElementById('prodUnit').value;var f=parseFloat(document.getElementById('factorRend').value)||92;var kg=u==='cargas'?p*125:u==='arrobas'?p*12.5:p;var ex=kg*(f/100);document.getElementById('yieldBox').textContent="Produccion: "+kg.toFixed(1)+" kg CPS → "+ex.toFixed(1)+" kg Cafe Excelso"}
+function getGPS(){if(!navigator.geolocation){alert("GPS no disponible");return}navigator.geolocation.getCurrentPosition(function(pos){coords.push({lat:pos.coords.latitude,lng:pos.coords.longitude});showGPS()},function(err){alert("GPS-Fehler: "+err.message)},{enableHighAccuracy:true})}
+function addGPS(){var la=prompt("Latitud:"),ln=prompt("Longitud:");if(la&&ln){coords.push({lat:parseFloat(la),lng:parseFloat(ln)});showGPS()}}
+function showGPS(){var o=document.getElementById('gpsOut');if(coords.length===0){o.textContent="Sin coordenadas.";return}var t="";for(var i=0;i<coords.length;i++)t+="P"+(i+1)+": "+coords[i].lat.toFixed(6)+", "+coords[i].lng.toFixed(6)+"\n";o.textContent=t;drawPolygon()}
+function drawPolygon(){var cv=document.getElementById('polyCv'),ctx=cv.getContext('2d');ctx.clearRect(0,0,cv.width,cv.height);if(coords.length<2)return;var lats=coords.map(c=>c.lat),lngs=coords.map(c=>c.lng);var minL=Math.min.apply(null,lats),maxL=Math.max.apply(null,lats),minN=Math.min.apply(null,lngs),maxN=Math.max.apply(null,lngs);var pad=10,sX=(cv.width-2*pad)/(maxN-minN||1),sY=(cv.height-2*pad)/(maxL-minL||1),s=Math.min(sX,sY);ctx.fillStyle="rgba(0,155,101,0.3)";ctx.strokeStyle="#009b65";ctx.lineWidth=2;ctx.beginPath();for(var i=0;i<coords.length;i++){var x=pad+(coords[i].lng-minN)*s,y=cv.height-pad-(coords[i].lat-minL)*s;i===0?ctx.moveTo(x,y):ctx.lineTo(x,y)}if(coords.length>2)ctx.closePath();ctx.fill();ctx.stroke()}
+function addPhotos(e){var fs=e.target.files;for(var i=0;i<fs.length;i++){(function(f){var r=new FileReader();r.onload=function(ev){photos.push(ev.target.result);renderPhotos()};r.readAsDataURL(f)})(fs[i])}}
+function renderPhotos(){var b=document.getElementById('photoBox');b.innerHTML="";for(var i=0;i<photos.length;i++){var img=document.createElement('img');img.src=photos[i];img.style.cssText="width:80px;height:80px;object-fit:cover;border-radius:6px;cursor:pointer";(function(idx){img.onclick=function(){photos.splice(idx,1);renderPhotos()}})(i);b.appendChild(img)}}
+function initSignCanvas(){var cv=document.getElementById('signCanvas'),ctx=cv.getContext('2d'),drawing=false;function pos(e){var r=cv.getBoundingClientRect(),x=(e.clientX||(e.touches&&e.touches[0].clientX))-r.left,y=(e.clientY||(e.touches&&e.touches[0].clientY))-r.top;return{x:x,y:y}}function start(e){e.preventDefault();drawing=true;var p=pos(e);ctx.beginPath();ctx.moveTo(p.x,p.y)}function draw(e){if(!drawing)return;e.preventDefault();var p=pos(e);ctx.lineTo(p.x,p.y);ctx.stroke()}function end(){drawing=false}cv.addEventListener('mousedown',start);cv.addEventListener('mousemove',draw);cv.addEventListener('mouseup',end);cv.addEventListener('touchstart',start);cv.addEventListener('touchmove',draw);cv.addEventListener('touchend',end);ctx.strokeStyle="#222";ctx.lineWidth=2}
+function clearSign(){var cv=document.getElementById('signCanvas'),ctx=cv.getContext('2d');ctx.clearRect(0,0,cv.width,cv.height)}
+function saveFinca(){var name=document.getElementById('nombreFinca').value||'Sin Nombre';var d=collectData();localStorage.setItem('audit_'+Date.now(),JSON.stringify(d));document.getElementById('msg').textContent="✓ Guardado: "+name;loadSavedList()}
+function collectData(){return{auditId:val('auditId'),auditDate:val('auditDate'),fincaNum:val('fincaNum'),nombre:val('nombre'),nombreFinca:val('nombreFinca'),ciudad:val('ciudad'),departamento:val('departamento'),altitud:val('altitud'),hectareas:val('hectareas'),variedades:val('variedades'),plantas:val('plantas'),fermentacion:val('fermentacion'),fermHoras:val('fermHoras'),coords:coords,answers:ans,photos:photos,mejora:val('mejora'),scaFinal:document.getElementById('scaTot').textContent,qTotal:document.getElementById('qTotal').textContent,grandTotal:document.getElementById('qGrand').textContent}}
+function val(id){return document.getElementById(id).value}
+function loadSavedList(){var sel=document.getElementById('savedSel');sel.innerHTML="<option value=''>-- Nueva Auditoria --</option>";for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k.startsWith('audit_')){var d=JSON.parse(localStorage.getItem(k)),o=document.createElement('option');o.value=k;o.textContent=(d.nombreFinca||'Sin Nombre')+" ("+(d.auditDate||'')+")";sel.appendChild(o)}}}
+function loadFinca(k){if(!k)return;var d=JSON.parse(localStorage.getItem(k));for(var key in d){if(key!=='coords'&&key!=='answers'&&key!=='photos'){var el=document.getElementById(key);if(el)el.value=d[key]}}coords=d.coords||[];photos=d.photos||[];ans=d.answers||{};showGPS();renderPhotos();for(var n in ans)setQ(parseInt(n),ans[n]);calcSCA()}
+function newFinca(){if(confirm("¿Nueva auditoria?"))location.reload()}
+function exportGeo(){var g={type:"FeatureCollection",features:[{type:"Feature",properties:{name:val('nombreFinca'),auditId:val('auditId'),date:val('auditDate')},geometry:{type:coords.length>2?"Polygon":"Point",coordinates:coords.length>2?[coords.map(c=>[c.lng,c.lat])]:[coords[0]?coords[0].lng:0,coords[0]?coords[0].lat:0]}}]};download(JSON.stringify(g,null,2),'eudr_'+val('auditId')+'.geojson','application/json')}
+function exportBak(){download(JSON.stringify(collectData(),null,2),'backup_'+val('auditId')+'.json','application/json')}
+function exportCSV(){var d=collectData(),c="Campo,Valor\n";for(var k in d)if(typeof d[k]!=='object')c+=k+',"'+d[k]+'"\n';download(c,'audit_'+val('auditId')+'.csv','text/csv')}
+function download(content,filename,type){var b=new Blob([content],{type:type}),u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download=filename;a.click();URL.revokeObjectURL(u)}
+function doPrint(){document.getElementById('cfinca').textContent=val('nombreFinca')||'---';document.getElementById('cprod').textContent=val('nombre')||'---';document.getElementById('clugar').textContent=val('ciudad')+", "+val('departamento');document.getElementById('cpts').textContent="Total: "+document.getElementById('qGrand').textContent+" / 695 | SCA: "+document.getElementById('scaTot').textContent;document.getElementById('cdate').textContent=val('auditDate');document.getElementById('cfsign').textContent=val('nombre');window.print()}
+function shareWhatsApp(){var t="Auditoria "+val('nombreFinca')+" - Total: "+document.getElementById('qGrand').textContent+" / 695 | SCA: "+document.getElementById('scaTot').textContent;window.open('https://wa.me/?text='+encodeURIComponent(t),'_blank')}
+function shareEmail(){var s="Auditoria "+val('nombreFinca'),b="Total: "+document.getElementById('qGrand').textContent+" / 695\nSCA: "+document.getElementById('scaTot').textContent;window.location.href='mailto:?subject='+encodeURIComponent(s)+'&body='+encodeURIComponent(b)}
+</script>
+</body>
+</html>
