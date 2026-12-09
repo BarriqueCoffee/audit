@@ -56,7 +56,7 @@ input,select,textarea{width:100%;padding:7px;border:1px solid #ccc;border-radius
 .decl-box h4{margin:0 0 8px;color:#3b2314}
 .decl-box .decl-lang{display:none}
 .decl-box .decl-lang.active{display:block}
-.decl-box .decl-content{background:#fff;padding:10px;border-radius:4px;border:1px solid #e0dcd5;white-space:pre-wrap;font-family:'Inter',monospace;font-size:.82rem}
+.decl-box .decl-content{background:#fff;padding:10px;border-radius:4px;border:1px solid #e0dcd5;white-space:pre-wrap;font-family:'Inter',monospace;font-size:.82rem;line-height:1.6}
 .decl-box .decl-content img{height:40px;mix-blend-mode:multiply;vertical-align:middle}
 @media print{header,.no-print,.footer,.sbtns,.map-wrap,.modal{display:none!important}body{background:#fff;padding:0}.cert{display:block!important;padding:40px 20px;margin:0}.qpts{display:inline!important}}
 .bp-header{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:2px solid #c88a36;padding-bottom:15px;margin-bottom:20px}
@@ -129,7 +129,7 @@ input,select,textarea{width:100%;padding:7px;border:1px solid #ccc;border-radius
             <div style="border-top:1px solid #333;padding-top:5px;font-size:.8rem" id="cert_fecha">Fecha</div>
         </div>
         <div style="text-align:center">
-            <img src="unterschrift.png" class="bp-sign" style="height:50px" onerror="this.style.display='none';document.getElementById('klausSvg').style.display='block'">
+            <img id="klausSignImg" src="unterschrift.png" class="bp-sign" style="height:50px" onerror="this.style.display='none';document.getElementById('klausSvg').style.display='block'">
             <svg id="klausSvg" style="display:none" width="140" height="40" viewBox="0 0 200 60"><path d="M15,45 C22,12 32,12 28,45 C38,25 48,25 45,42 C55,30 62,42 72,38 C82,22 92,15 88,45 C98,28 112,28 110,42 C122,35 145,38 175,35" fill="none" stroke="#222" stroke-width="2.5"/></svg>
             <div style="border-top:1px solid #333;padding-top:5px;font-size:.8rem"><strong>KLAUS KLEIN</strong><br>CEO Café Export Colombia</div>
         </div>
@@ -258,7 +258,6 @@ input,select,textarea{width:100%;padding:7px;border:1px solid #ccc;border-radius
 
 <div id="pdf-container"></div>
 
-<!-- Geo-Anleitung Modal -->
 <div class="modal" id="guideModal">
 <div class="modal-content">
 <div class="guide-lang" id="guideES">
@@ -342,7 +341,6 @@ input,select,textarea{width:100%;padding:7px;border:1px solid #ccc;border-radius
 </div>
 </div>
 
-<!-- Farmer-Anleitung Modal -->
 <div class="modal" id="farmerModal">
 <div class="modal-content">
 <div class="guide-lang" id="farmerES">
@@ -572,7 +570,7 @@ variedad=variedad||'[variedades]';
 var cosecha=document.getElementById('cosecha').value||'[meses]';
 var fecha=document.getElementById('auditDate').value||'[fecha]';
 var lugar=ciudad&&ciudad!=='[municipio]'?ciudad+', '+fecha:fecha;
-var signImg=signData?'<img src="'+signData+'" style="height:40px;mix-blend-mode:multiply">':'______________';
+var signImg=signData?'<img src="'+signData+'">':'______________';
 
 var t=L[lang];
 var intro=t.declIntro.replace('{nombre}',nombre).replace('{cedula}',cedula).replace('{finca}',finca).replace('{ciudad}',ciudad).replace('{depto}',depto);
@@ -619,15 +617,13 @@ function generatePDF(htmlContent, filename) {
     var element = document.getElementById('pdf-container');
     element.innerHTML = '<div class="pdf-wrapper">' + htmlContent + '</div>';
     element.style.display = 'block';
-    
     var opt = {
-        margin:       0.5,
-        filename:     filename,
-        image:        { type: 'jpeg', quality: 0.98 },
-        html2canvas:  { scale: 2, useCORS: true, logging: false, allowTaint: true },
-        jsPDF:        { unit: 'in', format: 'a4', orientation: 'portrait' }
+        margin: 0.5,
+        filename: filename,
+        image: { type: 'jpeg', quality: 0.98 },
+        html2canvas: { scale: 2, useCORS: true, logging: false, allowTaint: true },
+        jsPDF: { unit: 'in', format: 'a4', orientation: 'portrait' }
     };
-    
     html2pdf().set(opt).from(element).save().then(function(){
         element.style.display = 'none';
     }).catch(function(err){
@@ -655,80 +651,4 @@ function buildBuyerHTML(d){
 var pass=(parseFloat(d.scaTot)>=83&&countAns(d.answers)>=360);
 var grandTotal=document.getElementById('qGrand').textContent;
 var status=pass?"✅ Audit positiv abgeschlossen ("+grandTotal+"/700) · ✅ EUDR-konform":"⚠️ Audit nicht bestanden";
-var variedad=d.variedades==='Blend'?d.variedades+' ('+d.blendDetails+')':d.variedades;
-var signImg=d.sign?'<img src="'+d.sign+'" style="height:40px;mix-blend-mode:multiply">':'______________';
-var h='<div class="header">'+IMG_LOGO+'<div class="contact"><strong>Café Export Colombia</strong><br>Calle 127B 52-68, Bl. 2, Apto 207<br>Bogotá / Niza IX, 111111<br>+57 310 679 89 88<br>kk@Barrique.Coffee<br>www.Barrique.Coffee</div></div><h1>'+L[lang].cert_title+'</h1><div class="info"><strong>Finca:</strong> '+(d.nombreFinca||'-')+'<br><strong>Productor(a):</strong> '+(d.nombre||'-')+'<br><strong>Cédula:</strong> '+(d.cedula||'-')+'<br><strong>Region:</strong> '+(d.ciudad||'-')+', '+(d.departamento||'-')+'<br><strong>Altitud:</strong> '+(d.altitud||'-')+' m<br><strong>Variedad:</strong> '+(variedad||'-')+'<br><strong>Proceso:</strong> '+(d.fermentacion||'-')+'<br><strong>Cosecha:</strong> '+(d.cosecha||'-')+'</div><div class="score" style="font-size:1.5rem;padding:15px;background:#d4edda;border-radius:6px">'+status+'</div><h2>Cupping Profile</h2><div class="notes"><strong>Aroma & Sabor:</strong> '+(d.cuppingNotes||'-')+'<br><strong>SCA Score:</strong> '+d.scaTot+' / 100<br><strong>Humedad:</strong> '+(d.humedad||'-')+'%</div><h2>Fotos</h2><div class="photos">';for(var i=0;i<d.photos.length;i++)h+='<img src="'+d.photos[i]+'">';
-h+='</div><div class="footer"><div></div><div style="text-align:center">'+IMG_LOGO.replace('60px','50px')+'<div style="border-top:1px solid #333;padding-top:5px"><strong>KLAUS KLEIN</strong><br>CEO Café Export Colombia<br>'+signImg+'</div></div></div>';
-return h}
-
-function countAns(a){var s=0;for(var n in a)s+=a[n];return s}
-function download(content,filename,type){var b=new Blob([content],{type:type}),u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download=filename;a.click();URL.revokeObjectURL(u)}
-function doPrint(){var sca=parseFloat(document.getElementById('scaTot').textContent)||0;var q=parseInt(document.getElementById('qTotal').textContent)||0;var pass=(sca>=83&&q>=360);document.getElementById('cfinca').textContent=val('nombreFinca')||'---';document.getElementById('cprod').textContent=val('nombre')+" en "+val('ciudad')+" - "+val('departamento');document.getElementById('cpts').textContent=document.getElementById('qGrand').textContent;document.getElementById('cdate').textContent=val('auditDate');document.getElementById('cert_concl').textContent=pass?L[lang].cert_pass:L[lang].cert_fail;document.getElementById('cert_pts_line').firstChild.textContent=L[lang].cert_pts;window.print()}
-
-function shareWhatsApp(){
-var nombre=val('nombreFinca')||'Finca';
-var total=document.getElementById('qGrand').textContent;
-var sca=document.getElementById('scaTot').textContent;
-var t="Auditoria "+nombre+" - Total: "+total+" / 700 | SCA: "+sca+" / 100 | Barrique Coffee";
-window.open('https://wa.me/?text='+encodeURIComponent(t),'_blank')}
-
-function shareExportWhatsApp(){
-var d=collectData();
-var pass=(parseFloat(d.scaTot)>=83&&countAns(d.answers)>=360);
-var nombre=d.nombreFinca||'Finca';
-var productor=d.nombre||'-';
-var ciudad=d.ciudad||'-';
-var depto=d.departamento||'-';
-var sca=d.scaTot||'0.00';
-var total=document.getElementById('qGrand').textContent;
-var variedad=d.variedades==='Blend'?d.variedades+' ('+d.blendDetails+')':d.variedades;
-var status=pass?"✅ Audit positiv abgeschlossen":"⚠️ Audit nicht bestanden";
-var t="*Barrique Coffee - "+nombre+"*\n\n"+
-"Productor(a): "+productor+"\n"+
-"Region: "+ciudad+", "+depto+"\n"+
-"Variedad: "+variedad+"\n"+
-"Proceso: "+d.fermentacion+"\n\n"+
-"*SCA: "+sca+" / 100*\n"+
-"*Total: "+total+" / 700*\n\n"+
-status+" · ✅ EUDR-konform\n\n"+
-"Barrique Coffee\nwww.Barrique.Coffee\n+57 310 679 89 88";
-window.open('https://wa.me/?text='+encodeURIComponent(t),'_blank')}
-
-function shareFarmerGuideWhatsApp(){
-var t="*Guía: Cómo tomar las coordenadas de su finca*\n\n"+
-"1. Abra Google Maps\n"+
-"2. Toque su foto de perfil → 'Mapas sin conexión'\n"+
-"3. Seleccione el área de su finca y descargue\n"+
-"4. En la finca, mantenga presionado el punto azul hasta que aparezca un pin rojo\n"+
-"5. Copie las coordenadas y envíemelas por WhatsApp\n\n"+
-"Para lotes >4 hectáreas: camine el borde y repita en cada esquina.\n\n"+
-"¿Dudas? Escríbame.\n\nBarrique Coffee\nwww.Barrique.Coffee";
-window.open('https://wa.me/?text='+encodeURIComponent(t),'_blank')}
-
-function shareFarmerGuideEmail(){
-var s="Guía: Coordenadas de su finca - Barrique Coffee";
-var b="Guía: Cómo tomar las coordenadas de su finca\n\n"+
-"1. Abra Google Maps\n"+
-"2. Toque su foto de perfil → 'Mapas sin conexión'\n"+
-"3. Seleccione el área de su finca y descargue\n"+
-"4. En la finca, mantenga presionado el punto azul hasta que aparezca un pin rojo\n"+
-"5. Copie las coordenadas y envíemelas por WhatsApp\n\n"+
-"Para lotes >4 hectáreas: camine el borde y repita en cada esquina.\n\n"+
-"¿Dudas? Escríbame.\n\nBarrique Coffee\nwww.Barrique.Coffee\n+57 310 679 89 88";
-window.location.href='mailto:?subject='+encodeURIComponent(s)+'&body='+encodeURIComponent(b)}
-
-function shareEmail(){var s="Auditoria "+val('nombreFinca'),b="Total: "+document.getElementById('qGrand').textContent+" / 700\nSCA: "+document.getElementById('scaTot').textContent;window.location.href='mailto:?subject='+encodeURIComponent(s)+'&body='+encodeURIComponent(b)}
-function openGeoRoots(){if(coords.length===0){alert(L[lang].nocoord);return}window.open('https://georoots.eu','_blank')}
-function openWhisp(){if(coords.length===0){alert(L[lang].nocoord);return}window.open('https://whisp.openforis.org/','_blank')}
-function showGuide(){updateGuide();document.getElementById('guideModal').className='modal show'}
-function closeGuide(){document.getElementById('guideModal').className='modal'}
-function showFarmerGuide(){updateFarmerGuide();document.getElementById('farmerModal').className='modal show'}
-function closeFarmerGuide(){document.getElementById('farmerModal').className='modal'}
-function updateGuide(){document.getElementById('guideES').className='guide-lang'+(lang==='es'?' active':'');document.getElementById('guideEN').className='guide-lang'+(lang==='en'?' active':'');document.getElementById('guideDE').className='guide-lang'+(lang==='de'?' active':'')}
-function updateFarmerGuide(){document.getElementById('farmerES').className='guide-lang'+(lang==='es'?' active':'');document.getElementById('farmerEN').className='guide-lang'+(lang==='en'?' active':'');document.getElementById('farmerDE').className='guide-lang'+(lang==='de'?' active':'')}
-function updateDeclLang(){document.getElementById('declES').className='decl-lang'+(lang==='es'?' active':'');document.getElementById('declEN').className='decl-lang'+(lang==='en'?' active':'');document.getElementById('declDE').className='decl-lang'+(lang==='de'?' active':'')}
-function startAutoSave(){setInterval(function(){var auditId=val('auditId');if(!auditId)return;try{localStorage.setItem('autosave_'+auditId,JSON.stringify(collectData()));document.getElementById('autosaveStatus').textContent='Auto-Save: '+new Date().toLocaleTimeString()}catch(e){}},30000)}
-function loadAutoSave(){var auditId=val('auditId');var saved=localStorage.getItem('autosave_'+auditId);if(saved){var d=JSON.parse(saved);if(confirm('Auto-Save gefunden ('+(d.auditDate||'')+'). Laden?')){for(var i=0;i<SAVE_IDS.length;i++){var el=document.getElementById(SAVE_IDS[i]);if(el&&d[SAVE_IDS[i]]!==undefined)el.value=d[SAVE_IDS[i]]}if(d.scaValues){for(var id in d.scaValues){var e2=document.getElementById(id);if(e2&&!e2.readOnly)e2.value=d.scaValues[id]}document.getElementById('taintCups').value=d.taintCups||0;document.getElementById('faultCups').value=d.faultCups||0;document.getElementById('trilladora').checked=!!d.trilladora;toggleTrill();calcDefects()}coords=d.coords||[];photos=d.photos||[];ans=d.answers||{};signData=d.sign||null;toggleBlend();toggleDecl();showGPS();updateMap();renderPhotos();for(var n in ans){paintQ(n);for(var v=0;v<=10;v++){var b=document.getElementById('qb'+n+'_'+v);if(b)b.className='sbtn'+(v===ans[n]?' active':'')}}calcSCA();calcYield();updateDeclText();document.getElementById('msg').textContent="✓ Auto-Save geladen"}}}
-</script>
-</body>
-</html>
+var variedad=d.variedades==='Blend'?d.variedades+' ('+d.blendDetails+')':d.variedad
