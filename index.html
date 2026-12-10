@@ -129,7 +129,7 @@ input,select,textarea{width:100%;padding:7px;border:1px solid #ccc;border-radius
             <div style="border-top:1px solid #333;padding-top:5px;font-size:.8rem" id="cert_fecha">Fecha</div>
         </div>
         <div style="text-align:center">
-            <img id="klausSignImg" src="unterschrift.png" class="bp-sign" style="height:50px" onerror="this.style.display='none';document.getElementById('klausSvg').style.display='block'">
+            <img src="unterschrift.png" class="bp-sign" style="height:50px" onerror="this.style.display='none';document.getElementById('klausSvg').style.display='block'">
             <svg id="klausSvg" style="display:none" width="140" height="40" viewBox="0 0 200 60"><path d="M15,45 C22,12 32,12 28,45 C38,25 48,25 45,42 C55,30 62,42 72,38 C82,22 92,15 88,45 C98,28 112,28 110,42 C122,35 145,38 175,35" fill="none" stroke="#222" stroke-width="2.5"/></svg>
             <div style="border-top:1px solid #333;padding-top:5px;font-size:.8rem"><strong>KLAUS KLEIN</strong><br>CEO Café Export Colombia</div>
         </div>
@@ -570,7 +570,10 @@ variedad=variedad||'[variedades]';
 var cosecha=document.getElementById('cosecha').value||'[meses]';
 var fecha=document.getElementById('auditDate').value||'[fecha]';
 var lugar=ciudad&&ciudad!=='[municipio]'?ciudad+', '+fecha:fecha;
-var signImg=signData?'<img src="'+signData+'">':'______________';
+
+// FIX: Unterschriften getrennt. Produzent = Canvas, Klaus = immer die hochgeladene Datei
+var producerSignImg = signData ? '<img src="'+signData+'" style="height:40px;mix-blend-mode:multiply">' : '______________';
+var klausSignImg = '<img src="unterschrift.png" style="height:40px;mix-blend-mode:multiply">';
 
 var t=L[lang];
 var intro=t.declIntro.replace('{nombre}',nombre).replace('{cedula}',cedula).replace('{finca}',finca).replace('{ciudad}',ciudad).replace('{depto}',depto);
@@ -579,7 +582,7 @@ var areaLine=t.declArea.replace('{area}',hectareas);
 var varLine=t.declVar.replace('{variedad}',variedad);
 var harvestLine=t.declHarvest.replace('{cosecha}',cosecha);
 
-var html=intro+'\n\n'+coordsLine+'\n'+areaLine+'\n'+varLine+'\n'+harvestLine+'\n\n'+t.declProducer+' '+signImg+'\n'+t.declPlace+' '+lugar+'\n\n'+t.declKlaus+' '+fecha+'.\n\n'+t.declKlausSign+' '+signImg;
+var html=intro+'\n\n'+coordsLine+'\n'+areaLine+'\n'+varLine+'\n'+harvestLine+'\n\n'+t.declProducer+' '+producerSignImg+'\n'+t.declPlace+' '+lugar+'\n\n'+t.declKlaus+' '+fecha+'.\n\n'+t.declKlausSign+' '+klausSignImg;
 
 document.getElementById('declTextES').innerHTML=html;
 document.getElementById('declTextEN').innerHTML=html;
@@ -633,18 +636,19 @@ function generatePDF(htmlContent, filename) {
 }
 
 var IMG_LOGO='<img src="Logo.png" style="height:60px">';
+// FIX: Klaus Unterschrift immer fest aus der Datei
+var KLAUS_SIGN_IMG='<img src="unterschrift.png" style="height:40px;mix-blend-mode:multiply">';
 
 function buildFullHTML(d){
 var pass=(parseFloat(d.scaTot)>=83&&countAns(d.answers)>=360);
 var concl=pass?L[lang].cert_pass:L[lang].cert_fail;
 var grandTotal=document.getElementById('qGrand').textContent;
 var variedad=d.variedades==='Blend'?d.variedades+' ('+d.blendDetails+')':d.variedades;
-var signImg=d.sign?'<img src="'+d.sign+'" style="height:40px;mix-blend-mode:multiply">':'______________';
 var h='<div class="header">'+IMG_LOGO+'<div class="contact"><strong>Café Export Colombia</strong><br>Calle 127B 52-68, Bl. 2, Apto 207<br>Bogotá / Niza IX, 111111<br>+57 310 679 89 88<br>kk@Barrique.Coffee<br>www.Barrique.Coffee</div></div><h1>'+L[lang].cert_title+'</h1><div class="info"><strong>Finca:</strong> '+(d.nombreFinca||'-')+'<br><strong>Productor(a):</strong> '+(d.nombre||'-')+'<br><strong>Cédula:</strong> '+(d.cedula||'-')+'<br><strong>Region:</strong> '+(d.ciudad||'-')+', '+(d.departamento||'-')+'<br><strong>Altitud:</strong> '+(d.altitud||'-')+' m<br><strong>Variedad:</strong> '+(variedad||'-')+'<br><strong>Proceso:</strong> '+(d.fermentacion||'-')+'<br><strong>Fecha:</strong> '+(d.auditDate||'-')+'<br><strong>Audit ID:</strong> '+(d.auditId||'-')+'</div><div class="score">SCA: '+d.scaTot+' / 100 | Total: '+grandTotal+' / 700</div><p style="text-align:center;font-weight:bold">'+concl+'</p><h2>Cupping Profile</h2><div class="notes"><strong>Notas:</strong> '+(d.cuppingNotes||'-')+'<br><strong>Humedad:</strong> '+(d.humedad||'-')+'%</div>';
 if(d.declCheck){h+='<h2>'+L[lang].declTitle+'</h2><div class="decl"><div class="decl-content">';if(lang==='es')h+=document.getElementById('declTextES').innerHTML;else if(lang==='en')h+=document.getElementById('declTextEN').innerHTML;else h+=document.getElementById('declTextDE').innerHTML;h+='</div></div>'}
 h+='<h2>'+L[lang].auditHeader+'</h2><table><tr><th>'+L[lang].qNum+'</th><th>'+L[lang].qText+'</th><th>'+L[lang].qScore+'</th></tr>';for(var i=0;i<QUES.length;i++){var n=i+1;h+='<tr><td>'+n+'</td><td>'+QUES[i][lang]+'</td><td>'+(d.answers[n]||0)+'</td></tr>'}
 h+='</table><h2>Photos</h2><div class="photos">';for(var i=0;i<d.photos.length;i++)h+='<img src="'+d.photos[i]+'">';
-h+='</div><div class="footer"><div></div><div style="text-align:center">'+IMG_LOGO.replace('60px','50px')+'<div style="border-top:1px solid #333;padding-top:5px"><strong>KLAUS KLEIN</strong><br>CEO Café Export Colombia<br>'+signImg+'</div></div></div>';
+h+='</div><div class="footer"><div></div><div style="text-align:center">'+IMG_LOGO.replace('60px','50px')+'<div style="border-top:1px solid #333;padding-top:5px"><strong>KLAUS KLEIN</strong><br>CEO Café Export Colombia<br>'+KLAUS_SIGN_IMG+'</div></div></div>';
 return h}
 
 function buildBuyerHTML(d){
