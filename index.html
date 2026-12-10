@@ -133,7 +133,7 @@ input,select,textarea{width:100%;padding:7px;border:1px solid #ccc;border-radius
             <div style="border-top:1px solid #333;padding-top:5px;font-size:.8rem" id="cert_fecha">Fecha</div>
         </div>
         <div style="text-align:center">
-            <img src="unterschrift.png" class="bp-sign" style="height:50px" onerror="this.style.display='none';document.getElementById('klausSvg').style.display='block'">
+            <img src="unterschrift.jpg" class="bp-sign" style="height:50px" onerror="this.style.display='none';document.getElementById('klausSvg').style.display='block'">
             <svg id="klausSvg" style="display:none" width="140" height="40" viewBox="0 0 200 60"><path d="M15,45 C22,12 32,12 28,45 C38,25 48,25 45,42 C55,30 62,42 72,38 C82,22 92,15 88,45 C98,28 112,28 110,42 C122,35 145,38 175,35" fill="none" stroke="#222" stroke-width="2.5"/></svg>
             <div style="border-top:1px solid #333;padding-top:5px;font-size:.8rem"><strong>KLAUS KLEIN</strong><br>CEO Café Export Colombia</div>
         </div>
@@ -154,7 +154,6 @@ input,select,textarea{width:100%;padding:7px;border:1px solid #ccc;border-radius
 <input type="file" id="impFile" accept=".json" style="display:none" onchange="importBak(event)">
 <button type="button" class="btn btn-o" id="b_csv" onclick="exportCSV()">CSV</button>
 <button type="button" class="btn btn-o" id="b_guide" onclick="showGuide()">📖 Guía Geo</button>
-<button type="button" class="btn btn-o" id="b_farmer" onclick="showFarmerGuide()">📱 Caficultor(a)</button>
 <button type="button" class="btn btn-o" id="b_share_farmer_wa" onclick="shareFarmerGuideWhatsApp()">📱 WA Farmer</button>
 <button type="button" class="btn btn-o" id="b_share_farmer_em" onclick="shareFarmerGuideEmail()">✉️ Email Farmer</button>
 <a class="btn btn-o" href="https://georoots.eu" target="_blank" style="margin-left:10px">🌍 GeoRoots</a>
@@ -345,119 +344,6 @@ input,select,textarea{width:100%;padding:7px;border:1px solid #ccc;border-radius
 </div>
 </div>
 
-<div class="modal" id="farmerModal">
-<div class="modal-content">
-<div class="guide-lang" id="farmerES">
-<h2 style="color:#3b2314;border:none">📱 Guía: cómo tomar las coordenadas de su finca con el celular</h2>
-<p>Usted solo necesita su celular. El GPS funciona sin internet, solo necesita ver el cielo.</p>
-<h3>1. Antes de ir a la finca (donde tenga internet):</h3>
-<ol>
-<li>Abra Google Maps.</li>
-<li>Toque su foto de perfil, arriba a la derecha.</li>
-<li>Toque "Mapas sin conexión".</li>
-<li>Toque "Seleccionar un mapa propio".</li>
-<li>Mueva y amplíe el área hasta cubrir toda la finca (mejor un poco más grande).</li>
-<li>Toque "Descargar" y espere a que termine.</li>
-</ol>
-<h3>2. En la finca, si su lote tiene menos de 4 hectáreas (un solo punto):</h3>
-<ol>
-<li>Vaya a una esquina del lote o al centro, a cielo abierto.</li>
-<li>Abra Google Maps. Espere a que aparezca el punto azul (su ubicación).</li>
-<li>Deje el dedo presionado sobre el punto azul hasta que salga un pin rojo.</li>
-<li>Los números aparecen arriba (Android) o abajo, al deslizar la tarjeta (iPhone).<br>Ejemplo: <strong>4.123456,-74.123456</strong>.</li>
-<li>Toque los números para copiarlos y envíemelos por WhatsApp junto con el nombre de la finca.</li>
-</ol>
-<h3>3. Si su lote tiene más de 4 hectáreas (contorno):</h3>
-<ol>
-<li>Camina por el borde del lote, esquina por esquina.</li>
-<li>En cada esquina repita los pasos de la parte 2 y anote o envíe el punto.</li>
-<li>Siga siempre el mismo sentido y envíe todas las esquinas en orden (mínimo 4 puntos).</li>
-</ol>
-<h3>Consejos:</h3>
-<ul>
-<li>Los números deben tener 6 decimales.</li>
-<li>Espere unos segundos quieto antes de anotar, así el punto es más exacto.</li>
-<li>El mapa descargado dura aproximadamente un año. Si hace tiempo que no lo usa, actualícelo en "Mapas sin conexión".</li>
-<li>Mejor con buen clima y sin estar bajo árboles muy tupidos.</li>
-</ul>
-<p style="margin-top:15px"><strong>¿Dudas? Escríbame.</strong></p>
-<button class="btn" onclick="closeFarmerGuide()" style="margin-top:15px">Cerrar</button>
-</div>
-<div class="guide-lang" id="farmerEN">
-<h2 style="color:#3b2314;border:none">📱 Guide: how to capture your farm's coordinates with your phone</h2>
-<p>All you need is your phone. GPS works without internet, it just needs a clear view of the sky.</p>
-<h3>1. Before going to the farm (while you still have internet):</h3>
-<ol>
-<li>Open Google Maps.</li>
-<li>Tap your profile picture, top right.</li>
-<li>Tap "Offline maps".</li>
-<li>Tap "Select your own map".</li>
-<li>Move and zoom the area until it covers the whole farm (a bit bigger is safer).</li>
-<li>Tap "Download" and wait until it finishes.</li>
-</ol>
-<h3>2. At the farm, plot under 4 hectares (one single point):</h3>
-<ol>
-<li>Stand at a corner or the middle of the plot, in the open.</li>
-<li>Open Google Maps and wait for the blue dot (your location).</li>
-<li>Press and hold on the blue dot until a red pin appears.</li>
-<li>The numbers show at the top (Android) or at the bottom of the card (iPhone).<br>Example: <strong>4.123456,-74.123456</strong>.</li>
-<li>Tap the numbers to copy them and send them to me on WhatsApp with the farm name.</li>
-</ol>
-<h3>3. Plot over 4 hectares (outline):</h3>
-<ol>
-<li>Walk along the edge of the plot, corner by corner.</li>
-<li>At each corner repeat the steps from part 2.</li>
-<li>Always walk the same direction and send all corners in order (at least 4 points).</li>
-</ol>
-<h3>Tips:</h3>
-<ul>
-<li>Numbers need 6 decimal places.</li>
-<li>Stand still for a few seconds before saving, the point will be more accurate.</li>
-<li>The downloaded map lasts about a year. Haven't used it in a while? Update it under "Offline maps".</li>
-<li>Best in good weather and not under dense canopy.</li>
-</ul>
-<p style="margin-top:15px"><strong>Questions? Just message me.</strong></p>
-<button class="btn" onclick="closeFarmerGuide()" style="margin-top:15px">Close</button>
-</div>
-<div class="guide-lang" id="farmerDE">
-<h2 style="color:#3b2314;border:none">📱 Anleitung: Koordinaten Ihrer Finca mit dem Handy erfassen</h2>
-<p>Sie brauchen nur Ihr Handy. GPS funktioniert ohne Internet, es braucht nur freie Sicht zum Himmel.</p>
-<h3>1. Vor der Fahrt zur Finca (wo Sie noch Internet haben):</h3>
-<ol>
-<li>Öffnen Sie Google Maps.</li>
-<li>Tippen Sie oben rechts auf Ihr Profilbild.</li>
-<li>Tippen Sie auf "Offlinekarten".</li>
-<li>Tippen Sie auf "Eigene Karte auswählen".</li>
-<li>Verschieben und vergrößern Sie den Ausschnitt, bis die ganze Finca drauf ist (lieber etwas größer).</li>
-<li>Tippen Sie auf "Herunterladen" und warten, bis der Download fertig ist.</li>
-</ol>
-<h3>2. Auf der Finca, Parzelle unter 4 Hektar (ein einziger Punkt):</h3>
-<ol>
-<li>Gehen Sie an eine Ecke oder in die Mitte der Parzelle, unter freiem Himmel.</li>
-<li>Öffnen Sie Google Maps und warten Sie, bis der blaue Punkt (Ihr Standort) erscheint.</li>
-<li>Halten Sie den Finger auf dem blauen Punkt, bis ein roter Pin erscheint.</li>
-<li>Die Zahlen stehen oben (Android) bzw. unten in der Karte (iPhone).<br>Beispiel: <strong>4.123456,-74.123456</strong>.</li>
-<li>Zahlen antippen, kopieren und mir per WhatsApp schicken, mit dem Namen der Finca.</li>
-</ol>
-<h3>3. Parzelle über 4 Hektar (Umriss):</h3>
-<ol>
-<li>Gehen Sie den Rand der Parzelle ab, Ecke für Ecke.</li>
-<li>Wiederholen Sie an jeder Ecke die Schritte aus Teil 2.</li>
-<li>Immer in derselben Richtung, alle Ecken der Reihe nach schicken (mindestens 4 Punkte).</li>
-</ol>
-<h3>Tipps:</h3>
-<ul>
-<li>Die Zahlen brauchen 6 Nachkommastellen.</li>
-<li>Ein paar Sekunden ruhig stehen bleiben, dann ist der Punkt genauer.</li>
-<li>Die gespeicherte Karte hält etwa ein Jahr. Lange nicht genutzt? Unter "Offlinekarten" aktualisieren.</li>
-<li>Am besten bei gutem Wetter und nicht unter dichtem Blätterdach.</li>
-</ul>
-<p style="margin-top:15px"><strong>Fragen? Einfach melden.</strong></p>
-<button class="btn" onclick="closeFarmerGuide()" style="margin-top:15px">Schließen</button>
-</div>
-</div>
-</div>
-
 <script>
 var DEPTOS=["Amazonas","Antioquia","Arauca","Atlantico","Bogota D.C.","Bolivar","Boyaca","Caldas","Caqueta","Casanare","Cauca","Cesar","Choco","Cordoba","Cundinamarca","Guainia","Guaviare","Huila","La Guajira","Magdalena","Meta","Narino","Norte de Santander","Putumayo","Quindio","Risaralda","San Andres y Providencia","Santander","Sucre","Tolima","Valle del Cauca","Vaupes","Vichada"];
 var VARS=["Arabiga","Blend","Borbon","Borbonaji","Borbonrayado","Borbonrosado","Castillo","Castillo 2.0","Castillo El Rosario","Castillo El Tambo","Castillo General","Castillo La Trinidad","Castillo Naranjal","Castillo Paraguaicito","Castillo Pueblo Bello","Castillo Santa Barbara","Castillo Zonal Centro","Castillo Zonal Norte","Castillo Zonal Sur","Catimor","Catuai","Caturra","Caturra Chiroso","Caturra Papayo","Caturron","Cenicafe 1","Chiroso","Colombia","Criollo","Geisha","Java","Laurina","Maragogipe","Moka","Mundo Novo","Nacional","Otro","Pacamara","Pajarito","Papayo","Pink Bourbon","San Bernardo","Sidra","SL28","Tabi","Tipica","Wush Wush"];
@@ -556,10 +442,17 @@ prodUnit:{keys:["cargas","kg","arrobas"],es:["Cargas (125 kg)","Kilogramos (kg)"
 var ans={},coords=[],photos=[],lang="es",signData=null,map=null,markers=[];
 var SAVE_IDS=["auditId","auditDate","fincaNum","nombre","cedula","nombreFinca","ciudad","departamento","altitud","hectareas","variedades","blendDetails","plantas","fermentacion","fermHoras","loteSacos","cosecha","mitaca","trabFijo","trabTemp","administrador","propioMarca","telefono","prodCPS","prodUnit","factorRend","geoStatus","geoType","whispResult","mejora","cuppingNotes","humedad","factorTrill","declCheck"];
 
+// Vollständige Farmer-Anleitung in 3 Sprachen
+var FARMER_TEXT={
+es:"*Guía: cómo tomar las coordenadas de su finca con el celular*\n\nUsted solo necesita su celular. El GPS funciona sin internet, solo necesita ver el cielo.\n\n*1. Antes de ir a la finca (donde tenga internet):*\n1. Abra Google Maps.\n2. Toque su foto de perfil, arriba a la derecha.\n3. Toque \"Mapas sin conexión\".\n4. Toque \"Seleccionar un mapa propio\".\n5. Mueva y amplíe el área hasta cubrir toda la finca (mejor un poco más grande).\n6. Toque \"Descargar\" y espere a que termine.\n\n*2. En la finca, si su lote tiene menos de 4 hectáreas (un solo punto):*\n1. Vaya a una esquina del lote o al centro, a cielo abierto.\n2. Abra Google Maps. Espere a que aparezca el punto azul (su ubicación).\n3. Deje el dedo presionado sobre el punto azul hasta que salga un pin rojo.\n4. Los números aparecen arriba (Android) o abajo, al deslizar la tarjeta (iPhone).\nEjemplo: 4.123456,-74.123456.\n5. Toque los números para copiarlos y envíemelos por WhatsApp junto con el nombre de la finca.\n\n*3. Si su lote tiene más de 4 hectáreas (contorno):*\n1. Camine por el borde del lote, esquina por esquina.\n2. En cada esquina repita los pasos de la parte 2 y anote o envíe el punto.\n3. Siga siempre el mismo sentido y envíe todas las esquinas en orden (mínimo 4 puntos).\n\n*Consejos:*\n- Los números deben tener 6 decimales.\n- Espere unos segundos quieto antes de anotar, así el punto es más exacto.\n- El mapa descargado dura aproximadamente un año. Si hace tiempo que no lo usa, actualícelo en \"Mapas sin conexión\".\n- Mejor con buen clima y sin estar bajo árboles muy tupidos.\n\n¿Dudas? Escríbame.\n\nBarrique Coffee\nwww.Barrique.Coffee\n+57 310 679 89 88",
+en:"*Guide: how to capture your farm's coordinates with your phone*\n\nAll you need is your phone. GPS works without internet, it just needs a clear view of the sky.\n\n*1. Before going to the farm (while you still have internet):*\n1. Open Google Maps.\n2. Tap your profile picture, top right.\n3. Tap \"Offline maps\".\n4. Tap \"Select your own map\".\n5. Move and zoom the area until it covers the whole farm (a bit bigger is safer).\n6. Tap \"Download\" and wait until it finishes.\n\n*2. At the farm, plot under 4 hectares (one single point):*\n1. Stand at a corner or the middle of the plot, in the open.\n2. Open Google Maps and wait for the blue dot (your location).\n3. Press and hold on the blue dot until a red pin appears.\n4. The numbers show at the top (Android) or at the bottom of the card (iPhone).\nExample: 4.123456,-74.123456.\n5. Tap the numbers to copy them and send them to me on WhatsApp with the farm name.\n\n*3. Plot over 4 hectares (outline):*\n1. Walk along the edge of the plot, corner by corner.\n2. At each corner repeat the steps from part 2.\n3. Always walk the same direction and send all corners in order (at least 4 points).\n\n*Tips:*\n- Numbers need 6 decimal places.\n- Stand still for a few seconds before saving, the point will be more accurate.\n- The downloaded map lasts about a year. Haven't used it in a while? Update it under \"Offline maps\".\n- Best in good weather and not under dense canopy.\n\nQuestions? Just message me.\n\nBarrique Coffee\nwww.Barrique.Coffee\n+57 310 679 89 88",
+de:"*Anleitung: Koordinaten Ihrer Finca mit dem Handy erfassen*\n\nSie brauchen nur Ihr Handy. GPS funktioniert ohne Internet, es braucht nur freie Sicht zum Himmel.\n\n*1. Vor der Fahrt zur Finca (wo Sie noch Internet haben):*\n1. Öffnen Sie Google Maps.\n2. Tippen Sie oben rechts auf Ihr Profilbild.\n3. Tippen Sie auf \"Offlinekarten\".\n4. Tippen Sie auf \"Eigene Karte auswählen\".\n5. Verschieben und vergrößern Sie den Ausschnitt, bis die ganze Finca drauf ist (lieber etwas größer).\n6. Tippen Sie auf \"Herunterladen\" und warten, bis der Download fertig ist.\n\n*2. Auf der Finca, Parzelle unter 4 Hektar (ein einziger Punkt):*\n1. Gehen Sie an eine Ecke oder in die Mitte der Parzelle, unter freiem Himmel.\n2. Öffnen Sie Google Maps und warten Sie, bis der blaue Punkt (Ihr Standort) erscheint.\n3. Halten Sie den Finger auf dem blauen Punkt, bis ein roter Pin erscheint.\n4. Die Zahlen stehen oben (Android) bzw. unten in der Karte (iPhone). Beispiel: 4.123456,-74.123456.\n5. Zahlen antippen, kopieren und mir per WhatsApp schicken, mit dem Namen der Finca.\n\n*3. Parzelle über 4 Hektar (Umriss):*\n1. Gehen Sie den Rand der Parzelle ab, Ecke für Ecke.\n2. Wiederholen Sie an jeder Ecke die Schritte aus Teil 2.\n3. Immer in derselben Richtung, alle Ecken der Reihe nach schicken (mindestens 4 Punkte).\n\n*Tipps:*\n- Die Zahlen brauchen 6 Nachkommastellen.\n- Ein paar Sekunden ruhig stehen bleiben, dann ist der Punkt genauer.\n- Die gespeicherte Karte hält etwa ein Jahr. Lange nicht genutzt? Unter \"Offlinekarten\" aktualisieren.\n- Am besten bei gutem Wetter und nicht unter dichtem Blätterdach.\n\nFragen? Einfach melden.\n\nBarrique Coffee\nwww.Barrique.Coffee\n+57 310 679 89 88"
+};
+
 var L={
-es:{t:"Barrique Coffee - Auditoria & EUDR",g:"Guardar",n:"Nueva",p:"Certificado / PDF",s1:"1. Datos Generales, Produccion y Rendimiento",s2:"2. Geolocalizacion EUDR & Importador UE",s3:"3. Protocolo Catacion SCA",s4:"4. Cuestionario de 60 Preguntas",s5:"5. Fotos, Plan de Mejora, Declaracion & Ley 1581",spec:"✓ ¡ESPECIALTY COFFEE!",nospec:"✗ No alcanza estandar Specialty",gestion:"Gestion & Respaldo (Offline)",tp:"Total Preguntas",sc:"SCA",gt:"GRAND TOTAL",scaTot:"Puntaje SCA",firma:"Firma del Productor",mejora:"Plan de Mejora / Observaciones",geoStatus:"Verificacion",geoType:"Geometria",whispResult:"Deforestacion",auditId:"Codigo",auditDate:"Fecha",fincaNum:"Finca Nr.",nombre:"Productor(a)",cedula:"Cédula",nombreFinca:"Nombre Finca",ciudad:"Ciudad / Municipio",departamento:"Departamento",altitud:"Altitud (m)",hectareas:"Hectareas en Cafe",variedades:"Variedades",blendDet:"Detalles Blend",plantas:"Plantas",fermentacion:"Proceso",fermHoras:"Horas Fermentacion",loteSacos:"Lote / Sacos",cosecha:"Cosecha",mitaca:"Mitaca",trabFijo:"Trabajadores Fijos",trabTemp:"Trabajadores Temp.",administrador:"Administrador",propioMarca:"Marca Propia",telefono:"Telefono",prodCPS:"Produccion CPS",prodUnit:"Unidad",factorRend:"Factor Rendimiento",humedad:"Humedad (%)",defects:"Defectos (restar)",notes:"Notas de Cata (Aroma & Sabor)",totalDefects:"Total Defectos (restar):",dh_cups:"# tazas",dh_int:"Intensidad",dh_tot:"= Total",b_geo:"GeoJSON",b_finca:"📄 Export Finca",b_buyer:"📦 Export Comprador",b_bak:"Backup",b_imp:"Importar",b_csv:"CSV",b_gps:"📍 Capturar GPS",b_gpsmanual:"Manual",b_gpsundo:"Deshacer",b_gpsclear:"Borrar",b_photo:"📷 Agregar Fotos",b_clearsign:"Borrar Firma",b_guide:"📖 Guía Geo",b_farmer:"📱 Caficultor(a)",trilladora:"Trilladora presente en la finca",trill_title:"🏭 Trilladora presente:",factorTrill:"Factor Trilladora",cafeVerde:"Cafe Verde (kg)",trill_formula:"Formula: (kg Pergamino × 70) / Factor",ley1581:"Acepto tratamiento de datos segun Ley 1581 de 2012 (Colombia)",decl:"Declaración de datos de la finca",declTitle:"Declaración de datos de la finca",nocoord:"Sin coordenadas.",mapph:"Aún no hay coordenadas",yield:"Produccion: {a} kg CPS → {b} kg Cafe Excelso ({c})",f_lbl:"Total:",f_pdf:"📄 PDF",f_wa:"📱 WhatsApp",f_em:"✉️ Email",cert_title:"Certificado de auditoria de finca cafetera",cert_intro:"DESPUES DE UNA EXHAUSTIVA AUDITORIA DE LA",cert_pass:"LLEGUE A LA CONCLUSION DE QUE SU FINCA EN ESTE MOMENTO ESTA LISTA PARA EL MERCADO INTERNACIONAL. SE ADJUNTA UN RESUMEN DETALLADO.",cert_fail:"Resultado de la evaluacion interna: los criterios de calidad no fueron alcanzados. Se adjunta el detalle para su mejora.",cert_pts:"POSIBLES PUNTOS: 700 - SUS PUNTOS: ",cert_fecha:"Fecha",err_nocoord:"No hay coordenadas capturadas, export abortado.",err_quota:"Almacenamiento lleno. Exporta un backup y borra auditorias antiguas.",saco:"saco",sacos:"sacos",auditHeader:"Auditoría de 60 Preguntas",qNum:"#",qText:"Pregunta",qScore:"Puntaje",declProducer:"Firma del productor:",declPlace:"Lugar y fecha:",declKlaus:"Yo, Klaus Klein, Barrique Coffee (Café Export Colombia), confirmo que recolecté estos datos personalmente en la finca el",declKlausSign:"Firma:",declIntro:"Yo, {nombre}, con cédula No. {cedula}, declaro que los datos de mi finca {finca}, ubicada en {ciudad}, {depto}, son correctos:",declCoords:"- Coordenadas GPS:\n{coords}",declArea:"- Área del lote: {area} hectáreas",declVar:"- Variedad(es) de café: {variedad}",declHarvest:"- Épocas de cosecha: {cosecha}"},
-en:{t:"Barrique Coffee - Farm Audit & EUDR",g:"Save",n:"New",p:"Certificate / PDF",s1:"1. General Farm Data, Yield & Conversion",s2:"2. EUDR Geolocation & EU Importer",s3:"3. SCA Cupping Protocol",s4:"4. 60-Question Audit",s5:"5. Photos, Action Plan, Declaration & Legal",spec:"✓ SPECIALTY COFFEE!",nospec:"✗ Does not meet Specialty standard",gestion:"Management & Backup (Offline)",tp:"Total Questions",sc:"SCA",gt:"GRAND TOTAL",scaTot:"SCA Score",firma:"Producer Signature",mejora:"Action Plan / Notes",geoStatus:"Verification",geoType:"Geometry",whispResult:"Deforestation",auditId:"Code",auditDate:"Date",fincaNum:"Farm No.",nombre:"Producer",cedula:"ID Number",nombreFinca:"Farm Name",ciudad:"City / Municipality",departamento:"Department",altitud:"Altitude (m)",hectareas:"Coffee Hectares",variedades:"Varieties",blendDet:"Blend Details",plantas:"Plants",fermentacion:"Process",fermHoras:"Fermentation Hours",loteSacos:"Lot / Bags",cosecha:"Harvest",mitaca:"Second Harvest",trabFijo:"Permanent Workers",trabTemp:"Temporary Workers",administrador:"Administrator",propioMarca:"Own Brand",telefono:"Phone",prodCPS:"Production CPS",prodUnit:"Unit",factorRend:"Yield Factor",humedad:"Moisture (%)",defects:"Defects (subtract)",notes:"Cupping Notes (Aroma & Flavor)",totalDefects:"Total Defects (subtract):",dh_cups:"# cups",dh_int:"Intensity",dh_tot:"= Total",b_geo:"GeoJSON",b_finca:"📄 Farm Export",b_buyer:"📦 Buyer Export",b_bak:"Backup",b_imp:"Import",b_csv:"CSV",b_gps:"📍 Capture GPS",b_gpsmanual:"Manual",b_gpsundo:"Undo",b_gpsclear:"Clear",b_photo:"📷 Add Photos",b_clearsign:"Clear Signature",b_guide:"📖 Geo Guide",b_farmer:"📱 Farmer",trilladora:"Trilladora present on the farm",trill_title:"🏭 Trilladora present:",factorTrill:"Trilladora Factor",cafeVerde:"Green Coffee (kg)",trill_formula:"Formula: (parchment kg × 70) / Factor",ley1581:"I accept data processing according to Law 1581 of 2012 (Colombia)",decl:"Declaration of farm data",declTitle:"Declaration of farm data",nocoord:"No coordinates.",mapph:"No coordinates captured yet",yield:"Production: {a} kg CPS → {b} kg Green Coffee ({c})",f_lbl:"Total:",f_pdf:"📄 PDF",f_wa:"📱 WhatsApp",f_em:"✉️ Email",cert_title:"Coffee farm audit certificate",cert_intro:"AFTER A THOROUGH AUDIT OF THE",cert_pass:"WE CONCLUDE THAT YOUR FARM IS CURRENTLY READY FOR THE INTERNATIONAL MARKET. A DETAILED SUMMARY IS ATTACHED.",cert_fail:"Result of internal evaluation: quality criteria were not met. Details attached for improvement.",cert_pts:"POSSIBLE POINTS: 700 - YOUR POINTS: ",cert_fecha:"Date",err_nocoord:"No coordinates captured, export aborted.",err_quota:"Storage full. Please export a backup and delete old audits.",saco:"sack",sacos:"sacks",auditHeader:"60-Question Audit",qNum:"#",qText:"Question",qScore:"Score",declProducer:"Producer's signature:",declPlace:"Place and date:",declKlaus:"I, Klaus Klein, Barrique Coffee (Café Export Colombia), confirm that I collected this data personally at the farm on",declKlausSign:"Signature:",declIntro:"I, {nombre}, ID No. {cedula}, declare that the data for my farm {finca}, located in {ciudad}, {depto}, is correct:",declCoords:"- GPS coordinates:\n{coords}",declArea:"- Plot area: {area} hectares",declVar:"- Coffee variety/varieties: {variedad}",declHarvest:"- Harvest seasons: {cosecha}"},
-de:{t:"Barrique Coffee - Finca-Audit & EUDR",g:"Speichern",n:"Neu",p:"Zertifikat / PDF",s1:"1. Stammdaten, Ertrag & Umrechnung",s2:"2. EUDR-Geolokalisierung & EU-Importeur",s3:"3. SCA-Cupping-Protokoll",s4:"4. 60-Fragen-Katalog",s5:"5. Fotos, Verbesserungsplan, Erklärung & Datenschutz",spec:"✓ SPECIALTY COFFEE!",nospec:"✗ Erreicht Specialty-Standard nicht",gestion:"Verwaltung & Backup (Offline)",tp:"Fragen gesamt",sc:"SCA",gt:"GESAMT",scaTot:"SCA-Punktzahl",firma:"Unterschrift Produzent",mejora:"Verbesserungsplan / Notizen",geoStatus:"Verifikation",geoType:"Geometrie",whispResult:"Entwaldung",auditId:"Code",auditDate:"Datum",fincaNum:"Finca Nr.",nombre:"Produzent(in)",cedula:"Ausweis Nr.",nombreFinca:"Finca-Name",ciudad:"Stadt / Gemeinde",departamento:"Departamento",altitud:"Hoehe (m)",hectareas:"Ha in Cafe",variedades:"Varietaeten",blendDet:"Blend Details",plantas:"Pflanzen",fermentacion:"Prozess",fermHoras:"Fermentationsstunden",loteSacos:"Lot / Saecke",cosecha:"Ernte",mitaca:"Zweiternte",trabFijo:"Feste Arbeiter",trabTemp:"Temp. Arbeiter",administrador:"Verwalter",propioMarca:"Eigene Marke",telefono:"Telefon",prodCPS:"Produktion CPS",prodUnit:"Einheit",factorRend:"Ertragsfaktor",humedad:"Feuchtigkeit (%)",defects:"Defekte (abzug)",notes:"Cuppingnotizen (Aroma & Geschmack)",totalDefects:"Total Defekte (abzug):",dh_cups:"# Tassen",dh_int:"Intensitaet",dh_tot:"= Total",b_geo:"GeoJSON",b_finca:"📄 Finca Export",b_buyer:"📦 Käufer Export",b_bak:"Backup",b_imp:"Importieren",b_csv:"CSV",b_gps:"📍 GPS erfassen",b_gpsmanual:"Manuell",b_gpsundo:"Rueckgaengig",b_gpsclear:"Loeschen",b_photo:"📷 Fotos hinzufuegen",b_clearsign:"Unterschrift loeschen",b_guide:"📖 Geo Anleitung",b_farmer:"📱 Produzent(in)",trilladora:"Trilladora auf der Finca vorhanden",trill_title:"🏭 Trilladora vorhanden:",factorTrill:"Trilladora-Faktor",cafeVerde:"Gruener Kaffee (kg)",trill_formula:"Formel: (kg Pergament × 70) / Faktor",ley1581:"Ich akzeptiere die Datenverarbeitung gemaess Gesetz 1581 von 2012 (Kolumbien)",decl:"Erklärung zu den Finca-Daten",declTitle:"Erklärung zu den Finca-Daten",nocoord:"Keine Koordinaten.",mapph:"Noch keine Koordinaten erfasst",yield:"Produktion: {a} kg CPS → {b} kg Cafe Excelso ({c})",f_lbl:"Gesamt:",f_pdf:"📄 PDF",f_wa:"📱 WhatsApp",f_em:"✉️ Email",cert_title:"Kaffeefarm-Audit-Zertifikat",cert_intro:"NACH EINER GRUENDLICHEN AUDITIERUNG DER",cert_pass:"KOMMEN WIR ZU DEM ERGEBNIS, DASS IHRE FINCA DERZEIT FUER DEN INTERNATIONALEN MARKT BEREIT IST. EINE DETAILLIERTE ZUSAMMENFASSUNG IST BEIGEFUEGT.",cert_fail:"Ergebnis der internen Bewertung: Die Qualitätskriterien wurden nicht erreicht. Details zur Verbesserung sind beigefuegt.",cert_pts:"MÖGLICHE PUNKTE: 700 - IHRE PUNKTE: ",cert_fecha:"Datum",err_nocoord:"Keine Koordinaten erfasst, Export abgebrochen.",err_quota:"Speicher voll. Bitte Backup exportieren und alte Audits löschen.",saco:"Sack",sacos:"Saecke",auditHeader:"60-Fragen-Audit",qNum:"#",qText:"Frage",qScore:"Punkte",declProducer:"Unterschrift des Produzenten:",declPlace:"Ort und Datum:",declKlaus:"Ich, Klaus Klein, Barrique Coffee (Café Export Colombia), bestätige, dass ich diese Daten am",declKlausSign:"Unterschrift:",declIntro:"Ich, {nombre}, Ausweis Nr. {cedula}, erkläre, dass die Angaben zu meiner Finca {finca} in {ciudad}, {depto} korrekt sind:",declCoords:"- GPS-Koordinaten:\n{coords}",declArea:"- Fläche der Parzelle: {area} Hektar",declVar:"- Kaffeevarietät(en): {variedad}",declHarvest:"- Erntezeiten: {cosecha}"}
+es:{t:"Barrique Coffee - Auditoria & EUDR",g:"Guardar",n:"Nueva",p:"Certificado / PDF",s1:"1. Datos Generales, Produccion y Rendimiento",s2:"2. Geolocalizacion EUDR & Importador UE",s3:"3. Protocolo Catacion SCA",s4:"4. Cuestionario de 60 Preguntas",s5:"5. Fotos, Plan de Mejora, Declaracion & Ley 1581",spec:"✓ ¡ESPECIALTY COFFEE!",nospec:"✗ No alcanza estandar Specialty",gestion:"Gestion & Respaldo (Offline)",tp:"Total Preguntas",sc:"SCA",gt:"GRAND TOTAL",scaTot:"Puntaje SCA",firma:"Firma del Productor",mejora:"Plan de Mejora / Observaciones",geoStatus:"Verificacion",geoType:"Geometria",whispResult:"Deforestacion",auditId:"Codigo",auditDate:"Fecha",fincaNum:"Finca Nr.",nombre:"Productor(a)",cedula:"Cédula",nombreFinca:"Nombre Finca",ciudad:"Ciudad / Municipio",departamento:"Departamento",altitud:"Altitud (m)",hectareas:"Hectareas en Cafe",variedades:"Variedades",blendDet:"Detalles Blend",plantas:"Plantas",fermentacion:"Proceso",fermHoras:"Horas Fermentacion",loteSacos:"Lote / Sacos",cosecha:"Cosecha",mitaca:"Mitaca",trabFijo:"Trabajadores Fijos",trabTemp:"Trabajadores Temp.",administrador:"Administrador",propioMarca:"Marca Propia",telefono:"Telefono",prodCPS:"Produccion CPS",prodUnit:"Unidad",factorRend:"Factor Rendimiento",humedad:"Humedad (%)",defects:"Defectos (restar)",notes:"Notas de Cata (Aroma & Sabor)",totalDefects:"Total Defectos (restar):",dh_cups:"# tazas",dh_int:"Intensidad",dh_tot:"= Total",b_geo:"GeoJSON",b_finca:"📄 Export Finca",b_buyer:"📦 Export Comprador",b_bak:"Backup",b_imp:"Importar",b_csv:"CSV",b_gps:"📍 Capturar GPS",b_gpsmanual:"Manual",b_gpsundo:"Deshacer",b_gpsclear:"Borrar",b_photo:"📷 Agregar Fotos",b_clearsign:"Borrar Firma",b_guide:"📖 Guía Geo",trilladora:"Trilladora presente en la finca",trill_title:"🏭 Trilladora presente:",factorTrill:"Factor Trilladora",cafeVerde:"Cafe Verde (kg)",trill_formula:"Formula: (kg Pergamino × 70) / Factor",ley1581:"Acepto tratamiento de datos segun Ley 1581 de 2012 (Colombia)",decl:"Declaración de datos de la finca",declTitle:"Declaración de datos de la finca",nocoord:"Sin coordenadas.",mapph:"Aún no hay coordenadas",yield:"Produccion: {a} kg CPS → {b} kg Cafe Excelso ({c})",f_lbl:"Total:",f_pdf:"📄 PDF",f_wa:"📱 WhatsApp",f_em:"✉️ Email",cert_title:"Certificado de auditoria de finca cafetera",cert_intro:"DESPUES DE UNA EXHAUSTIVA AUDITORIA DE LA",cert_pass:"LLEGUE A LA CONCLUSION DE QUE SU FINCA EN ESTE MOMENTO ESTA LISTA PARA EL MERCADO INTERNACIONAL. SE ADJUNTA UN RESUMEN DETALLADO.",cert_fail:"Resultado de la evaluacion interna: los criterios de calidad no fueron alcanzados. Se adjunta el detalle para su mejora.",cert_pts:"POSIBLES PUNTOS: 700 - SUS PUNTOS: ",cert_fecha:"Fecha",err_nocoord:"No hay coordenadas capturadas, export abortado.",err_quota:"Almacenamiento lleno. Exporta un backup y borra auditorias antiguas.",saco:"saco",sacos:"sacos",auditHeader:"Auditoría de 60 Preguntas",qNum:"#",qText:"Pregunta",qScore:"Puntaje",declProducer:"Firma del productor:",declPlace:"Lugar y fecha:",declKlaus:"Yo, Klaus Klein, Barrique Coffee (Café Export Colombia), confirmo que recolecté estos datos personalmente en la finca el",declKlausSign:"Firma:",declIntro:"Yo, {nombre}, con cédula No. {cedula}, declaro que los datos de mi finca {finca}, ubicada en {ciudad}, {depto}, son correctos:",declCoords:"- Coordenadas GPS:\n{coords}",declArea:"- Área del lote: {area} hectáreas",declVar:"- Variedad(es) de café: {variedad}",declHarvest:"- Épocas de cosecha: {cosecha}",statusPass:"✅ Auditoría aprobada",statusFail:"⚠️ Auditoría no aprobada"},
+en:{t:"Barrique Coffee - Farm Audit & EUDR",g:"Save",n:"New",p:"Certificate / PDF",s1:"1. General Farm Data, Yield & Conversion",s2:"2. EUDR Geolocation & EU Importer",s3:"3. SCA Cupping Protocol",s4:"4. 60-Question Audit",s5:"5. Photos, Action Plan, Declaration & Legal",spec:"✓ SPECIALTY COFFEE!",nospec:"✗ Does not meet Specialty standard",gestion:"Management & Backup (Offline)",tp:"Total Questions",sc:"SCA",gt:"GRAND TOTAL",scaTot:"SCA Score",firma:"Producer Signature",mejora:"Action Plan / Notes",geoStatus:"Verification",geoType:"Geometry",whispResult:"Deforestation",auditId:"Code",auditDate:"Date",fincaNum:"Farm No.",nombre:"Producer",cedula:"ID Number",nombreFinca:"Farm Name",ciudad:"City / Municipality",departamento:"Department",altitud:"Altitude (m)",hectareas:"Coffee Hectares",variedades:"Varieties",blendDet:"Blend Details",plantas:"Plants",fermentacion:"Process",fermHoras:"Fermentation Hours",loteSacos:"Lot / Bags",cosecha:"Harvest",mitaca:"Second Harvest",trabFijo:"Permanent Workers",trabTemp:"Temporary Workers",administrador:"Administrator",propioMarca:"Own Brand",telefono:"Phone",prodCPS:"Production CPS",prodUnit:"Unit",factorRend:"Yield Factor",humedad:"Moisture (%)",defects:"Defects (subtract)",notes:"Cupping Notes (Aroma & Flavor)",totalDefects:"Total Defects (subtract):",dh_cups:"# cups",dh_int:"Intensity",dh_tot:"= Total",b_geo:"GeoJSON",b_finca:"📄 Farm Export",b_buyer:"📦 Buyer Export",b_bak:"Backup",b_imp:"Import",b_csv:"CSV",b_gps:"📍 Capture GPS",b_gpsmanual:"Manual",b_gpsundo:"Undo",b_gpsclear:"Clear",b_photo:"📷 Add Photos",b_clearsign:"Clear Signature",b_guide:"📖 Geo Guide",trilladora:"Trilladora present on the farm",trill_title:"🏭 Trilladora present:",factorTrill:"Trilladora Factor",cafeVerde:"Green Coffee (kg)",trill_formula:"Formula: (parchment kg × 70) / Factor",ley1581:"I accept data processing according to Law 1581 of 2012 (Colombia)",decl:"Declaration of farm data",declTitle:"Declaration of farm data",nocoord:"No coordinates.",mapph:"No coordinates captured yet",yield:"Production: {a} kg CPS → {b} kg Green Coffee ({c})",f_lbl:"Total:",f_pdf:"📄 PDF",f_wa:"📱 WhatsApp",f_em:"✉️ Email",cert_title:"Coffee farm audit certificate",cert_intro:"AFTER A THOROUGH AUDIT OF THE",cert_pass:"WE CONCLUDE THAT YOUR FARM IS CURRENTLY READY FOR THE INTERNATIONAL MARKET. A DETAILED SUMMARY IS ATTACHED.",cert_fail:"Result of internal evaluation: quality criteria were not met. Details attached for improvement.",cert_pts:"POSSIBLE POINTS: 700 - YOUR POINTS: ",cert_fecha:"Date",err_nocoord:"No coordinates captured, export aborted.",err_quota:"Storage full. Please export a backup and delete old audits.",saco:"sack",sacos:"sacks",auditHeader:"60-Question Audit",qNum:"#",qText:"Question",qScore:"Score",declProducer:"Producer's signature:",declPlace:"Place and date:",declKlaus:"I, Klaus Klein, Barrique Coffee (Café Export Colombia), confirm that I collected this data personally at the farm on",declKlausSign:"Signature:",declIntro:"I, {nombre}, ID No. {cedula}, declare that the data for my farm {finca}, located in {ciudad}, {depto}, is correct:",declCoords:"- GPS coordinates:\n{coords}",declArea:"- Plot area: {area} hectares",declVar:"- Coffee variety/varieties: {variedad}",declHarvest:"- Harvest seasons: {cosecha}",statusPass:"✅ Audit passed",statusFail:"⚠️ Audit failed"},
+de:{t:"Barrique Coffee - Finca-Audit & EUDR",g:"Speichern",n:"Neu",p:"Zertifikat / PDF",s1:"1. Stammdaten, Ertrag & Umrechnung",s2:"2. EUDR-Geolokalisierung & EU-Importeur",s3:"3. SCA-Cupping-Protokoll",s4:"4. 60-Fragen-Katalog",s5:"5. Fotos, Verbesserungsplan, Erklärung & Datenschutz",spec:"✓ SPECIALTY COFFEE!",nospec:"✗ Erreicht Specialty-Standard nicht",gestion:"Verwaltung & Backup (Offline)",tp:"Fragen gesamt",sc:"SCA",gt:"GESAMT",scaTot:"SCA-Punktzahl",firma:"Unterschrift Produzent",mejora:"Verbesserungsplan / Notizen",geoStatus:"Verifikation",geoType:"Geometrie",whispResult:"Entwaldung",auditId:"Code",auditDate:"Datum",fincaNum:"Finca Nr.",nombre:"Produzent(in)",cedula:"Ausweis Nr.",nombreFinca:"Finca-Name",ciudad:"Stadt / Gemeinde",departamento:"Departamento",altitud:"Hoehe (m)",hectareas:"Ha in Cafe",variedades:"Varietaeten",blendDet:"Blend Details",plantas:"Pflanzen",fermentacion:"Prozess",fermHoras:"Fermentationsstunden",loteSacos:"Lot / Saecke",cosecha:"Ernte",mitaca:"Zweiternte",trabFijo:"Feste Arbeiter",trabTemp:"Temp. Arbeiter",administrador:"Verwalter",propioMarca:"Eigene Marke",telefono:"Telefon",prodCPS:"Produktion CPS",prodUnit:"Einheit",factorRend:"Ertragsfaktor",humedad:"Feuchtigkeit (%)",defects:"Defekte (abzug)",notes:"Cuppingnotizen (Aroma & Geschmack)",totalDefects:"Total Defekte (abzug):",dh_cups:"# Tassen",dh_int:"Intensitaet",dh_tot:"= Total",b_geo:"GeoJSON",b_finca:"📄 Finca Export",b_buyer:"📦 Käufer Export",b_bak:"Backup",b_imp:"Importieren",b_csv:"CSV",b_gps:"📍 GPS erfassen",b_gpsmanual:"Manuell",b_gpsundo:"Rueckgaengig",b_gpsclear:"Loeschen",b_photo:"📷 Fotos hinzufuegen",b_clearsign:"Unterschrift loeschen",b_guide:"📖 Geo Anleitung",trilladora:"Trilladora auf der Finca vorhanden",trill_title:"🏭 Trilladora vorhanden:",factorTrill:"Trilladora-Faktor",cafeVerde:"Gruener Kaffee (kg)",trill_formula:"Formel: (kg Pergament × 70) / Faktor",ley1581:"Ich akzeptiere die Datenverarbeitung gemaess Gesetz 1581 von 2012 (Kolumbien)",decl:"Erklärung zu den Finca-Daten",declTitle:"Erklärung zu den Finca-Daten",nocoord:"Keine Koordinaten.",mapph:"Noch keine Koordinaten erfasst",yield:"Produktion: {a} kg CPS → {b} kg Cafe Excelso ({c})",f_lbl:"Gesamt:",f_pdf:"📄 PDF",f_wa:"📱 WhatsApp",f_em:"✉️ Email",cert_title:"Kaffeefarm-Audit-Zertifikat",cert_intro:"NACH EINER GRUENDLICHEN AUDITIERUNG DER",cert_pass:"KOMMEN WIR ZU DEM ERGEBNIS, DASS IHRE FINCA DERZEIT FUER DEN INTERNATIONALEN MARKT BEREIT IST. EINE DETAILLIERTE ZUSAMMENFASSUNG IST BEIGEFUEGT.",cert_fail:"Ergebnis der internen Bewertung: Die Qualitätskriterien wurden nicht erreicht. Details zur Verbesserung sind beigefuegt.",cert_pts:"MÖGLICHE PUNKTE: 700 - IHRE PUNKTE: ",cert_fecha:"Datum",err_nocoord:"Keine Koordinaten erfasst, Export abgebrochen.",err_quota:"Speicher voll. Bitte Backup exportieren und alte Audits löschen.",saco:"Sack",sacos:"Saecke",auditHeader:"60-Fragen-Audit",qNum:"#",qText:"Frage",qScore:"Punkte",declProducer:"Unterschrift des Produzenten:",declPlace:"Ort und Datum:",declKlaus:"Ich, Klaus Klein, Barrique Coffee (Café Export Colombia), bestätige, dass ich diese Daten am",declKlausSign:"Unterschrift:",declIntro:"Ich, {nombre}, Ausweis Nr. {cedula}, erkläre, dass die Angaben zu meiner Finca {finca} in {ciudad}, {depto} korrekt sind:",declCoords:"- GPS-Koordinaten:\n{coords}",declArea:"- Fläche der Parzelle: {area} Hektar",declVar:"- Kaffeevarietät(en): {variedad}",declHarvest:"- Erntezeiten: {cosecha}",statusPass:"✅ Audit positiv abgeschlossen",statusFail:"⚠️ Audit nicht bestanden"}
 };
 
 function updateCosecha(){
@@ -635,7 +528,6 @@ document.getElementById('b_gpsclear').textContent=t.b_gpsclear;
 document.getElementById('b_photo').textContent=t.b_photo;
 document.getElementById('b_clearsign').textContent=t.b_clearsign;
 document.getElementById('b_guide').textContent=t.b_guide;
-document.getElementById('b_farmer').textContent=t.b_farmer;
 document.getElementById('f_lbl').textContent=t.f_lbl;
 document.getElementById('f_pdf').textContent=t.f_pdf;
 document.getElementById('f_wa').textContent=t.f_wa;
@@ -663,7 +555,7 @@ document.getElementById('ben').className='lbtn'+(l==='en'?' active':'');
 document.getElementById('bde').className='lbtn'+(l==='de'?' active':'');
 for(var k in t){var el=document.getElementById('lab_'+k);if(el)el.textContent=t[k]}
 fillOpt('fermentacion');fillOpt('geoStatus');fillOpt('geoType');fillOpt('whispResult');fillOpt('prodUnit');
-buildSCA();buildQuestions();updateGuide();updateFarmerGuide();updateDeclLang();
+buildSCA();buildQuestions();updateGuide();updateDeclLang();
 for(var n in ans){paintQ(n);for(var v=0;v<=10;v++){var b=document.getElementById('qb'+n+'_'+v);if(b)b.className='sbtn'+(v===ans[n]?' active':'')}}
 calcSCA();calcYield();calcTotal();updateDeclText();
 }
@@ -688,13 +580,12 @@ var variedad=document.getElementById('variedades').value;
 if(variedad==='Blend')variedad+=' ('+(document.getElementById('blendDetails').value||'')+')';
 variedad=variedad||'[variedades]';
 var cosecha=document.getElementById('cosecha').value||'[meses]';
-// FIX: Datum automatisch - entweder aus dem Feld oder heute
 var fecha=document.getElementById('auditDate').value;
 if(!fecha) fecha=getToday();
 var lugar=ciudad&&ciudad!=='[municipio]'?ciudad+', '+fecha:fecha;
 
 var producerSignImg = signData ? '<img src="'+signData+'" style="height:40px;mix-blend-mode:multiply">' : '______________';
-var klausSignImg = '<img src="unterschrift.png" style="height:40px;mix-blend-mode:multiply">';
+var klausSignImg = '<img src="unterschrift.jpg" style="height:40px;mix-blend-mode:multiply">';
 
 var t=L[lang];
 var intro=t.declIntro.replace('{nombre}',nombre).replace('{cedula}',cedula).replace('{finca}',finca).replace('{ciudad}',ciudad).replace('{depto}',depto);
@@ -757,7 +648,7 @@ function generatePDF(htmlContent, filename) {
 }
 
 var IMG_LOGO='<img src="Logo.png" style="height:60px">';
-var KLAUS_SIGN_IMG='<img src="unterschrift.png" style="height:40px;mix-blend-mode:multiply">';
+var KLAUS_SIGN_IMG='<img src="unterschrift.jpg" style="height:40px;mix-blend-mode:multiply">';
 
 function buildFullHTML(d){
 var pass=(parseFloat(d.scaTot)>=83&&countAns(d.answers)>=360);
@@ -774,7 +665,8 @@ return h}
 function buildBuyerHTML(d){
 var pass=(parseFloat(d.scaTot)>=83&&countAns(d.answers)>=360);
 var grandTotal=document.getElementById('qGrand').textContent;
-var status=pass?"✅ Audit positiv abgeschlossen ("+grandTotal+"/700) · ✅ EUDR-konform":"⚠️ Audit nicht bestanden";
+// FIX: Status jetzt aus L[lang] statt hartcodiert auf Deutsch
+var status=pass?L[lang].statusPass+" ("+grandTotal+"/700) · ✅ EUDR-konform":L[lang].statusFail;
 var variedad=d.variedades==='Blend'?d.variedades+' ('+d.blendDetails+')':d.variedades;
 var h='<div class="header">'+IMG_LOGO+'<div class="contact"><strong>Café Export Colombia</strong><br>Calle 127B 52-68, Bl. 2, Apto 207<br>Bogotá / Niza IX, 111111<br>+57 310 679 89 88<br>kk@Barrique.Coffee<br>www.Barrique.Coffee</div></div><h1>'+L[lang].cert_title+'</h1><div class="info"><strong>Finca:</strong> '+(d.nombreFinca||'-')+'<br><strong>Productor(a):</strong> '+(d.nombre||'-')+'<br><strong>Cédula:</strong> '+(d.cedula||'-')+'<br><strong>Region:</strong> '+(d.ciudad||'-')+', '+(d.departamento||'-')+'<br><strong>Altitud:</strong> '+(d.altitud||'-')+' m<br><strong>Variedad:</strong> '+(variedad||'-')+'<br><strong>Proceso:</strong> '+(d.fermentacion||'-')+'<br><strong>Cosecha:</strong> '+(d.cosecha||'-')+'</div><div class="score" style="font-size:1.5rem;padding:15px;background:#d4edda;border-radius:6px">'+status+'</div><h2>Cupping Profile</h2><div class="notes"><strong>Aroma & Sabor:</strong> '+(d.cuppingNotes||'-')+'<br><strong>SCA Score:</strong> '+d.scaTot+' / 100<br><strong>Humedad:</strong> '+(d.humedad||'-')+'%</div><h2>Fotos</h2><div class="photos">';for(var i=0;i<d.photos.length;i++)h+='<img src="'+d.photos[i]+'">';
 h+='</div><div class="footer"><div></div><div style="text-align:center">'+IMG_LOGO.replace('60px','50px')+'<div style="border-top:1px solid #333;padding-top:5px"><strong>KLAUS KLEIN</strong><br>CEO Café Export Colombia<br>'+KLAUS_SIGN_IMG+'</div></div></div>';
@@ -801,7 +693,7 @@ var depto=d.departamento||'-';
 var sca=d.scaTot||'0.00';
 var total=document.getElementById('qGrand').textContent;
 var variedad=d.variedades==='Blend'?d.variedades+' ('+d.blendDetails+')':d.variedades;
-var status=pass?"✅ Audit positiv abgeschlossen":"⚠️ Audit nicht bestanden";
+var status=pass?L[lang].statusPass:L[lang].statusFail;
 var t="*Barrique Coffee - "+nombre+"*\n\n"+
 "Productor(a): "+productor+"\n"+
 "Region: "+ciudad+", "+depto+"\n"+
@@ -814,37 +706,22 @@ status+" · ✅ EUDR-konform\n\n"+
 window.open('https://wa.me/?text='+encodeURIComponent(t),'_blank')}
 
 function shareFarmerGuideWhatsApp(){
-var t="*Guía: Cómo tomar las coordenadas de su finca*\n\n"+
-"1. Abra Google Maps\n"+
-"2. Toque su foto de perfil → 'Mapas sin conexión'\n"+
-"3. Seleccione el área de su finca y descargue\n"+
-"4. En la finca, mantenga presionado el punto azul hasta que aparezca un pin rojo\n"+
-"5. Copie las coordenadas y envíemelas por WhatsApp\n\n"+
-"Para lotes >4 hectáreas: camine el borde y repita en cada esquina.\n\n"+
-"¿Dudas? Escríbame.\n\nBarrique Coffee\nwww.Barrique.Coffee";
-window.open('https://wa.me/?text='+encodeURIComponent(t),'_blank')}
+// FIX: Vollständiger Text je nach Sprache
+var text = FARMER_TEXT[lang] || FARMER_TEXT.es;
+window.open('https://wa.me/?text='+encodeURIComponent(text),'_blank')}
 
 function shareFarmerGuideEmail(){
-var s="Guía: Coordenadas de su finca - Barrique Coffee";
-var b="Guía: Cómo tomar las coordenadas de su finca\n\n"+
-"1. Abra Google Maps\n"+
-"2. Toque su foto de perfil → 'Mapas sin conexión'\n"+
-"3. Seleccione el área de su finca y descargue\n"+
-"4. En la finca, mantenga presionado el punto azul hasta que aparezca un pin rojo\n"+
-"5. Copie las coordenadas y envíemelas por WhatsApp\n\n"+
-"Para lotes >4 hectáreas: camine el borde y repita en cada esquina.\n\n"+
-"¿Dudas? Escríbame.\n\nBarrique Coffee\nwww.Barrique.Coffee\n+57 310 679 89 88";
-window.location.href='mailto:?subject='+encodeURIComponent(s)+'&body='+encodeURIComponent(b)}
+// FIX: Vollständiger Text je nach Sprache
+var text = FARMER_TEXT[lang] || FARMER_TEXT.es;
+var subject = lang==='es'?'Guía: Coordenadas de su finca - Barrique Coffee':lang==='en'?'Guide: Farm coordinates - Barrique Coffee':'Anleitung: Farm-Koordinaten - Barrique Coffee';
+window.location.href='mailto:?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(text)}
 
 function shareEmail(){var s="Auditoria "+val('nombreFinca'),b="Total: "+document.getElementById('qGrand').textContent+" / 700\nSCA: "+document.getElementById('scaTot').textContent;window.location.href='mailto:?subject='+encodeURIComponent(s)+'&body='+encodeURIComponent(b)}
 function openGeoRoots(){if(coords.length===0){alert(L[lang].nocoord);return}window.open('https://georoots.eu','_blank')}
 function openWhisp(){if(coords.length===0){alert(L[lang].nocoord);return}window.open('https://whisp.openforis.org/','_blank')}
 function showGuide(){updateGuide();document.getElementById('guideModal').className='modal show'}
 function closeGuide(){document.getElementById('guideModal').className='modal'}
-function showFarmerGuide(){updateFarmerGuide();document.getElementById('farmerModal').className='modal show'}
-function closeFarmerGuide(){document.getElementById('farmerModal').className='modal'}
 function updateGuide(){document.getElementById('guideES').className='guide-lang'+(lang==='es'?' active':'');document.getElementById('guideEN').className='guide-lang'+(lang==='en'?' active':'');document.getElementById('guideDE').className='guide-lang'+(lang==='de'?' active':'')}
-function updateFarmerGuide(){document.getElementById('farmerES').className='guide-lang'+(lang==='es'?' active':'');document.getElementById('farmerEN').className='guide-lang'+(lang==='en'?' active':'');document.getElementById('farmerDE').className='guide-lang'+(lang==='de'?' active':'')}
 function updateDeclLang(){document.getElementById('declES').className='decl-lang'+(lang==='es'?' active':'');document.getElementById('declEN').className='decl-lang'+(lang==='en'?' active':'');document.getElementById('declDE').className='decl-lang'+(lang==='de'?' active':'')}
 function startAutoSave(){setInterval(function(){var auditId=val('auditId');if(!auditId)return;try{localStorage.setItem('autosave_'+auditId,JSON.stringify(collectData()));document.getElementById('autosaveStatus').textContent='Auto-Save: '+new Date().toLocaleTimeString()}catch(e){}},30000)}
 function loadAutoSave(){var auditId=val('auditId');var saved=localStorage.getItem('autosave_'+auditId);if(saved){var d=JSON.parse(saved);if(confirm('Auto-Save gefunden ('+(d.auditDate||'')+'). Laden?')){for(var i=0;i<SAVE_IDS.length;i++){var el=document.getElementById(SAVE_IDS[i]);if(el&&d[SAVE_IDS[i]]!==undefined)el.value=d[SAVE_IDS[i]]}if(d.scaValues){for(var id in d.scaValues){var e2=document.getElementById(id);if(e2&&!e2.readOnly)e2.value=d.scaValues[id]}document.getElementById('taintCups').value=d.taintCups||0;document.getElementById('faultCups').value=d.faultCups||0;document.getElementById('trilladora').checked=!!d.trilladora;toggleTrill();calcDefects()}coords=d.coords||[];photos=d.photos||[];ans=d.answers||{};signData=d.sign||null;toggleBlend();toggleDecl();showGPS();updateMap();renderPhotos();for(var n in ans){paintQ(n);for(var v=0;v<=10;v++){var b=document.getElementById('qb'+n+'_'+v);if(b)b.className='sbtn'+(v===ans[n]?' active':'')}}calcSCA();calcYield();updateDeclText();document.getElementById('msg').textContent="✓ Auto-Save geladen"}}}
