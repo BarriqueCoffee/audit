@@ -5,7 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Barrique Coffee - Auditoria & EUDR</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Caveat:wght@700&display=swap" rel="stylesheet">
-<!-- Leaflet CSS inline für Offline -->
 <style>
 .leaflet-pane,.leaflet-tile,.leaflet-marker-icon,.leaflet-marker-shadow,.leaflet-tile-container,.leaflet-pane>svg,.leaflet-pane>canvas,.leaflet-zoom-box,.leaflet-image-layer,.leaflet-layer{position:absolute;left:0;top:0}
 .leaflet-container{overflow:hidden}
@@ -36,10 +35,7 @@
 .lvml{behavior:url(#default#VML);display:inline-block;position:absolute}
 .leaflet-control{position:relative;z-index:800;pointer-events:visiblePainted;pointer-events:auto}
 .leaflet-top,.leaflet-bottom{position:absolute;z-index:1000;pointer-events:none}
-.leaflet-top{top:0}
-.leaflet-right{right:0}
-.leaflet-bottom{bottom:0}
-.leaflet-left{left:0}
+.leaflet-top{top:0}.leaflet-right{right:0}.leaflet-bottom{bottom:0}.leaflet-left{left:0}
 .leaflet-control{float:left;clear:both}
 .leaflet-right .leaflet-control{float:right}
 .leaflet-top .leaflet-control{margin-top:10px}
@@ -83,7 +79,7 @@
 .leaflet-control-layers-selector{margin-top:2px;position:relative;top:1px}
 .leaflet-control-layers label{display:block;font-size:13px}
 .leaflet-control-layers-separator{height:0;border-top:1px solid #ddd;margin:5px -10px 5px -6px}
-.leaflet-default-icon-path{background-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABkAAAApCAYAAADAk4LOAAAFgklEQVR4Aa1XA5BjWRTN2oW17d3YaZtr2962HUzbDNpjszW24mRt28p47v7zq/bXZtrp/lWnXr337j3nPCe85NcypgSFdugCpW5YoDAMRaIMqRi6aKq5E3YqDQO3qAwjVWrD8Ncq/RBpykd8oZUb/kaJutow8r1aP9II0WmLKLIsJyv1w/kqw9Ch2MYdB++12Onxee/QMwvf4/Dk/Lfp/i4nxTXtOoQ4pW5Aj7wpici1A9erdAN2OH64x8OSP9j3Ft3b7aW7O9+hB3qW0n09y+jB3uX0UO8KerRvFT3Wv5oeH1hDTw6spadnPqCnZz6ip6c/ONj0ZNdCWNfS01Pv0zPT79Mzc+/TM7Me0OMT79BjY2+J8oO9q+CJ8Tdp/6o36frWK+myxstF3pB9b9HCxh20qHkPLW7eS0tOP0nLzjxNy8+8SCvOvESrzr5Mq8+9QqvPvUjrL7xCmy6+Spsvvk5bLr1O2y6/Sdsvv0n7r75DB669R4dvfECnb35E5+98QhfufEZX7n5O1+9/Szfuf0W3HnhD9x56S48cfZdWb7hKJ1a9RRe3Xqfl516j1RcW09oLb9CGy+/S5ivv09arH9C2Gx/R9qsf0q4bH9Hem5/QoVsf05GbH9PJ25/R2Ttf0oV7X9H1+1/Tzftf0a0H39D9h9/Sg0ff0qOn3tHjZz7Q0+ff0/MPPqUXHn1Grz/5gt588jW99fRLeu/5V/TBi2/pk9ef08evv6BP3/iI3nvpLXr/5Xfpw9ffo49ee5c+fv0D+uTNj+nzdz+hL979lL567zP65v3P6fsPP6NvP/yKvv3wK/rho6/px0++pp8+/YZ++/w7+v3LH+jPr36k/77+if775if67/tf6P8ffqX/f/6D/vvlL/r/17/p/9//of//+Jf+//0f+v//f+n///+X/v//f+n///+X/v//f+n///+X/v//f+n///+X/v//f+n///+X/v//f+n///+X/v//f+n///+X/v//f+n///+X/v//f+n///+X/v//f+n///+X/v//f+n///+X/v//f+n///+X/v//f+n///+X/v//f+n///+X/v//f+n///+X/v//f+n///+X/v//f+n///+X/v//f+n///+X/v//f+n///+X/v//f+n///+X/v//f+n///+X/v//f+n///+X/v//f+n///+X/v//f+n///+X/v//f+n///+X/v//f+n///+X/v//f+n///+X/v//f+n///+X/v//f+n///+X/v//f+n///+X/v//f+n///+X/v//f+n///+X/v//f+n///+X/v//f+n///+X/v//f+n......)}
+.leaflet-default-icon-path{background-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABkAAAApCAYAAADAk4LOAAAFgklEQVR4Aa1XA5BjWRTN2oW17d3YaZtr2962HUzbDNpjszW24mRt28p47v7zq/bXZtrp/lWnXr337j3nPCe85NcypgSFdugCpW5YoDAMRaIMqRi6aKq5E3YqDQO3qAwjVWrD8Ncq/RBpykd8oZUb/kaJutow8r1aP9II0WmLKLIsJyv1w/kqw9Ch2MYdB++12Onxee/QMwvf4/Dk/Lfp/i4nxTXtOoQ4pW5Aj7wpici1A9erdAN2OH64x8OSP9j3Ft3b7aW7O9+hB3qW0n09y+jB3uX0UO8KerRvFT3Wv5oeH1hDTw6spadnPqCnZz6ip6c/ONj0ZNdCWNfS01Pv0zPT79Mzc+/TM7Me0OMT79BjY2+J8oO9q+CJ8Tdp/6o36frWK+myxstF3pB9b9HCxh20qHkPLW7eS0tOP0nLzjxNy8+8SCvOvESrzr5Mq8+9QqvPvUjrL7xCmy6+Spsvvk5bLr1O2y6/Sdsvv0n7r75DB669R4dvfECnb35E5+98QhfufEZX7n5O1+9/Szfuf0W3HnhD9x56S48cfZdWb7hKJ1a9RRe3Xqfl516j1RcW09oLb9CGy+/S5ivv09arH9C2Gx/R9qsf0q4bH9Hem5/QoVsf05GbH9PJ25/R2Ttf0oV7X9H1+1/Tzftf0a0H39D9h9/Sg0ff0qOn3tHjZz7Q0+ff0/MPPqUXHn1Grz/5gt588jW99fRLeu/5V/TBi2/pk9ef08evv6BP3/iI3nvpLXr/5Xfpw9ffo49ee5c+fv0D+uTNj+nzdz+hL979lL567zP65v3P6fsPP6NvP/yKvv3wK/rho6/px0++pp8+/YZ++/w7+v3LH+jPr36k/77+if775if67/tf6P8ffqX/f/6D/vvlL/r/17/p/9//of//+Jf+//0f+v//f+n///+X/v//f+n///+X/v//f+n///+X/v//f+n///+X/v//f+n///+X/v//f+n///+X/v//f+n///+X/v//f+n///+X/v//f+n///+X/v//f+n///+X/v//f+n///+X/v//f+n///+X/v//f+n///+X/v//f+n///+X/v//f+n///+X/v//f+n///+X/v//f+n///+X/v//f+n///+X/v//f+n///+X/v//f+n///+X/v//f+n///+......)}
 .leaflet-container{font-family:"Helvetica Neue",Arial,Helvetica,sans-serif;font-size:12px}
 .leaflet-popup-content-wrapper,.leaflet-bar{box-shadow:0 3px 14px rgba(0,0,0,0.4)}
 .leaflet-popup-content-wrapper{border-radius:12px;padding:1px;text-align:left}
@@ -102,17 +98,14 @@
 .leaflet-tooltip{position:absolute;padding:6px;background-color:#fff;border:1px solid #fff;border-radius:3px;box-shadow:0 1px 3px rgba(0,0,0,0.4);white-space:nowrap;user-select:none;pointer-events:none;opacity:0.9}
 .leaflet-tooltip-pane .leaflet-tooltip{cursor:pointer}
 .leaflet-tooltip-top:before,.leaflet-tooltip-bottom:before,.leaflet-tooltip-left:before,.leaflet-tooltip-right:before{position:absolute;pointer-events:none;border:6px solid transparent;background:transparent;content:""}
-.leaflet-tooltip-bottom{margin-top:6px}
-.leaflet-tooltip-top{margin-top:-6px}
+.leaflet-tooltip-bottom{margin-top:6px}.leaflet-tooltip-top{margin-top:-6px}
 .leaflet-tooltip-bottom:before,.leaflet-tooltip-top:before{left:50%;margin-left:-6px}
 .leaflet-tooltip-top:before{bottom:0;margin-bottom:-12px;border-top-color:#fff}
 .leaflet-tooltip-bottom:before{top:0;margin-top:-12px;margin-left:-6px;border-bottom-color:#fff}
-.leaflet-tooltip-left{margin-left:-6px}
-.leaflet-tooltip-right{margin-left:6px}
+.leaflet-tooltip-left{margin-left:-6px}.leaflet-tooltip-right{margin-left:6px}
 .leaflet-tooltip-left:before,.leaflet-tooltip-right:before{top:50%;margin-top:-6px}
 .leaflet-tooltip-left:before{right:0;margin-right:-12px;border-left-color:#fff}
 .leaflet-tooltip-right:before{left:0;margin-left:-12px;border-right-color:#fff}
-/* Ende Leaflet CSS */
 
 body{font-family:'Inter',Arial,'Segoe UI',sans-serif;margin:0;background:#f7f5f2;color:#222;padding-bottom:85px;font-size:14px}
 header{background:#3b2314;color:#fff;padding:12px 18px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
@@ -193,9 +186,7 @@ input,select,textarea{width:100%;padding:7px;border:1px solid #ccc;border-radius
 .offline-map-fallback{background:#f9f6f0;padding:15px;border-radius:6px;margin-top:10px;font-size:.85rem;border:1px solid #e0dcd5}
 .offline-map-fallback pre{margin:8px 0;font-family:monospace;font-size:.8rem;background:#fff;padding:8px;border-radius:4px}
 </style>
-<!-- Leaflet JS CDN mit Offline-Fallback -->
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" onerror="window.LEAFLET_FAILED=true"></script>
-<!-- html2pdf CDN mit Fallback auf window.print() -->
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js" onerror="window.HTML2PDF_FAILED=true"></script>
 </head>
 <body>
@@ -514,6 +505,14 @@ function clearAllPhotos() {
         });
     });
 }
+function blobToBase64(blob) {
+    return new Promise(function(resolve, reject) {
+        var reader = new FileReader();
+        reader.onloadend = function() { resolve(reader.result); };
+        reader.onerror = reject;
+        reader.readAsDataURL(blob);
+    });
+}
 
 // ========== GEODÄTISCHE FLÄCHENBERECHNUNG ==========
 function calcGeodeticArea(coords) {
@@ -529,10 +528,10 @@ function calcGeodeticArea(coords) {
         area += dLng * (2 + Math.sin(lat1) + Math.sin(lat2));
     }
     area = Math.abs(area * R * R / 2);
-    return area / 10000; // Hektar
+    return area / 10000;
 }
 
-// ========== FARMER TEXT (FIX: jetzt definiert VOR Gebrauch) ==========
+// ========== FARMER TEXT ==========
 var FARMER_TEXT={
 es:"*Guía: cómo tomar las coordenadas de su finca con el celular*\n\nUsted solo necesita su celular. El GPS funciona sin internet, solo necesita ver el cielo.\n\n*1. Antes de ir a la finca (donde tenga internet):*\n1. Abra Google Maps.\n2. Toque su foto de perfil, arriba a la derecha.\n3. Toque \"Mapas sin conexión\".\n4. Toque \"Seleccionar un mapa propio\".\n5. Mueva y amplíe el área hasta cubrir toda la finca (mejor un poco más grande).\n6. Toque \"Descargar\" y espere a que termine.\n\n*2. En la finca, si su lote tiene menos de 4 hectáreas (un solo punto):*\n1. Vaya a una esquina del lote o al centro, a cielo abierto.\n2. Abra Google Maps. Espere a que aparezca el punto azul (su ubicación).\n3. Deje el dedo presionado sobre el punto azul hasta que salga un pin rojo.\n4. Los números aparecen arriba (Android) o abajo, al deslizar la tarjeta (iPhone).\nEjemplo: 4.123456,-74.123456.\n5. Toque los números para copiarlos y envíemelos por WhatsApp junto con el nombre de la finca.\n\n*3. Si su lote tiene más de 4 hectáreas (contorno):*\n1. Camine por el borde del lote, esquina por esquina.\n2. En cada esquina repita los pasos de la parte 2 y anote o envíe el punto.\n3. Siga siempre el mismo sentido y envíe todas las esquinas en orden (mínimo 4 puntos).\n\n*Consejos:*\n- Los números deben tener 6 decimales.\n- Espere unos segundos quieto antes de anotar, así el punto es más exacto.\n- El mapa descargado dura aproximadamente un año. Si hace tiempo que no lo usa, actualícelo en \"Mapas sin conexión\".\n- Mejor con buen clima y sin estar bajo árboles muy tupidos.\n\n¿Dudas? Escríbame.\n\nBarrique Coffee\nwww.Barrique.Coffee\n+57 310 679 89 88",
 en:"*Guide: how to capture your farm's coordinates with your phone*\n\nAll you need is your phone. GPS works without internet, it just needs a clear view of the sky.\n\n*1. Before going to the farm (while you still have internet):*\n1. Open Google Maps.\n2. Tap your profile picture, top right.\n3. Tap \"Offline maps\".\n4. Tap \"Select your own map\".\n5. Move and zoom the area until it covers the whole farm (a bit bigger is safer).\n6. Tap \"Download\" and wait until it finishes.\n\n*2. At the farm, plot under 4 hectares (one single point):*\n1. Stand at a corner or the middle of the plot, in the open.\n2. Open Google Maps and wait for the blue dot (your location).\n3. Press and hold on the blue dot until a red pin appears.\n4. The numbers show at the top (Android) or at the bottom of the card (iPhone).\nExample: 4.123456,-74.123456.\n5. Tap the numbers to copy them and send them to me on WhatsApp with the farm name.\n\n*3. Plot over 4 hectares (outline):*\n1. Walk along the edge of the plot, corner by corner.\n2. At each corner repeat the steps from part 2.\n3. Always walk the same direction and send all corners in order (at least 4 points).\n\n*Tips:*\n- Numbers need 6 decimal places.\n- Stand still for a few seconds before saving, the point will be more accurate.\n- The downloaded map lasts about a year. Haven't used it in a while? Update it under \"Offline maps\".\n- Best in good weather and not under dense canopy.\n\nQuestions? Just message me.\n\nBarrique Coffee\nwww.Barrique.Coffee\n+57 310 679 89 88",
@@ -542,7 +541,9 @@ de:"*Anleitung: Koordinaten Ihrer Finca mit dem Handy erfassen*\n\nSie brauchen 
 // ========== DATENSTRUKTUREN ==========
 var DEPTOS=["Amazonas","Antioquia","Arauca","Atlantico","Bogota D.C.","Bolivar","Boyaca","Caldas","Caqueta","Casanare","Cauca","Cesar","Choco","Cordoba","Cundinamarca","Guainia","Guaviare","Huila","La Guajira","Magdalena","Meta","Narino","Norte de Santander","Putumayo","Quindio","Risaralda","San Andres y Providencia","Santander","Sucre","Tolima","Valle del Cauca","Vaupes","Vichada"];
 var VARS=["Arabiga","Blend","Borbon","Borbonaji","Borbonrayado","Borbonrosado","Castillo","Castillo 2.0","Castillo El Rosario","Castillo El Tambo","Castillo General","Castillo La Trinidad","Castillo Naranjal","Castillo Paraguaicito","Castillo Pueblo Bello","Castillo Santa Barbara","Castillo Zonal Centro","Castillo Zonal Norte","Castillo Zonal Sur","Catimor","Catuai","Caturra","Caturra Chiroso","Caturra Papayo","Caturron","Cenicafe 1","Chiroso","Colombia","Criollo","Geisha","Java","Laurina","Maragogipe","Moka","Mundo Novo","Nacional","Otro","Pacamara","Pajarito","Papayo","Pink Bourbon","San Bernardo","Sidra","SL28","Tabi","Tipica","Wush Wush"];
-var SCA_FIELDS=[{id:"s1",name:{es:"Aroma",en:"Aroma",de:"Aroma"}},{id:"s2",name:{es:"Sabor",en:"Flavor",de:"Geschmack"}},{id:"s3",name:{es:"Aftertaste",en:"Aftertaste",de:"Nachgeschmack"}},{id:"s4",name:{es:"Acidez",en:"Acidity",de:"Säure"}},{id:"s5",name:{es:"Cuerpo",en:"Body",de:"Körper"}},{id:"s6",name:{es:"Balance",en:"Balance",de:"Ausgleich"}},{id:"s7",name:{es:"Uniformidad",en:"Uniformity",de:"Uniformität"}},{id:"s8",name:{es:"Taza Limpia",en:"Clean Cup",de:"Saubere Tasse"}},{id:"s9",name:{es:"Dulzor",en:"Sweetness",de:"Süße"}},{id:"s10",name:{es:"Conjunto",en:"Overall",de:"Gesamt"}}];
+
+// FIX 1: Aftertaste → Retronasal auf Spanisch
+var SCA_FIELDS=[{id:"s1",name:{es:"Aroma",en:"Aroma",de:"Aroma"}},{id:"s2",name:{es:"Sabor",en:"Flavor",de:"Geschmack"}},{id:"s3",name:{es:"Retronasal",en:"Aftertaste",de:"Nachgeschmack"}},{id:"s4",name:{es:"Acidez",en:"Acidity",de:"Säure"}},{id:"s5",name:{es:"Cuerpo",en:"Body",de:"Körper"}},{id:"s6",name:{es:"Balance",en:"Balance",de:"Ausgleich"}},{id:"s7",name:{es:"Uniformidad",en:"Uniformity",de:"Uniformität"}},{id:"s8",name:{es:"Taza Limpia",en:"Clean Cup",de:"Saubere Tasse"}},{id:"s9",name:{es:"Dulzor",en:"Sweetness",de:"Süße"}},{id:"s10",name:{es:"Conjunto",en:"Overall",de:"Gesamt"}}];
 
 var HARVEST={
 "Antioquia":{main:"Oct-Nov-Dec",between:"Mar-Apr-May"},
@@ -634,17 +635,16 @@ whispResult:{keys:["pendiente","aprobado"],es:["Pendiente","APROBADO - Cero Defo
 prodUnit:{keys:["cargas","kg","arrobas"],es:["Cargas (125 kg)","Kilogramos (kg)","Arrobas (12.5 kg)"],en:["Loads (125 kg)","Kilograms (kg)","Arrobas (12.5 kg)"],de:["Cargas (125 kg)","Kilogramm (kg)","Arrobas (12.5 kg)"]}
 };
 
-// photos ist jetzt Array von IDs statt base64
 var ans={},coords=[],photos=[],lang="es",signData=null,map=null,markers=[];
 var SAVE_IDS=["auditId","auditDate","fincaNum","nombre","cedula","nombreFinca","ciudad","departamento","altitud","hectareas","variedades","blendDetails","plantas","fermentacion","fermHoras","loteSacos","cosecha","mitaca","trabFijo","trabTemp","administrador","propioMarca","telefono","prodCPS","prodUnit","factorRend","geoStatus","geoType","whispResult","mejora","cuppingNotes","humedad","factorTrill","declCheck"];
 
-var L={
+// TR statt L (Leaflet nutzt L global!)
+var TR={
 es:{t:"Barrique Coffee - Auditoria & EUDR",g:"Guardar",n:"Nueva",p:"Certificado / PDF",s1:"1. Datos Generales, Produccion y Rendimiento",s2:"2. Geolocalizacion EUDR & Importador UE",s3:"3. Protocolo Catacion SCA",s4:"4. Cuestionario de 60 Preguntas",s5:"5. Fotos, Plan de Mejora, Declaracion & Ley 1581",spec:"✓ ¡ESPECIALTY COFFEE!",nospec:"✗ No alcanza estandar Specialty",gestion:"Gestion & Respaldo (Offline)",tp:"Total Preguntas",sc:"SCA",gt:"GRAND TOTAL",scaTot:"Puntaje SCA",firma:"Firma del Productor",mejora:"Plan de Mejora / Observaciones",geoStatus:"Verificacion",geoType:"Geometria",whispResult:"Deforestacion",auditId:"Codigo",auditDate:"Fecha",fincaNum:"Finca Nr.",nombre:"Productor(a)",cedula:"Cédula",nombreFinca:"Nombre Finca",ciudad:"Ciudad / Municipio",departamento:"Departamento",altitud:"Altitud (m)",hectareas:"Hectareas en Cafe",variedades:"Variedades",blendDet:"Detalles Blend",plantas:"Plantas",fermentacion:"Proceso",fermHoras:"Horas Fermentacion",loteSacos:"Lote / Sacos",cosecha:"Cosecha",mitaca:"Mitaca",trabFijo:"Trabajadores Fijos",trabTemp:"Trabajadores Temp.",administrador:"Administrador",propioMarca:"Marca Propia",telefono:"Telefono",prodCPS:"Produccion CPS",prodUnit:"Unidad",factorRend:"Factor Rendimiento",humedad:"Humedad (%)",defects:"Defectos (restar)",notes:"Notas de Cata (Aroma & Sabor)",totalDefects:"Total Defectos (restar):",dh_cups:"# tazas",dh_int:"Intensidad",dh_tot:"= Total",b_geo:"GeoJSON",b_finca:"📄 Export Finca",b_buyer:"📦 Export Comprador",b_bak:"Backup",b_imp:"Importar",b_csv:"CSV",b_gps:"📍 Capturar GPS",b_gpsmanual:"Manual",b_gpsundo:"Deshacer",b_gpsclear:"Borrar",b_photo:"📷 Agregar Fotos",b_clearsign:"Borrar Firma",b_guide:"📖 Guía Geo",trilladora:"Trilladora presente en la finca",trill_title:"🏭 Trilladora presente:",factorTrill:"Factor Trilladora",cafeVerde:"Cafe Verde (kg)",trill_formula:"Formula: (kg Pergamino × 70) / Factor",ley1581:"Acepto tratamiento de datos segun Ley 1581 de 2012 (Colombia)",decl:"Declaración de datos de la finca",declTitle:"Declaración de datos de la finca",nocoord:"Sin coordenadas.",mapph:"Aún no hay coordenadas",yield:"Produccion: {a} kg CPS → {b} kg Cafe Excelso ({c})",f_lbl:"Total:",f_pdf:"📄 PDF",f_wa:"📱 WhatsApp",f_em:"✉️ Email",cert_title:"Certificado de auditoria de finca cafetera",cert_intro:"DESPUES DE UNA EXHAUSTIVA AUDITORIA DE LA",cert_pass:"LLEGUE A LA CONCLUSION DE QUE SU FINCA EN ESTE MOMENTO ESTA LISTA PARA EL MERCADO INTERNACIONAL. SE ADJUNTA UN RESUMEN DETALLADO.",cert_fail:"Resultado de la evaluacion interna: los criterios de calidad no fueron alcanzados. Se adjunta el detalle para su mejora.",cert_pts:"POSIBLES PUNTOS: 700 - SUS PUNTOS: ",cert_fecha:"Fecha",err_nocoord:"No hay coordenadas capturadas, export abortado.",err_quota:"Almacenamiento lleno. Exporta un backup y borra auditorias antiguas.",saco:"saco",sacos:"sacos",auditHeader:"Auditoría de 60 Preguntas",qNum:"#",qText:"Pregunta",qScore:"Puntaje",declProducer:"Firma del productor:",declPlace:"Lugar y fecha:",declKlaus:"Yo, Klaus Klein, Barrique Coffee (Café Export Colombia), confirmo que recolecté estos datos personalmente en la finca el",declKlausSign:"Firma:",declIntro:"Yo, {nombre}, con cédula No. {cedula}, declaro que los datos de mi finca {finca}, ubicada en {ciudad}, {depto}, son correctos:",declCoords:"- Coordenadas GPS:\n{coords}",declArea:"- Área del lote: {area} hectáreas",declVar:"- Variedad(es) de café: {variedad}",declHarvest:"- Épocas de cosecha: {cosecha}",statusPass:"✅ Auditoría aprobada",statusFail:"⚠️ Auditoría no aprobada",b_clear_old:"🗑️ Eliminar antiguos"},
 en:{t:"Barrique Coffee - Farm Audit & EUDR",g:"Save",n:"New",p:"Certificate / PDF",s1:"1. General Farm Data, Yield & Conversion",s2:"2. EUDR Geolocation & EU Importer",s3:"3. SCA Cupping Protocol",s4:"4. 60-Question Audit",s5:"5. Photos, Action Plan, Declaration & Legal",spec:"✓ SPECIALTY COFFEE!",nospec:"✗ Does not meet Specialty standard",gestion:"Management & Backup (Offline)",tp:"Total Questions",sc:"SCA",gt:"GRAND TOTAL",scaTot:"SCA Score",firma:"Producer Signature",mejora:"Action Plan / Notes",geoStatus:"Verification",geoType:"Geometry",whispResult:"Deforestation",auditId:"Code",auditDate:"Date",fincaNum:"Farm No.",nombre:"Producer",cedula:"ID Number",nombreFinca:"Farm Name",ciudad:"City / Municipality",departamento:"Department",altitud:"Altitude (m)",hectareas:"Coffee Hectares",variedades:"Varieties",blendDet:"Blend Details",plantas:"Plants",fermentacion:"Process",fermHoras:"Fermentation Hours",loteSacos:"Lot / Bags",cosecha:"Harvest",mitaca:"Second Harvest",trabFijo:"Permanent Workers",trabTemp:"Temporary Workers",administrador:"Administrator",propioMarca:"Own Brand",telefono:"Phone",prodCPS:"Production CPS",prodUnit:"Unit",factorRend:"Yield Factor",humedad:"Moisture (%)",defects:"Defects (subtract)",notes:"Cupping Notes (Aroma & Flavor)",totalDefects:"Total Defects (subtract):",dh_cups:"# cups",dh_int:"Intensity",dh_tot:"= Total",b_geo:"GeoJSON",b_finca:"📄 Farm Export",b_buyer:"📦 Buyer Export",b_bak:"Backup",b_imp:"Import",b_csv:"CSV",b_gps:"📍 Capture GPS",b_gpsmanual:"Manual",b_gpsundo:"Undo",b_gpsclear:"Clear",b_photo:"📷 Add Photos",b_clearsign:"Clear Signature",b_guide:"📖 Geo Guide",trilladora:"Trilladora present on the farm",trill_title:"🏭 Trilladora present:",factorTrill:"Trilladora Factor",cafeVerde:"Green Coffee (kg)",trill_formula:"Formula: (parchment kg × 70) / Factor",ley1581:"I accept data processing according to Law 1581 of 2012 (Colombia)",decl:"Declaration of farm data",declTitle:"Declaration of farm data",nocoord:"No coordinates.",mapph:"No coordinates captured yet",yield:"Production: {a} kg CPS → {b} kg Green Coffee ({c})",f_lbl:"Total:",f_pdf:"📄 PDF",f_wa:"📱 WhatsApp",f_em:"✉️ Email",cert_title:"Coffee farm audit certificate",cert_intro:"AFTER A THOROUGH AUDIT OF THE",cert_pass:"WE CONCLUDE THAT YOUR FARM IS CURRENTLY READY FOR THE INTERNATIONAL MARKET. A DETAILED SUMMARY IS ATTACHED.",cert_fail:"Result of internal evaluation: quality criteria were not met. Details attached for improvement.",cert_pts:"POSSIBLE POINTS: 700 - YOUR POINTS: ",cert_fecha:"Date",err_nocoord:"No coordinates captured, export aborted.",err_quota:"Storage full. Please export a backup and delete old audits.",saco:"sack",sacos:"sacks",auditHeader:"60-Question Audit",qNum:"#",qText:"Question",qScore:"Score",declProducer:"Producer's signature:",declPlace:"Place and date:",declKlaus:"I, Klaus Klein, Barrique Coffee (Café Export Colombia), confirm that I collected this data personally at the farm on",declKlausSign:"Signature:",declIntro:"I, {nombre}, ID No. {cedula}, declare that the data for my farm {finca}, located in {ciudad}, {depto}, is correct:",declCoords:"- GPS coordinates:\n{coords}",declArea:"- Plot area: {area} hectares",declVar:"- Coffee variety/varieties: {variedad}",declHarvest:"- Harvest seasons: {cosecha}",statusPass:"✅ Audit passed",statusFail:"⚠️ Audit failed",b_clear_old:"🗑️ Delete old"},
 de:{t:"Barrique Coffee - Finca-Audit & EUDR",g:"Speichern",n:"Neu",p:"Zertifikat / PDF",s1:"1. Stammdaten, Ertrag & Umrechnung",s2:"2. EUDR-Geolokalisierung & EU-Importeur",s3:"3. SCA-Cupping-Protokoll",s4:"4. 60-Fragen-Katalog",s5:"5. Fotos, Verbesserungsplan, Erklärung & Datenschutz",spec:"✓ SPECIALTY COFFEE!",nospec:"✗ Erreicht Specialty-Standard nicht",gestion:"Verwaltung & Backup (Offline)",tp:"Fragen gesamt",sc:"SCA",gt:"GESAMT",scaTot:"SCA-Punktzahl",firma:"Unterschrift Produzent",mejora:"Verbesserungsplan / Notizen",geoStatus:"Verifikation",geoType:"Geometrie",whispResult:"Entwaldung",auditId:"Code",auditDate:"Datum",fincaNum:"Finca Nr.",nombre:"Produzent(in)",cedula:"Ausweis Nr.",nombreFinca:"Finca-Name",ciudad:"Stadt / Gemeinde",departamento:"Departamento",altitud:"Hoehe (m)",hectareas:"Ha in Cafe",variedades:"Varietaeten",blendDet:"Blend Details",plantas:"Pflanzen",fermentacion:"Prozess",fermHoras:"Fermentationsstunden",loteSacos:"Lot / Saecke",cosecha:"Ernte",mitaca:"Zweiternte",trabFijo:"Feste Arbeiter",trabTemp:"Temp. Arbeiter",administrador:"Verwalter",propioMarca:"Eigene Marke",telefono:"Telefon",prodCPS:"Produktion CPS",prodUnit:"Einheit",factorRend:"Ertragsfaktor",humedad:"Feuchtigkeit (%)",defects:"Defekte (abzug)",notes:"Cuppingnotizen (Aroma & Geschmack)",totalDefects:"Total Defekte (abzug):",dh_cups:"# Tassen",dh_int:"Intensitaet",dh_tot:"= Total",b_geo:"GeoJSON",b_finca:"📄 Finca Export",b_buyer:"📦 Käufer Export",b_bak:"Backup",b_imp:"Importieren",b_csv:"CSV",b_gps:"📍 GPS erfassen",b_gpsmanual:"Manuell",b_gpsundo:"Rueckgaengig",b_gpsclear:"Loeschen",b_photo:"📷 Fotos hinzufuegen",b_clearsign:"Unterschrift loeschen",b_guide:"📖 Geo Anleitung",trilladora:"Trilladora auf der Finca vorhanden",trill_title:"🏭 Trilladora vorhanden:",factorTrill:"Trilladora-Faktor",cafeVerde:"Gruener Kaffee (kg)",trill_formula:"Formel: (kg Pergament × 70) / Faktor",ley1581:"Ich akzeptiere die Datenverarbeitung gemaess Gesetz 1581 von 2012 (Kolumbien)",decl:"Erklärung zu den Finca-Daten",declTitle:"Erklärung zu den Finca-Daten",nocoord:"Keine Koordinaten.",mapph:"Noch keine Koordinaten erfasst",yield:"Produktion: {a} kg CPS → {b} kg Cafe Excelso ({c})",f_lbl:"Gesamt:",f_pdf:"📄 PDF",f_wa:"📱 WhatsApp",f_em:"✉️ Email",cert_title:"Kaffeefarm-Audit-Zertifikat",cert_intro:"NACH EINER GRUENDLICHEN AUDITIERUNG DER",cert_pass:"KOMMEN WIR ZU DEM ERGEBNIS, DASS IHRE FINCA DERZEIT FUER DEN INTERNATIONALEN MARKT BEREIT IST. EINE DETAILLIERTE ZUSAMMENFASSUNG IST BEIGEFUEGT.",cert_fail:"Ergebnis der internen Bewertung: Die Qualitätskriterien wurden nicht erreicht. Details zur Verbesserung sind beigefuegt.",cert_pts:"MÖGLICHE PUNKTE: 700 - IHRE PUNKTE: ",cert_fecha:"Datum",err_nocoord:"Keine Koordinaten erfasst, Export abgebrochen.",err_quota:"Speicher voll. Bitte Backup exportieren und alte Audits löschen.",saco:"Sack",sacos:"Saecke",auditHeader:"60-Fragen-Audit",qNum:"#",qText:"Frage",qScore:"Punkte",declProducer:"Unterschrift des Produzenten:",declPlace:"Ort und Datum:",declKlaus:"Ich, Klaus Klein, Barrique Coffee (Café Export Colombia), bestätige, dass ich diese Daten am",declKlausSign:"Unterschrift:",declIntro:"Ich, {nombre}, Ausweis Nr. {cedula}, erkläre, dass die Angaben zu meiner Finca {finca} in {ciudad}, {depto} korrekt sind:",declCoords:"- GPS-Koordinaten:\n{coords}",declArea:"- Fläche der Parzelle: {area} Hektar",declVar:"- Kaffeevarietät(en): {variedad}",declHarvest:"- Erntezeiten: {cosecha}",statusPass:"✅ Audit positiv abgeschlossen",statusFail:"⚠️ Audit nicht bestanden",b_clear_old:"🗑️ Altes löschen"}
 };
 
-// ========== HILFSFUNKTIONEN ==========
 function updateCosecha(){
 var depto=document.getElementById('departamento').value;
 var cosechaField=document.getElementById('cosecha');
@@ -669,7 +669,7 @@ return y+'-'+m+'-'+day;
 function updateAuditId(){var name=document.getElementById('nombre').value.trim();if(name){document.getElementById('auditId').value='AUD-2026-001-'+name.replace(/\s+/g,'')}}
 
 function fillSelect(id,arr){var sel=document.getElementById(id);sel.innerHTML="";for(var i=0;i<arr.length;i++){var o=document.createElement('option');o.value=arr[i];o.textContent=arr[i];sel.appendChild(o)}}
-function fillOpt(id){var o=OPT[id];var sel=document.getElementById(id);var cur=sel.value;sel.innerHTML="";for(var i=0;i<o.keys.length;i++){var op=document.createElement('option');op.value=o.keys[i];op.textContent=o[lang][i];sel.appendChild(op)}if(cur)o.keys.indexOf(cur)>=0?sel.value=cur:sel.value=o.keys[0]}
+function fillOpt(id){var o=OPT[id];var sel=document.getElementById(id);var cur=sel.value;sel.innerHTML="";for(var i=0;i<o.keys.length;i++){var op=document.createElement('option');op.value=o.keys[i];op.textContent=TR[lang][i];sel.appendChild(op)}if(cur)o.keys.indexOf(cur)>=0?sel.value=cur:sel.value=o.keys[0]}
 function buildSCA(){var defaults={s1:7.50,s2:7.50,s3:7.50,s4:7.50,s5:7.50,s6:7.50,s7:10,s8:10,s9:10,s10:8.00};var h="";for(var i=0;i<SCA_FIELDS.length;i++){var id=SCA_FIELDS[i].id;var readonly=(id==='s7'||id==='s8'||id==='s9')?"readonly style='background:#e8f5e9;font-weight:bold'":"";h+="<div><label>"+SCA_FIELDS[i].name[lang]+"</label><input type='number' step='0.25' min='0' max='10' id='"+id+"' value='"+defaults[id]+"' "+readonly+" oninput='calcSCA()'></div>";}document.getElementById('scaBox').innerHTML=h}
 function buildQuestions(){var h="";for(var i=0;i<QUES.length;i++){var n=i+1,b="";for(var v=0;v<=10;v++)b+="<button type='button' class='sbtn' id='qb"+n+"_"+v+"' onclick='setQ("+n+","+v+")'>"+v+"</button>";h+="<div class='qrow'><strong>"+QUES[i][lang]+"</strong><span class='qpts' id='qp"+n+"'></span><div class='sbtns no-print'>"+b+"</div></div>"}document.getElementById('qBox').innerHTML=h}
 function paintQ(n){var el=document.getElementById('qp'+n);if(!el)return;if(ans[n]===undefined||ans[n]===null){el.textContent='';return}el.textContent='= '+ans[n];el.style.color=ans[n]<=5?'#c62828':'#2e7d32'}
@@ -677,7 +677,7 @@ function paintQ(n){var el=document.getElementById('qp'+n);if(!el)return;if(ans[n
 function setLang(l){
 lang=l;
 localStorage.setItem('barrique_lang',l);
-var t=L[l];
+var t=TR[l];
 document.getElementById('t_head').textContent=t.t;
 document.getElementById('t_s1').textContent=t.s1;
 document.getElementById('t_s2').textContent=t.s2;
@@ -736,7 +736,7 @@ calcSCA();calcYield();calcTotal();updateDeclText();
 function setQ(n,v){ans[n]=v;for(var i=0;i<=10;i++){var b=document.getElementById('qb'+n+'_'+i);if(b)b.className='sbtn'+(i===v?' active':'')}paintQ(n);calcTotal()}
 function calcDefects(){var tc=parseInt(document.getElementById('taintCups').value)||0;var fc=parseInt(document.getElementById('faultCups').value)||0;var tt=tc*2,ft=fc*4;document.getElementById('taintTotal').value=tt;document.getElementById('faultTotal').value=ft;document.getElementById('totalDefects').textContent=tt+ft;calcSCA()}
 function calcSCA(){var s=0;for(var i=0;i<SCA_FIELDS.length;i++)s+=parseFloat(document.getElementById(SCA_FIELDS[i].id).value)||0;var d=parseInt(document.getElementById('totalDefects').textContent)||0;document.getElementById('scaTot').textContent=(s-d).toFixed(2);calcTotal()}
-function calcTotal(){var q=0;for(var n in ans)q+=ans[n];var sca=parseFloat(document.getElementById('scaTot').textContent)||0;var g=q+sca;document.getElementById('qTotal').textContent=q;document.getElementById('qSCA').textContent=sca.toFixed(2);document.getElementById('qGrand').textContent=g.toFixed(2);document.getElementById('fTotal').textContent=g.toFixed(2);var pass=(sca>=83&&q>=360);var sp=pass?L[lang].spec:(sca>0?L[lang].nospec:'');document.getElementById('qSpecialty').textContent=sp;document.getElementById('fSpec').textContent=sp}
+function calcTotal(){var q=0;for(var n in ans)q+=ans[n];var sca=parseFloat(document.getElementById('scaTot').textContent)||0;var g=q+sca;document.getElementById('qTotal').textContent=q;document.getElementById('qSCA').textContent=sca.toFixed(2);document.getElementById('qGrand').textContent=g.toFixed(2);document.getElementById('fTotal').textContent=g.toFixed(2);var pass=(sca>=83&&q>=360);var sp=pass?TR[lang].spec:(sca>0?TR[lang].nospec:'');document.getElementById('qSpecialty').textContent=sp;document.getElementById('fSpec').textContent=sp}
 function checkHumedad(){var h=parseFloat(document.getElementById('humedad').value);var el=document.getElementById('humedad');if(!h){el.className='';return}el.className=(h>=10&&h<=12)?'hum-ok':'hum-bad'}
 function toggleBlend(){document.getElementById('blendBox').className='blend-box'+(document.getElementById('variedades').value==='Blend'?' show':'')}
 function toggleTrill(){document.getElementById('trillBox').className='trill-box'+(document.getElementById('trilladora').checked?' show':'');calcYield()}
@@ -761,7 +761,7 @@ var lugar=ciudad&&ciudad!=='[municipio]'?ciudad+', '+fecha:fecha;
 var producerSignImg = signData ? '<img src="'+signData+'" style="height:40px;mix-blend-mode:multiply">' : '______________';
 var klausSignImg = '<img src="unterschrift.jpg" style="height:40px;mix-blend-mode:multiply">';
 
-var t=L[lang];
+var t=TR[lang];
 var intro=t.declIntro.replace('{nombre}',nombre).replace('{cedula}',cedula).replace('{finca}',finca).replace('{ciudad}',ciudad).replace('{depto}',depto);
 var coordsLine=t.declCoords.replace('{coords}',coordsText);
 var areaLine=t.declArea.replace('{area}',hectareas);
@@ -775,25 +775,24 @@ document.getElementById('declTextEN').innerHTML=html;
 document.getElementById('declTextDE').innerHTML=html;
 }
 
-function calcYield(){var p=parseFloat(document.getElementById('prodCPS').value)||0;var u=document.getElementById('prodUnit').value;var f=parseFloat(document.getElementById('factorRend').value)||94;var kg=u==='cargas'?p*125:u==='arrobas'?p*12.5:p;var ex=(kg*70)/f;var sacks=Math.floor(ex/70);var unit=sacks===1?L[lang].saco:L[lang].sacos;document.getElementById('yieldBox').textContent=L[lang].yield.replace('{a}',kg.toFixed(1)).replace('{b}',ex.toFixed(2)).replace('{c}',sacks+' '+unit+' de 70kg');if(document.getElementById('trilladora').checked){var ft=parseFloat(document.getElementById('factorTrill').value)||94;var verde=(kg*70)/ft;document.getElementById('cafeVerde').value=verde.toFixed(2)}}
+function calcYield(){var p=parseFloat(document.getElementById('prodCPS').value)||0;var u=document.getElementById('prodUnit').value;var f=parseFloat(document.getElementById('factorRend').value)||94;var kg=u==='cargas'?p*125:u==='arrobas'?p*12.5:p;var ex=(kg*70)/f;var sacks=Math.floor(ex/70);var unit=sacks===1?TR[lang].saco:TR[lang].sacos;document.getElementById('yieldBox').textContent=TR[lang].yield.replace('{a}',kg.toFixed(1)).replace('{b}',ex.toFixed(2)).replace('{c}',sacks+' '+unit+' de 70kg');if(document.getElementById('trilladora').checked){var ft=parseFloat(document.getElementById('factorTrill').value)||94;var verde=(kg*70)/ft;document.getElementById('cafeVerde').value=verde.toFixed(2)}}
 
-// ========== KARTE MIT OFFLINE-FALLBACK ==========
 function initMap(){
-if(window.LEAFLET_FAILED || typeof L === 'undefined'){
+if(window.LEAFLET_FAILED || typeof window.L === 'undefined'){
 document.getElementById('map').style.display='none';
 document.getElementById('mapPh').style.display='none';
 document.getElementById('offlineMapFallback').style.display='block';
 showOfflineMapFallback();
 return;
 }
-map=L.map('map').setView([4.5709,-74.2973],6);
-L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© OpenStreetMap',maxZoom:19}).addTo(map);
+map=window.L.map('map').setView([4.5709,-74.2973],6);
+window.L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© OpenStreetMap',maxZoom:19}).addTo(map);
 }
 
 function showOfflineMapFallback(){
 var fb=document.getElementById('offlineMapFallback');
-if(coords.length===0){fb.innerHTML='<p>'+L[lang].nocoord+'</p>';return}
-var html='<strong>'+L[lang].mapph.replace('Aún no hay coordenadas','Koordinaten:')+'</strong><pre>';
+if(coords.length===0){fb.innerHTML='<p>'+TR[lang].nocoord+'</p>';return}
+var html='<strong>'+TR[lang].mapph.replace('Aún no hay coordenadas','Koordinaten:')+'</strong><pre>';
 for(var i=0;i<coords.length;i++){
 var c=coords[i];
 html+='P'+(i+1)+': '+c.lat.toFixed(6)+', '+c.lng.toFixed(6);
@@ -810,7 +809,7 @@ fb.innerHTML=html;
 }
 
 function updateMap(){
-if(window.LEAFLET_FAILED || typeof L === 'undefined'){
+if(window.LEAFLET_FAILED || typeof window.L === 'undefined'){
 showOfflineMapFallback();
 return;
 }
@@ -820,11 +819,10 @@ for(var i=0;i<markers.length;i++)map.removeLayer(markers[i]);
 markers=[];
 if(coords.length===0){ph.style.display='flex';return}
 ph.style.display='none';
-if(coords.length===1){markers.push(L.marker([coords[0].lat,coords[0].lng]).addTo(map));map.setView([coords[0].lat,coords[0].lng],15)}
-else{var ll=coords.map(c=>[c.lat,c.lng]);markers.push(L.polygon(ll,{color:'#009b65',fillColor:'#009b65',fillOpacity:0.3}).addTo(map));map.fitBounds(L.polygon(ll).getBounds())}
+if(coords.length===1){markers.push(window.L.marker([coords[0].lat,coords[0].lng]).addTo(map));map.setView([coords[0].lat,coords[0].lng],15)}
+else{var ll=coords.map(c=>[c.lat,c.lng]);markers.push(window.L.polygon(ll,{color:'#009b65',fillColor:'#009b65',fillOpacity:0.3}).addTo(map));map.fitBounds(window.L.polygon(ll).getBounds())}
 }
 
-// ========== GPS MIT TIMESTAMP UND GENAUIGKEIT ==========
 function getGPS(){
 if(!navigator.geolocation){alert("GPS no disponible");return}
 navigator.geolocation.getCurrentPosition(function(pos){
@@ -848,7 +846,7 @@ showGPS();updateMap();
 
 function showGPS(){
 var o=document.getElementById('gpsOut');
-if(coords.length===0){o.textContent=L[lang].nocoord;return}
+if(coords.length===0){o.textContent=TR[lang].nocoord;return}
 var t="";
 for(var i=0;i<coords.length;i++){
 t+="P"+(i+1)+": "+coords[i].lat.toFixed(6)+", "+coords[i].lng.toFixed(6);
@@ -862,7 +860,6 @@ t+="\nÁrea: "+area.toFixed(4)+" ha";
 o.textContent=t;
 }
 
-// ========== FOTOS MIT INDEXEDDB ==========
 function addPhotos(e){
 var fs=e.target.files;
 for(var i=0;i<fs.length;i++){
@@ -899,7 +896,6 @@ b.appendChild(img);
 }
 }
 
-// ========== SPEICHERN/LADEN MIT INDEXEDDB-FOTOS ==========
 function collectData(){
 var d={};
 for(var i=0;i<SAVE_IDS.length;i++)d[SAVE_IDS[i]]=val(SAVE_IDS[i]);
@@ -910,7 +906,7 @@ d.faultCups=parseInt(document.getElementById('faultCups').value)||0;
 d.trilladora=document.getElementById('trilladora').checked;
 d.coords=coords;
 d.answers=ans;
-d.photos=photos; // nur IDs
+d.photos=photos;
 d.sign=signData;
 d.scaTot=document.getElementById('scaTot').textContent;
 return d;
@@ -955,15 +951,14 @@ document.getElementById('msg').innerHTML="✓ Guardado: "+name+' <span class="au
 loadSavedList();
 localStorage.removeItem('autosave_'+d.auditId);
 }catch(e){
-var m=(e.name==='QuotaExceededError')?L[lang].err_quota:e.message;
+var m=(e.name==='QuotaExceededError')?TR[lang].err_quota:e.message;
 document.getElementById('msg').textContent="✗ "+m;
 document.getElementById('msg').style.color="#c62828";
 }
 }
 
-// FIX: "Altes löschen" Button über L[lang]
 function clearOldAudits(){
-if(!confirm(L[lang].b_clear_old.replace('🗑️ ','')+'?'))return;
+if(!confirm(TR[lang].b_clear_old.replace('🗑️ ','')+'?'))return;
 var keys=[];
 for(var i=0;i<localStorage.length;i++){
 var k=localStorage.key(i);
@@ -976,9 +971,8 @@ document.getElementById('msg').textContent="✓ Alte Audits gelöscht";
 });
 }
 
-// ========== GEOJSON MIT TIMESTAMP, ACCURACY, AREA ==========
 function exportGeo(){
-if(coords.length===0){alert(L[lang].err_nocoord);return}
+if(coords.length===0){alert(TR[lang].err_nocoord);return}
 var geom;
 var ring=coords.map(c=>[c.lng,c.lat]);
 if(coords.length>2){
@@ -1005,10 +999,41 @@ function exportBak(){download(JSON.stringify(collectData(),null,2),'backup_'+val
 function importBak(e){var f=e.target.files[0];if(!f)return;var r=new FileReader();r.onload=function(ev){try{var d=JSON.parse(ev.target.result);if(!d||typeof d!=='object'||!('auditId' in d)){alert("Ungültige Datei.");return}if(!confirm("Importieren? "+(d.nombreFinca||d.auditId)))return;var key='audit_'+Date.now();localStorage.setItem(key,JSON.stringify(d));loadSavedList();document.getElementById('savedSel').value=key;loadFinca(key)}catch(err){alert("Fehler: "+err.message)}};r.readAsText(f);e.target.value=''}
 function exportCSV(){var d=collectData(),c="Campo,Valor\n";for(var k in d)if(typeof d[k]!=='object')c+=k+',"'+d[k]+'"\n';download(c,'audit_'+val('auditId')+'.csv','text/csv')}
 
-function exportFinca(){updateDeclText();var d=collectData();var html=buildFullHTML(d);generatePDF(html,'Audit_Finca_'+d.auditId+'.pdf')}
-function exportBuyer(){updateDeclText();var d=collectData();var html=buildBuyerHTML(d);generatePDF(html,'Audit_Comprador_'+d.auditId+'.pdf')}
+// FIX 3: Async Export mit Foto-Laden aus IndexedDB
+async function exportFinca(){
+updateDeclText();
+var d=collectData();
+// Fotos aus IndexedDB laden und als base64 einbetten
+var photoBase64s=[];
+for(var i=0;i<d.photos.length;i++){
+var blob=await loadPhoto(d.photos[i]);
+if(blob){
+var b64=await blobToBase64(blob);
+photoBase64s.push(b64);
+}
+}
+d.photoBase64s=photoBase64s;
+var html=buildFullHTML(d);
+generatePDF(html,'Audit_Finca_'+d.auditId+'.pdf');
+}
 
-// FIX: html2pdf Fallback auf window.print()
+async function exportBuyer(){
+updateDeclText();
+var d=collectData();
+// Fotos aus IndexedDB laden und als base64 einbetten
+var photoBase64s=[];
+for(var i=0;i<d.photos.length;i++){
+var blob=await loadPhoto(d.photos[i]);
+if(blob){
+var b64=await blobToBase64(blob);
+photoBase64s.push(b64);
+}
+}
+d.photoBase64s=photoBase64s;
+var html=buildBuyerHTML(d);
+generatePDF(html,'Audit_Comprador_'+d.auditId+'.pdf');
+}
+
 function generatePDF(htmlContent, filename) {
 var element = document.getElementById('pdf-container');
 element.innerHTML = '<div class="pdf-wrapper">' + htmlContent + '</div>';
@@ -1036,31 +1061,55 @@ alert('PDF-Fehler: ' + err.message);
 var IMG_LOGO='<img src="Logo.png" style="height:60px">';
 var KLAUS_SIGN_IMG='<img src="unterschrift.jpg" style="height:40px;mix-blend-mode:multiply">';
 
-// FIX: mailto-URL entfernt, korrektes div class="info"
+// FIX 2: Vollständiges Cupping-Profil mit allen 10 Werten im Export Comprador
 function buildFullHTML(d){
 var pass=(parseFloat(d.scaTot)>=83&&countAns(d.answers)>=360);
-var concl=pass?L[lang].cert_pass:L[lang].cert_fail;
+var concl=pass?TR[lang].cert_pass:TR[lang].cert_fail;
 var grandTotal=document.getElementById('qGrand').textContent;
 var variedad=d.variedades==='Blend'?d.variedades+' ('+d.blendDetails+')':d.variedades;
-var h='<div class="header">'+IMG_LOGO+'<div class="contact"><strong>Café Export Colombia</strong><br>Calle 127B 52-68, Bl. 2, Apto 207<br>Bogotá / Niza IX, 111111<br>+57 601 7325887 / +57 310 679 89 88<br>kk@Barrique.Coffee</div></div><h1>'+L[lang].cert_title+'</h1><div class="info"><strong>Finca:</strong> '+(d.nombreFinca||'-')+'<br><strong>Productor(a):</strong> '+(d.nombre||'-')+'<br><strong>Cédula:</strong> '+(d.cedula||'-')+'<br><strong>Region:</strong> '+(d.ciudad||'-')+', '+(d.departamento||'-')+'<br><strong>Altitud:</strong> '+(d.altitud||'-')+' m<br><strong>Variedad:</strong> '+(variedad||'-')+'<br><strong>Proceso:</strong> '+(d.fermentacion||'-')+'<br><strong>Cosecha:</strong> '+(d.cosecha||'-')+'<br><strong>Mitaca:</strong> '+(d.mitaca||'-')+'<br><strong>Fecha:</strong> '+(d.auditDate||getToday())+'<br><strong>Audit ID:</strong> '+(d.auditId||'-')+'</div><div class="score">SCA: '+d.scaTot+' / 100 | Total: '+grandTotal+' / 700</div><p style="text-align:center;font-weight:bold">'+concl+'</p><h2>Cupping Profile</h2><div class="notes"><strong>Notas:</strong> '+(d.cuppingNotes||'-')+'<br><strong>Humedad:</strong> '+(d.humedad||'-')+'%</div>';
-if(d.declCheck){h+='<h2>'+L[lang].declTitle+'</h2><div class="decl"><div class="decl-content">';if(lang==='es')h+=document.getElementById('declTextES').innerHTML;else if(lang==='en')h+=document.getElementById('declTextEN').innerHTML;else h+=document.getElementById('declTextDE').innerHTML;h+='</div></div>'}
-h+='<h2>'+L[lang].auditHeader+'</h2><table><tr><th>'+L[lang].qNum+'</th><th>'+L[lang].qText+'</th><th>'+L[lang].qScore+'</th></tr>';for(var i=0;i<QUES.length;i++){var n=i+1;h+='<tr><td>'+n+'</td><td>'+QUES[i][lang]+'</td><td>'+(d.answers[n]||0)+'</td></tr>'}
-h+='</table><h2>Photos</h2><div class="photos">';for(var i=0;i<d.photos.length;i++)h+='<img src="'+d.photos[i]+'">';
-h+='</div><div class="footer"><div></div><div style="text-align:center">'+IMG_LOGO.replace('60px','50px')+'<div style="border-top:1px solid #333;padding-top:5px"><strong>KLAUS KLEIN</strong><br>CEO Café Export Colombia<br>'+KLAUS_SIGN_IMG+'</div></div></div>';
+var photosHtml='';
+if(d.photoBase64s && d.photoBase64s.length>0){
+for(var i=0;i<d.photoBase64s.length;i++){
+photosHtml+='<img src="'+d.photoBase64s[i]+'" style="width:150px;height:150px;object-fit:cover;border-radius:6px">';
+}
+}
+var h='<div class="header">'+IMG_LOGO+'<div class="contact"><strong>Café Export Colombia</strong><br>Calle 127B 52-68, Bl. 2, Apto 207<br>Bogotá / Niza IX, 111111<br>+57 601 7325887 / +57 310 679 89 88<br>kk@Barrique.Coffee</div></div><h1>'+TR[lang].cert_title+'</h1><div class="info"><strong>Finca:</strong> '+(d.nombreFinca||'-')+'<br><strong>Productor(a):</strong> '+(d.nombre||'-')+'<br><strong>Cédula:</strong> '+(d.cedula||'-')+'<br><strong>Region:</strong> '+(d.ciudad||'-')+', '+(d.departamento||'-')+'<br><strong>Altitud:</strong> '+(d.altitud||'-')+' m<br><strong>Variedad:</strong> '+(variedad||'-')+'<br><strong>Proceso:</strong> '+(d.fermentacion||'-')+'<br><strong>Cosecha:</strong> '+(d.cosecha||'-')+'<br><strong>Mitaca:</strong> '+(d.mitaca||'-')+'<br><strong>Fecha:</strong> '+(d.auditDate||getToday())+'<br><strong>Audit ID:</strong> '+(d.auditId||'-')+'</div><div class="score">SCA: '+d.scaTot+' / 100 | Total: '+grandTotal+' / 700</div><p style="text-align:center;font-weight:bold">'+concl+'</p><h2>Cupping Profile</h2><div class="notes"><strong>Notas:</strong> '+(d.cuppingNotes||'-')+'<br><strong>Humedad:</strong> '+(d.humedad||'-')+'%</div>';
+if(d.declCheck){h+='<h2>'+TR[lang].declTitle+'</h2><div class="decl"><div class="decl-content">';if(lang==='es')h+=document.getElementById('declTextES').innerHTML;else if(lang==='en')h+=document.getElementById('declTextEN').innerHTML;else h+=document.getElementById('declTextDE').innerHTML;h+='</div></div>'}
+h+='<h2>'+TR[lang].auditHeader+'</h2><table><tr><th>'+TR[lang].qNum+'</th><th>'+TR[lang].qText+'</th><th>'+TR[lang].qScore+'</th></tr>';for(var i=0;i<QUES.length;i++){var n=i+1;h+='<tr><td>'+n+'</td><td>'+QUES[i][lang]+'</td><td>'+(d.answers[n]||0)+'</td></tr>'}
+h+='</table><h2>Photos</h2><div class="photos">'+photosHtml+'</div><div class="footer"><div></div><div style="text-align:center">'+IMG_LOGO.replace('60px','50px')+'<div style="border-top:1px solid #333;padding-top:5px"><strong>KLAUS KLEIN</strong><br>CEO Café Export Colombia<br>'+KLAUS_SIGN_IMG+'</div></div></div>';
 return h}
 
+// FIX 2: Vollständiges Cupping-Profil mit allen 10 SCA-Werten + Fotos im Export Comprador
 function buildBuyerHTML(d){
 var pass=(parseFloat(d.scaTot)>=83&&countAns(d.answers)>=360);
 var grandTotal=document.getElementById('qGrand').textContent;
-var status=pass?L[lang].statusPass+" ("+grandTotal+"/700) · ✅ EUDR-konform":L[lang].statusFail;
+var status=pass?TR[lang].statusPass+" ("+grandTotal+"/700) · ✅ EUDR-konform":TR[lang].statusFail;
 var variedad=d.variedades==='Blend'?d.variedades+' ('+d.blendDetails+')':d.variedades;
-var h='<div class="header">'+IMG_LOGO+'<div class="contact"><strong>Café Export Colombia</strong><br>Calle 127B 52-68, Bl. 2, Apto 207<br>Bogotá / Niza IX, 111111<br>+57 601 7325887 / +57 310 679 89 88<br>kk@Barrique.Coffee</div></div><h1>'+L[lang].cert_title+'</h1><div class="info"><strong>Finca:</strong> '+(d.nombreFinca||'-')+'<br><strong>Productor(a):</strong> '+(d.nombre||'-')+'<br><strong>Cédula:</strong> '+(d.cedula||'-')+'<br><strong>Region:</strong> '+(d.ciudad||'-')+', '+(d.departamento||'-')+'<br><strong>Altitud:</strong> '+(d.altitud||'-')+' m<br><strong>Variedad:</strong> '+(variedad||'-')+'<br><strong>Proceso:</strong> '+(d.fermentacion||'-')+'<br><strong>Cosecha:</strong> '+(d.cosecha||'-')+'</div><div class="score" style="font-size:1.5rem;padding:15px;background:#d4edda;border-radius:6px">'+status+'</div><h2>Cupping Profile</h2><div class="notes"><strong>Aroma & Sabor:</strong> '+(d.cuppingNotes||'-')+'<br><strong>SCA Score:</strong> '+d.scaTot+' / 100<br><strong>Humedad:</strong> '+(d.humedad||'-')+'%</div><h2>Fotos</h2><div class="photos">';for(var i=0;i<d.photos.length;i++)h+='<img src="'+d.photos[i]+'">';
-h+='</div><div class="footer"><div></div><div style="text-align:center">'+IMG_LOGO.replace('60px','50px')+'<div style="border-top:1px solid #333;padding-top:5px"><strong>KLAUS KLEIN</strong><br>CEO Café Export Colombia<br>'+KLAUS_SIGN_IMG+'</div></div></div>';
+
+// Vollständiges Cupping-Profil Tabelle
+var cuppingTable='<table style="width:100%;border-collapse:collapse;margin:20px 0"><tr><th style="border:1px solid #ddd;padding:8px;text-align:left;background:#f4f1ea">Atributo</th><th style="border:1px solid #ddd;padding:8px;text-align:left;background:#f4f1ea">Puntaje</th></tr>';
+for(var i=0;i<SCA_FIELDS.length;i++){
+var sid=SCA_FIELDS[i].id;
+var sname=SCA_FIELDS[i].name[lang];
+var sval=d.scaValues?d.scaValues[sid]:'';
+cuppingTable+='<tr><td style="border:1px solid #ddd;padding:8px">'+sname+'</td><td style="border:1px solid #ddd;padding:8px">'+(sval?sval:'-')+'</td></tr>';
+}
+cuppingTable+='</table>';
+
+// Fotos aus base64
+var photosHtml='';
+if(d.photoBase64s && d.photoBase64s.length>0){
+for(var i=0;i<d.photoBase64s.length;i++){
+photosHtml+='<img src="'+d.photoBase64s[i]+'" style="width:150px;height:150px;object-fit:cover;border-radius:6px">';
+}
+}
+
+var h='<div class="header">'+IMG_LOGO+'<div class="contact"><strong>Café Export Colombia</strong><br>Calle 127B 52-68, Bl. 2, Apto 207<br>Bogotá / Niza IX, 111111<br>+57 601 7325887 / +57 310 679 89 88<br>kk@Barrique.Coffee</div></div><h1>'+TR[lang].cert_title+'</h1><div class="info"><strong>Finca:</strong> '+(d.nombreFinca||'-')+'<br><strong>Productor(a):</strong> '+(d.nombre||'-')+'<br><strong>Cédula:</strong> '+(d.cedula||'-')+'<br><strong>Region:</strong> '+(d.ciudad||'-')+', '+(d.departamento||'-')+'<br><strong>Altitud:</strong> '+(d.altitud||'-')+' m<br><strong>Variedad:</strong> '+(variedad||'-')+'<br><strong>Proceso:</strong> '+(d.fermentacion||'-')+'<br><strong>Cosecha:</strong> '+(d.cosecha||'-')+'</div><div class="score" style="font-size:1.5rem;padding:15px;background:#d4edda;border-radius:6px">'+status+'</div><h2>Cupping Profile</h2>'+cuppingTable+'<div class="notes"><strong>Notas de Cata:</strong> '+(d.cuppingNotes||'-')+'<br><strong>Humedad:</strong> '+(d.humedad||'-')+'%</div><h2>Fotos</h2><div class="photos">'+photosHtml+'</div><div class="footer"><div></div><div style="text-align:center">'+IMG_LOGO.replace('60px','50px')+'<div style="border-top:1px solid #333;padding-top:5px"><strong>KLAUS KLEIN</strong><br>CEO Café Export Colombia<br>'+KLAUS_SIGN_IMG+'</div></div></div>';
 return h}
 
 function countAns(a){var s=0;for(var n in a)s+=a[n];return s}
 function download(content,filename,type){var b=new Blob([content],{type:type}),u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download=filename;a.click();URL.revokeObjectURL(u)}
-function doPrint(){var sca=parseFloat(document.getElementById('scaTot').textContent)||0;var q=parseInt(document.getElementById('qTotal').textContent)||0;var pass=(sca>=83&&q>=360);document.getElementById('cfinca').textContent=val('nombreFinca')||'---';document.getElementById('cprod').textContent=val('nombre')+" en "+val('ciudad')+" - "+val('departamento');document.getElementById('cpts').textContent=document.getElementById('qGrand').textContent;document.getElementById('cdate').textContent=val('auditDate')||getToday();document.getElementById('cert_concl').textContent=pass?L[lang].cert_pass:L[lang].cert_fail;document.getElementById('cert_pts_line').firstChild.textContent=L[lang].cert_pts;document.title=val('auditId')||'AUD-2026-001';window.print()}
+function doPrint(){var sca=parseFloat(document.getElementById('scaTot').textContent)||0;var q=parseInt(document.getElementById('qTotal').textContent)||0;var pass=(sca>=83&&q>=360);document.getElementById('cfinca').textContent=val('nombreFinca')||'---';document.getElementById('cprod').textContent=val('nombre')+" en "+val('ciudad')+" - "+val('departamento');document.getElementById('cpts').textContent=document.getElementById('qGrand').textContent;document.getElementById('cdate').textContent=val('auditDate')||getToday();document.getElementById('cert_concl').textContent=pass?TR[lang].cert_pass:TR[lang].cert_fail;document.getElementById('cert_pts_line').firstChild.textContent=TR[lang].cert_pts;document.title=val('auditId')||'AUD-2026-001';window.print()}
 
 function shareWhatsApp(){
 var nombre=val('nombreFinca')||'Finca';
@@ -1079,7 +1128,7 @@ var depto=d.departamento||'-';
 var sca=d.scaTot||'0.00';
 var total=document.getElementById('qGrand').textContent;
 var variedad=d.variedades==='Blend'?d.variedades+' ('+d.blendDetails+')':d.variedades;
-var status=pass?L[lang].statusPass:L[lang].statusFail;
+var status=pass?TR[lang].statusPass:TR[lang].statusFail;
 var t="*Barrique Coffee - "+nombre+"*\n\n"+
 "Productor(a): "+productor+"\n"+
 "Region: "+ciudad+", "+depto+"\n"+
@@ -1091,7 +1140,6 @@ status+" · ✅ EUDR-konform\n\n"+
 "Barrique Coffee\nwww.Barrique.Coffee\n+57 310 679 89 88";
 window.open('https://wa.me/?text='+encodeURIComponent(t),'_blank')}
 
-// FIX: FARMER_TEXT wird verwendet (jetzt definiert)
 function shareFarmerGuideWhatsApp(){
 var text = FARMER_TEXT[lang] || FARMER_TEXT.es;
 window.open('https://wa.me/?text='+encodeURIComponent(text),'_blank')}
@@ -1102,8 +1150,8 @@ var subject = lang==='es'?'Guía: Coordenadas de su finca - Barrique Coffee':lan
 window.location.href='mailto:?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(text)}
 
 function shareEmail(){var s="Auditoria "+val('nombreFinca'),b="Total: "+document.getElementById('qGrand').textContent+" / 700\nSCA: "+document.getElementById('scaTot').textContent;window.location.href='mailto:?subject='+encodeURIComponent(s)+'&body='+encodeURIComponent(b)}
-function openGeoRoots(){if(coords.length===0){alert(L[lang].nocoord);return}window.open('https://georoots.eu','_blank')}
-function openWhisp(){if(coords.length===0){alert(L[lang].nocoord);return}window.open('https://whisp.openforis.org/','_blank')}
+function openGeoRoots(){if(coords.length===0){alert(TR[lang].nocoord);return}window.open('https://georoots.eu','_blank')}
+function openWhisp(){if(coords.length===0){alert(TR[lang].nocoord);return}window.open('https://whisp.openforis.org/','_blank')}
 function showGuide(){updateGuide();document.getElementById('guideModal').className='modal show'}
 function closeGuide(){document.getElementById('guideModal').className='modal'}
 function updateGuide(){document.getElementById('guideES').className='guide-lang'+(lang==='es'?' active':'');document.getElementById('guideEN').className='guide-lang'+(lang==='en'?' active':'');document.getElementById('guideDE').className='guide-lang'+(lang==='de'?' active':'')}
@@ -1117,7 +1165,6 @@ function getSCAValues(){var o={};for(var i=0;i<SCA_FIELDS.length;i++)o[SCA_FIELD
 function initSignCanvas(){var cv=document.getElementById('signCanvas'),ctx=cv.getContext('2d'),drawing=false;function pos(e){var r=cv.getBoundingClientRect(),x=(e.clientX||(e.touches&&e.touches[0].clientX))-r.left,y=(e.clientY||(e.touches&&e.touches[0].clientY))-r.top;return{x:x,y:y}}function start(e){e.preventDefault();drawing=true;var p=pos(e);ctx.beginPath();ctx.moveTo(p.x,p.y)}function draw(e){if(!drawing)return;e.preventDefault();var p=pos(e);ctx.lineTo(p.x,p.y);ctx.stroke()}function end(){drawing=false;if(cv.width>0)signData=cv.toDataURL()}cv.addEventListener('mousedown',start);cv.addEventListener('mousemove',draw);cv.addEventListener('mouseup',end);cv.addEventListener('touchstart',start);cv.addEventListener('touchmove',draw);cv.addEventListener('touchend',end);ctx.strokeStyle="#222";ctx.lineWidth=2}
 function clearSign(){var cv=document.getElementById('signCanvas');cv.getContext('2d').clearRect(0,0,cv.width,cv.height);signData=null}
 
-// ========== INITIALISIERUNG ==========
 window.onload=function(){
 lang=localStorage.getItem('barrique_lang')||'es';
 fillSelect('departamento',DEPTOS);
