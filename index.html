@@ -121,7 +121,7 @@ input,select,textarea{width:100%;padding:7px;border:1px solid #ccc;border-radius
 .offline-map-fallback{background:#f9f6f0;padding:15px;border-radius:6px;margin-top:10px;font-size:.85rem;border:1px solid #e0dcd5}
 .offline-map-fallback pre{margin:8px 0;font-family:monospace;font-size:.8rem;background:#fff;padding:8px;border-radius:4px}
 
-/* ===== DRUCK-CSS: Nur #pdf-container wird gedruckt ===== */
+/* ===== DRUCK: nur #pdf-container ===== */
 #pdf-container{display:none}
 @media print{
   body > *:not(#pdf-container){display:none !important}
@@ -722,7 +722,7 @@ if(!k)return;
 var d=JSON.parse(localStorage.getItem(k));
 for(var i=0;i<SAVE_IDS.length;i++){var el=document.getElementById(SAVE_IDS[i]);if(el&&d[SAVE_IDS[i]]!==undefined)el.value=d[SAVE_IDS[i]]}
 document.getElementById('ley1581').checked=!!d.ley1581;
-document.getElementById('declCheck').checked=!!d.declCheck;
+document.getElementById('declCheck').checked=(d.declCheck==='on'||d.declCheck===true);
 toggleDecl();
 if(d.scaValues){for(var id in d.scaValues){var e2=document.getElementById(id);if(e2&&!e2.readOnly)e2.value=d.scaValues[id]}document.getElementById('taintCups').value=d.taintCups||0;document.getElementById('faultCups').value=d.faultCups||0;document.getElementById('trilladora').checked=!!d.trilladora;toggleTrill();calcDefects()}
 coords=d.coords||[];photos=d.photos||[];ans=d.answers||{};signData=d.sign||null;
@@ -782,28 +782,31 @@ try{var blob=await loadPhoto(ids[i]);if(blob){out.push(await blobToBase64(blob))
 return out;
 }
 
-// FIX: Druck über #pdf-container + @media print CSS
+// FIX: Druckbereich direkt sichtbar + kurze Render-Pause, damit Chrome den Inhalt vor dem Druckdialog rendert
 function printArea(htmlContent,filename){
 var pa=document.getElementById('pdf-container');
 pa.innerHTML='<div class="pdf-wrapper">'+htmlContent+'</div>';
+pa.style.display='block';
 document.title=filename;
-window.print();
+setTimeout(function(){window.print();},400);
 }
 window.addEventListener('afterprint',function(){
 var pa=document.getElementById('pdf-container');
-if(pa)pa.innerHTML='';
+if(pa){pa.innerHTML='';pa.style.display='';}
 });
 
 var IMG_LOGO='<img src="logo.jpg" style="height:65px">';
 var KLAUS_SIGN_IMG='<img src="unterschrift.jpg" style="height:40px;mix-blend-mode:multiply">';
 var SOCIAL_LINKS='<div class="social-links"><a href="https://www.linkedin.com/company/26251589/" target="_blank">LinkedIn</a> · <a href="https://www.youtube.com/@CafeExportColombia" target="_blank">YouTube</a> · <a href="https://www.barrique.coffee/" target="_blank">Web</a> · <a href="https://api.whatsapp.com/send/?phone=573106798988" target="_blank">WhatsApp</a></div>';
 var HEADER_RIGHT='<div class="header-right"><strong>Café Export Colombia</strong><br>Calle 127B 52-68, Bl. 2, Apto 207<br>Bogotá / Niza IX, 111111<br><a href="tel:+576017325887">+57 601 7325887</a> / <a href="tel:+573106798988">+57 310 679 89 88</a><br><a href="mailto:kk@barrique.coffee">kk@barrique.coffee</a><br><a href="https://www.barrique.coffee/" target="_blank">www.barrique.coffee</a>'+SOCIAL_LINKS+'</div>';
+// FIX: Unterschrift über der Linie (wie Briefpapier)
+var FOOTER_RIGHT='<div class="footer-right">'+IMG_LOGO.replace('65px','45px')+'<div style="margin-top:8px">'+KLAUS_SIGN_IMG+'</div><div style="border-top:1px solid #333;padding-top:4px"><strong>KLAUS KLEIN</strong><br>CEO Café Export Colombia</div></div>';
 
 function buildFullHTML(d){
 var pass=(parseFloat(d.scaTot)>=83&&countAns(d.answers)>=360);
 var concl=pass?TR[lang].cert_pass:TR[lang].cert_fail;
 var grandTotal=document.getElementById('qGrand').textContent;
-var variedad=d.variedades==='Blend'?d.variedades+' ('+d.blendDetails+')':d.variedades;
+var variedad=d.variedades==='Blend'?d.variedades+' ('+(d.blendDetails||'')+')':d.variedades;
 var photosHtml='';
 if(d.photoBase64s&&d.photoBase64s.length>0){for(var i=0;i<d.photoBase64s.length;i++){photosHtml+='<img src="'+d.photoBase64s[i]+'">'}}
 var h='<div class="header"><div class="header-left">'+IMG_LOGO+'</div>'+HEADER_RIGHT+'</div>';
@@ -820,15 +823,14 @@ for(var i=0;i<QUES.length;i++){var n=i+1;h+='<tr><td>'+n+'</td><td>'+QUES[i][lan
 h+='</tbody></table>';
 h+='<div class="page-break"></div>';
 h+='<h2>Photos</h2><div class="photos">'+photosHtml+'</div>';
-h+='<div class="footer"><div class="footer-left"><strong>Café Export Colombia</strong><br>Calle 127B 52-68, Bl. 2, Apto 207<br>Bogotá / Niza IX, 111111<br><a href="tel:+576017325887">+57 601 7325887</a> / <a href="tel:+573106798988">+57 310 679 89 88</a><br><a href="mailto:kk@barrique.coffee">kk@barrique.coffee</a><br><a href="https://www.barrique.coffee/" target="_blank">www.barrique.coffee</a>'+SOCIAL_LINKS+'</div>';
-h+='<div class="footer-right">'+IMG_LOGO.replace('65px','45px')+'<div style="border-top:1px solid #333;padding-top:5px;margin-top:10px"><strong>KLAUS KLEIN</strong><br>CEO Café Export Colombia<br>'+KLAUS_SIGN_IMG+'</div></div></div>';
+h+='<div class="footer"><div class="footer-left"><strong>Café Export Colombia</strong><br>Calle 127B 52-68, Bl. 2, Apto 207<br>Bogotá / Niza IX, 111111<br><a href="tel:+576017325887">+57 601 7325887</a> / <a href="tel:+573106798988">+57 310 679 89 88</a><br><a href="mailto:kk@barrique.coffee">kk@barrique.coffee</a><br><a href="https://www.barrique.coffee/" target="_blank">www.barrique.coffee</a>'+SOCIAL_LINKS+'</div>'+FOOTER_RIGHT+'</div>';
 return h}
 
 function buildBuyerHTML(d){
 var pass=(parseFloat(d.scaTot)>=83&&countAns(d.answers)>=360);
 var grandTotal=document.getElementById('qGrand').textContent;
 var status=pass?TR[lang].statusPass+" ("+grandTotal+"/700) · ✅ EUDR-konform":TR[lang].statusFail;
-var variedad=d.variedades==='Blend'?d.variedades+' ('+d.blendDetails+')':d.variedades;
+var variedad=d.variedades==='Blend'?d.variedades+' ('+(d.blendDetails||'')+')':d.variedades;
 var cuppingTable='<table><thead><tr><th style="width:60%">Atributo</th><th style="width:40%">Puntaje</th></tr></thead><tbody>';
 for(var i=0;i<SCA_FIELDS.length;i++){var sid=SCA_FIELDS[i].id;var sname=SCA_FIELDS[i].name[lang];var sval=d.scaValues?d.scaValues[sid]:'';cuppingTable+='<tr><td>'+sname+'</td><td>'+(sval?sval:'-')+'</td></tr>'}
 cuppingTable+='</tbody></table>';
@@ -842,8 +844,7 @@ h+='<h2>Cupping Profile</h2>'+cuppingTable;
 h+='<div class="notes"><strong>Notas de Cata:</strong> '+(d.cuppingNotes||'-')+'<br><strong>Humedad:</strong> '+(d.humedad||'-')+'%</div>';
 h+='<div class="page-break"></div>';
 h+='<h2>Fotos</h2><div class="photos">'+photosHtml+'</div>';
-h+='<div class="footer"><div class="footer-left"><strong>Café Export Colombia</strong><br>Calle 127B 52-68, Bl. 2, Apto 207<br>Bogotá / Niza IX, 111111<br><a href="tel:+576017325887">+57 601 7325887</a> / <a href="tel:+573106798988">+57 310 679 89 88</a><br><a href="mailto:kk@barrique.coffee">kk@barrique.coffee</a><br><a href="https://www.barrique.coffee/" target="_blank">www.barrique.coffee</a>'+SOCIAL_LINKS+'</div>';
-h+='<div class="footer-right">'+IMG_LOGO.replace('65px','45px')+'<div style="border-top:1px solid #333;padding-top:5px;margin-top:10px"><strong>KLAUS KLEIN</strong><br>CEO Café Export Colombia<br>'+KLAUS_SIGN_IMG+'</div></div></div>';
+h+='<div class="footer"><div class="footer-left"><strong>Café Export Colombia</strong><br>Calle 127B 52-68, Bl. 2, Apto 207<br>Bogotá / Niza IX, 111111<br><a href="tel:+576017325887">+57 601 7325887</a> / <a href="tel:+573106798988">+57 310 679 89 88</a><br><a href="mailto:kk@barrique.coffee">kk@barrique.coffee</a><br><a href="https://www.barrique.coffee/" target="_blank">www.barrique.coffee</a>'+SOCIAL_LINKS+'</div>'+FOOTER_RIGHT+'</div>';
 return h}
 
 function countAns(a){var s=0;for(var n in a)s+=a[n];return s}
@@ -857,7 +858,7 @@ function shareEmail(){
 var d=collectData();
 var pass=(parseFloat(d.scaTot)>=83&&countAns(d.answers)>=360);
 var status=pass?TR[lang].statusPass:TR[lang].statusFail;
-var variedad=d.variedades==='Blend'?d.variedades+' ('+d.blendDetails+')':d.variedades;
+var variedad=d.variedades==='Blend'?d.variedades+' ('+(d.blendDetails||'')+')':d.variedades;
 var t=TR[lang];
 var subject=t.emailSubject.replace('{nombre}',d.nombreFinca||'Finca');
 var body=t.emailBody
