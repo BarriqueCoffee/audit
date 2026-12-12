@@ -130,7 +130,9 @@ input,select,textarea{width:100%;padding:7px;border:1px solid #ccc;border-radius
 .bp-contact a{color:#3b2314;text-decoration:none}
 .bp-footer{margin-top:40px;padding-top:15px;border-top:1px solid #ccc;display:flex;justify-content:space-between;align-items:flex-end;font-size:11px;color:#666}
 .bp-sign{height:40px;mix-blend-mode:multiply}
-#pdf-container{position:fixed;left:-10000px;top:0;width:210mm;background:#fff;z-index:-1}
+
+/* FIX: pdf-container jetzt sichtbar während Generierung, dann versteckt */
+#pdf-container{position:absolute;top:0;left:0;width:210mm;background:#fff;z-index:9999;display:none}
 .pdf-wrapper{font-family:'Inter',Arial,sans-serif;color:#222;padding:10mm;box-sizing:border-box;width:100%}
 .pdf-wrapper .header{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:2px solid #c88a36;padding-bottom:12px;margin-bottom:18px;page-break-inside:avoid}
 .pdf-wrapper .header-left{display:flex;align-items:center;gap:12px}
@@ -809,8 +811,32 @@ function exportBak(){download(JSON.stringify(collectData(),null,2),'backup_'+val
 function importBak(e){var f=e.target.files[0];if(!f)return;var r=new FileReader();r.onload=function(ev){try{var d=JSON.parse(ev.target.result);if(!d||typeof d!=='object'||!('auditId' in d)){alert("Ungültige Datei.");return}if(!confirm("Importieren? "+(d.nombreFinca||d.auditId)))return;var key='audit_'+Date.now();localStorage.setItem(key,JSON.stringify(d));loadSavedList();document.getElementById('savedSel').value=key;loadFinca(key)}catch(err){alert("Fehler: "+err.message)}};r.readAsText(f);e.target.value=''}
 function exportCSV(){var d=collectData(),c="Campo,Valor\n";for(var k in d)if(typeof d[k]!=='object')c+=k+',"'+d[k]+'"\n';download(c,'audit_'+val('auditId')+'.csv','text/csv')}
 
-async function exportFinca(){updateDeclText();var d=collectData();d.photoBase64s=await loadPhotosAsBase64(d.photos);var html=buildFullHTML(d);generatePDF(html,'Audit_Finca_'+d.auditId+'.pdf')}
-async function exportBuyer(){updateDeclText();var d=collectData();d.photoBase64s=await loadPhotosAsBase64(d.photos);var html=buildBuyerHTML(d);generatePDF(html,'Audit_Comprador_'+d.auditId+'.pdf')}
+// FIX: Robuster Export mit Fehlerbehandlung und Fallback
+async function exportFinca(){
+try{
+updateDeclText();
+var d=collectData();
+d.photoBase64s=await loadPhotosAsBase64(d.photos);
+var html=buildFullHTML(d);
+generatePDF(html,'Audit_Finca_'+d.auditId+'.pdf');
+}catch(e){
+console.error('Export Finca Fehler:',e);
+alert('Export-Fehler: '+e.message);
+}
+}
+
+async function exportBuyer(){
+try{
+updateDeclText();
+var d=collectData();
+d.photoBase64s=await loadPhotosAsBase64(d.photos);
+var html=buildBuyerHTML(d);
+generatePDF(html,'Audit_Comprador_'+d.auditId+'.pdf');
+}catch(e){
+console.error('Export Comprador Fehler:',e);
+alert('Export-Fehler: '+e.message);
+}
+}
 
 async function loadPhotosAsBase64(ids){
 var out=[];
@@ -820,28 +846,47 @@ try{var blob=await loadPhoto(ids[i]);if(blob){out.push(await blobToBase64(blob))
 return out;
 }
 
+// FIX: Robuste PDF-Generierung mit Fallback
 function generatePDF(htmlContent,filename){
+console.log('generatePDF aufgerufen, html2pdf verfügbar:',typeof html2pdf!=='undefined');
 var element=document.getElementById('pdf-container');
 element.innerHTML='<div class="pdf-wrapper">'+htmlContent+'</div>';
+element.style.display='block';
+
+// Fallback: Wenn html2pdf nicht verfügbar, direkt drucken
 if(window.HTML2PDF_FAILED||typeof html2pdf==='undefined'){
+console.log('html2pdf nicht verfügbar, Fallback auf window.print()');
 var w=window.open('','_blank');
 w.document.write('<html><head><title>'+filename+'</title><style>body{font-family:Arial,sans-serif;padding:20px}table{width:100%;border-collapse:collapse}td,th{border:1px solid #ccc;padding:6px;text-align:left}img{max-width:150px}</style></head><body>'+htmlContent+'</body></html>');
 w.document.close();
 w.onload=function(){setTimeout(function(){w.print()},500)};
+element.style.display='none';
 return;
 }
+
 var opt={
 margin:[8,8,8,8],
 filename:filename,
 image:{type:'jpeg',quality:0.95},
-html2canvas:{scale:2,useCORS:true,logging:false,allowTaint:true,windowWidth:794},
+html2canvas:{scale:2,useCORS:true,logging:true,allowTaint:true,windowWidth:794},
 jsPDF:{unit:'mm',format:'a4',orientation:'portrait',compress:true},
 pagebreak:{mode:['css','legacy'],before:'.page-break',avoid:['h1','h2','h3','.info','.score','.notes','.decl','.header','.footer','tr','img']}
 };
-html2pdf().set(opt).from(element).save().catch(function(err){alert('PDF-Fehler: '+err.message)});
+
+html2pdf().set(opt).from(element).save().then(function(){
+console.log('PDF erfolgreich erstellt');
+element.style.display='none';
+}).catch(function(err){
+console.error('PDF-Fehler:',err);
+element.style.display='none';
+// Fallback auf Druckdialog
+var w=window.open('','_blank');
+w.document.write('<html><head><title>'+filename+'</title><style>body{font-family:Arial,sans-serif;padding:20px}table{width:100%;border-collapse:collapse}td,th{border:1px solid #ccc;padding:6px;text-align:left}img{max-width:150px}</style></head><body>'+htmlContent+'</body></html>');
+w.document.close();
+w.onload=function(){setTimeout(function(){w.print()},500)};
+});
 }
 
-// Briefpapier mit Social Media
 var IMG_LOGO='<img src="Logo.png" style="height:65px">';
 var KLAUS_SIGN_IMG='<img src="unterschrift.jpg" style="height:40px;mix-blend-mode:multiply">';
 var SOCIAL_LINKS='<div class="social-links"><a href="https://www.linkedin.com/company/26251589/" target="_blank">LinkedIn</a> · <a href="https://www.youtube.com/@CafeExportColombia" target="_blank">YouTube</a> · <a href="https://www.barrique.coffee/" target="_blank">Web</a> · <a href="https://api.whatsapp.com/send/?phone=573106798988" target="_blank">WhatsApp</a></div>';
@@ -945,6 +990,7 @@ calcSCA();
 calcYield();
 calcTotal();
 updateDeclText();
+console.log('App geladen, html2pdf verfügbar:',typeof html2pdf!=='undefined');
 };
 </script>
 </body>
