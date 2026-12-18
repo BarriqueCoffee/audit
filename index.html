@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Barrique Coffee - Auditoria & EUDR</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Caveat:wght@700&display=swap" rel="stylesheet">
+<link href=https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Caveat:wght@700&display=swap rel="stylesheet">
 <style>
 .leaflet-pane,.leaflet-tile,.leaflet-marker-icon,.leaflet-marker-shadow,.leaflet-tile-container,.leaflet-pane>svg,.leaflet-pane>canvas,.leaflet-zoom-box,.leaflet-image-layer,.leaflet-layer{position:absolute;left:0;top:0}
 .leaflet-container{overflow:hidden}
@@ -163,13 +163,13 @@ input,select,textarea{width:100%;padding:7px;border:1px solid #ccc;border-radius
 .pdf-wrapper .photos img{width:140px;height:140px;object-fit:cover;border-radius:6px;page-break-inside:avoid}
 .page-break{page-break-before:always;height:0;margin:0}
 </style>
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" onerror="window.LEAFLET_FAILED=true"></script>
+<script src=https://unpkg.com/leaflet@1.9.4/dist/leaflet.js onerror="window.LEAFLET_FAILED=true"></script>
 </head>
 <body>
 <header>
 <div style="display:flex;align-items:center;gap:10px">
 <img src="logo.jpg" class="logo-img" onerror="this.style.display='none';document.getElementById('logoSvgH').style.display='block'">
-<svg id="logoSvgH" class="logo-svg" style="display:none" viewBox="0 0 400 120" xmlns="http://www.w3.org/2000/svg">
+<svg id="logoSvgH" class="logo-svg" style="display:none" viewBox="0 0 400 120" xmlns=http://www.w3.org/2000/svg>
 <text x="20" y="95" font-family="Arial" font-weight="900" font-size="75" fill="#999" letter-spacing="-2">Coffee</text>
 <text class="font-handwriting" x="30" y="70" font-weight="700" font-size="55" fill="#00d98f" transform="rotate(-12 60 70)">Barrique</text>
 </svg>
@@ -186,7 +186,7 @@ input,select,textarea{width:100%;padding:7px;border:1px solid #ccc;border-radius
 <div class="cert">
     <div class="bp-header">
         <img src="logo.jpg" class="bp-logo" onerror="this.style.display='none';document.getElementById('logoSvgC').style.display='block'">
-        <svg id="logoSvgC" class="logo-svg" style="display:none;height:60px" viewBox="0 0 400 120" xmlns="http://www.w3.org/2000/svg">
+        <svg id="logoSvgC" class="logo-svg" style="display:none;height:60px" viewBox="0 0 400 120" xmlns=http://www.w3.org/2000/svg>
             <text x="20" y="95" font-family="Arial" font-weight="900" font-size="75" fill="#999" letter-spacing="-2">Coffee</text>
             <text class="font-handwriting" x="30" y="70" font-weight="700" font-size="55" fill="#00d98f" transform="rotate(-12 60 70)">Barrique</text>
         </svg>
@@ -194,9 +194,9 @@ input,select,textarea{width:100%;padding:7px;border:1px solid #ccc;border-radius
             <strong>Café Export Colombia</strong><br>
             Calle 127B 52-68, Bl. 2, Apto 207<br>
             Bogotá / Niza IX, 111111<br>
-            <a href="tel:+576017325887">+57 601 7325887</a> / <a href="tel:+573106798988">+57 310 679 89 88</a><br>
-            <a href="mailto:kk@barrique.coffee">kk@barrique.coffee</a><br>
-            <a href="https://www.barrique.coffee" target="_blank">www.barrique.coffee</a>
+            <a href=tel:+576017325887>+57 601 7325887</a> / <a href=tel:+573106798988>+57 310 679 89 88</a><br>
+            <a href=mailto:kk@barrique.coffee>kk@barrique.coffee</a><br>
+            <a href=https://www.barrique.coffee target="_blank">www.barrique.coffee</a>
         </div>
     </div>
     <h1 id="cert_title" style="font-family:'Inter',serif;text-align:center;font-size:2rem;margin-bottom:10px;color:#3b2314">Certificado de auditoria de finca cafetera</h1>
@@ -222,7 +222,6 @@ input,select,textarea{width:100%;padding:7px;border:1px solid #ccc;border-radius
 <select id="savedSel" style="max-width:230px;margin-right:6px" onchange="loadFinca(this.value)"><option value="">-- Nueva Auditoria --</option></select>
 <button type="button" class="btn" id="b_save" onclick="saveFinca()">Guardar</button>
 <button type="button" class="btn btn-o" id="b_new" onclick="newFinca()">Nueva</button>
-<button type="button" class="btn btn-o" id="b_clear_old" onclick="clearOldAudits()">🗑️ Altes löschen</button>
 <button type="button" class="btn btn-a" id="b_geo" onclick="exportGeo()">GeoJSON</button>
 <button type="button" class="btn btn-g" id="b_pdf" onclick="doPrint()">Certificado / PDF</button>
 <button type="button" class="btn btn-o" id="b_finca" onclick="exportFinca()">📄 Export Finca (PDF)</button>
@@ -234,8 +233,8 @@ input,select,textarea{width:100%;padding:7px;border:1px solid #ccc;border-radius
 <button type="button" class="btn btn-o" id="b_guide" onclick="showGuide()">📖 Guía Geo</button>
 <button type="button" class="btn btn-o" id="b_share_farmer_wa" onclick="shareFarmerGuideWhatsApp()">📱 WA Farmer</button>
 <button type="button" class="btn btn-o" id="b_share_farmer_em" onclick="shareFarmerGuideEmail()">✉️ Email Farmer</button>
-<a class="btn btn-o" href="https://georoots.eu" target="_blank" style="margin-left:10px">🌍 GeoRoots</a>
-<a class="btn btn-o" href="https://whisp.openforis.org/" target="_blank">🛰️ Whisp FAO</a>
+<a class="btn btn-o" href=https://georoots.eu target="_blank" style="margin-left:10px">🌍 GeoRoots</a>
+<a class="btn btn-o" href=https://whisp.openforis.org/ target="_blank">🛰️ Whisp FAO</a>
 <div id="msg" style="color:#2e7d32;font-size:.82rem;margin-top:6px"><span class="autosave-indicator">Auto-Save: inactivo</span></div>
 </div>
 
@@ -533,7 +532,6 @@ document.getElementById('b_gpsclear').textContent=t.b_gpsclear;
 document.getElementById('b_photo').textContent=t.b_photo;
 document.getElementById('b_clearsign').textContent=t.b_clearsign;
 document.getElementById('b_guide').textContent=t.b_guide;
-document.getElementById('b_clear_old').textContent=t.b_clear_old;
 document.getElementById('f_lbl').textContent=t.f_lbl;
 document.getElementById('f_pdf').textContent=t.f_pdf;
 document.getElementById('f_wa').textContent=t.f_wa;
@@ -734,8 +732,6 @@ document.getElementById('msg').textContent="✓ Geladen: "+(d.nombreFinca||'');
 
 function saveFinca(){var name=document.getElementById('nombreFinca').value||'Sin Nombre';var d=collectData();try{localStorage.setItem('audit_'+Date.now(),JSON.stringify(d));document.getElementById('msg').textContent="✓ Guardado: "+name;loadSavedList();localStorage.removeItem('autosave_'+d.auditId)}catch(e){var m=(e.name==='QuotaExceededError')?TR[lang].err_quota:e.message;document.getElementById('msg').textContent="✗ "+m;document.getElementById('msg').style.color="#c62828"}}
 
-function clearOldAudits(){if(!confirm(TR[lang].b_clear_old.replace('🗑️ ','')+'?'))return;var keys=[];for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k.startsWith('audit_'))keys.push(k)}for(var j=0;j<keys.length;j++)localStorage.removeItem(keys[j]);clearAllPhotos().then(function(){loadSavedList();document.getElementById('msg').textContent="✓ Alte Audits gelöscht"})}
-
 function loadSavedList(){var sel=document.getElementById('savedSel');var cur=sel.value;sel.innerHTML="<option value=''>-- Nueva Auditoria --</option>";for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k.startsWith('audit_')){var d=JSON.parse(localStorage.getItem(k)),o=document.createElement('option');o.value=k;o.textContent=(d.nombreFinca||'Sin Nombre')+" ("+(d.auditDate||'')+")";sel.appendChild(o)}}sel.value=cur}
 function newFinca(){if(confirm("¿Nueva auditoria?"))location.reload()}
 
@@ -782,7 +778,6 @@ try{var blob=await loadPhoto(ids[i]);if(blob){out.push(await blobToBase64(blob))
 return out;
 }
 
-// FIX: Druckbereich direkt sichtbar + kurze Render-Pause, damit Chrome den Inhalt vor dem Druckdialog rendert
 function printArea(htmlContent,filename){
 var pa=document.getElementById('pdf-container');
 pa.innerHTML='<div class="pdf-wrapper">'+htmlContent+'</div>';
@@ -797,9 +792,8 @@ if(pa){pa.innerHTML='';pa.style.display='';}
 
 var IMG_LOGO='<img src="logo.jpg" style="height:65px">';
 var KLAUS_SIGN_IMG='<img src="unterschrift.jpg" style="height:40px;mix-blend-mode:multiply">';
-var SOCIAL_LINKS='<div class="social-links"><a href="https://www.linkedin.com/company/26251589/" target="_blank">LinkedIn</a> · <a href="https://www.youtube.com/@CafeExportColombia" target="_blank">YouTube</a> · <a href="https://www.barrique.coffee/" target="_blank">Web</a> · <a href="https://api.whatsapp.com/send/?phone=573106798988" target="_blank">WhatsApp</a></div>';
-var HEADER_RIGHT='<div class="header-right"><strong>Café Export Colombia</strong><br>Calle 127B 52-68, Bl. 2, Apto 207<br>Bogotá / Niza IX, 111111<br><a href="tel:+576017325887">+57 601 7325887</a> / <a href="tel:+573106798988">+57 310 679 89 88</a><br><a href="mailto:kk@barrique.coffee">kk@barrique.coffee</a><br><a href="https://www.barrique.coffee/" target="_blank">www.barrique.coffee</a>'+SOCIAL_LINKS+'</div>';
-// FIX: Unterschrift über der Linie (wie Briefpapier)
+var SOCIAL_LINKS='<div class="social-links"><a href=https://www.linkedin.com/company/26251589/ target="_blank">LinkedIn</a> · <a href=https://www.youtube.com/@CafeExportColombia target="_blank">YouTube</a> · <a href=https://www.barrique.coffee/ target="_blank">Web</a> · <a href=https://api.whatsapp.com/send/?phone=573106798988 target="_blank">WhatsApp</a></div>';
+var HEADER_RIGHT='<div class="header-right"><strong>Café Export Colombia</strong><br>Calle 127B 52-68, Bl. 2, Apto 207<br>Bogotá / Niza IX, 111111<br><a href=tel:+576017325887>+57 601 7325887</a> / <a href=tel:+573106798988>+57 310 679 89 88</a><br><a href=mailto:kk@barrique.coffee>kk@barrique.coffee</a><br><a href=https://www.barrique.coffee/ target="_blank">www.barrique.coffee</a>'+SOCIAL_LINKS+'</div>';
 var FOOTER_RIGHT='<div class="footer-right">'+IMG_LOGO.replace('65px','45px')+'<div style="margin-top:8px">'+KLAUS_SIGN_IMG+'</div><div style="border-top:1px solid #333;padding-top:4px"><strong>KLAUS KLEIN</strong><br>CEO Café Export Colombia</div></div>';
 
 function buildFullHTML(d){
@@ -823,7 +817,7 @@ for(var i=0;i<QUES.length;i++){var n=i+1;h+='<tr><td>'+n+'</td><td>'+QUES[i][lan
 h+='</tbody></table>';
 h+='<div class="page-break"></div>';
 h+='<h2>Photos</h2><div class="photos">'+photosHtml+'</div>';
-h+='<div class="footer"><div class="footer-left"><strong>Café Export Colombia</strong><br>Calle 127B 52-68, Bl. 2, Apto 207<br>Bogotá / Niza IX, 111111<br><a href="tel:+576017325887">+57 601 7325887</a> / <a href="tel:+573106798988">+57 310 679 89 88</a><br><a href="mailto:kk@barrique.coffee">kk@barrique.coffee</a><br><a href="https://www.barrique.coffee/" target="_blank">www.barrique.coffee</a>'+SOCIAL_LINKS+'</div>'+FOOTER_RIGHT+'</div>';
+h+='<div class="footer"><div class="footer-left"><strong>Café Export Colombia</strong><br>Calle 127B 52-68, Bl. 2, Apto 207<br>Bogotá / Niza IX, 111111<br><a href=tel:+576017325887>+57 601 7325887</a> / <a href=tel:+573106798988>+57 310 679 89 88</a><br><a href=mailto:kk@barrique.coffee>kk@barrique.coffee</a><br><a href=https://www.barrique.coffee/ target="_blank">www.barrique.coffee</a>'+SOCIAL_LINKS+'</div>'+FOOTER_RIGHT+'</div>';
 return h}
 
 function buildBuyerHTML(d){
@@ -844,7 +838,7 @@ h+='<h2>Cupping Profile</h2>'+cuppingTable;
 h+='<div class="notes"><strong>Notas de Cata:</strong> '+(d.cuppingNotes||'-')+'<br><strong>Humedad:</strong> '+(d.humedad||'-')+'%</div>';
 h+='<div class="page-break"></div>';
 h+='<h2>Fotos</h2><div class="photos">'+photosHtml+'</div>';
-h+='<div class="footer"><div class="footer-left"><strong>Café Export Colombia</strong><br>Calle 127B 52-68, Bl. 2, Apto 207<br>Bogotá / Niza IX, 111111<br><a href="tel:+576017325887">+57 601 7325887</a> / <a href="tel:+573106798988">+57 310 679 89 88</a><br><a href="mailto:kk@barrique.coffee">kk@barrique.coffee</a><br><a href="https://www.barrique.coffee/" target="_blank">www.barrique.coffee</a>'+SOCIAL_LINKS+'</div>'+FOOTER_RIGHT+'</div>';
+h+='<div class="footer"><div class="footer-left"><strong>Café Export Colombia</strong><br>Calle 127B 52-68, Bl. 2, Apto 207<br>Bogotá / Niza IX, 111111<br><a href=tel:+576017325887>+57 601 7325887</a> / <a href=tel:+573106798988>+57 310 679 89 88</a><br><a href=mailto:kk@barrique.coffee>kk@barrique.coffee</a><br><a href=https://www.barrique.coffee/ target="_blank">www.barrique.coffee</a>'+SOCIAL_LINKS+'</div>'+FOOTER_RIGHT+'</div>';
 return h}
 
 function countAns(a){var s=0;for(var n in a)s+=a[n];return s}
@@ -903,3 +897,5 @@ updateDeclText();
 </script>
 </body>
 </html>
+
+ 
