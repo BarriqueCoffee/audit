@@ -130,12 +130,13 @@ input,select,textarea{width:100%;padding:7px;border:1px solid #ccc;border-radius
 /* ===== DRUCK: nur #pdf-container ===== */
 #pdf-container{display:none}
 /* Druck-Vorbereitung: sichtbarer Druck-Knopf (iOS braucht window.print() direkt in der Geste) */
-#printBar{display:none;position:fixed;left:0;right:0;bottom:0;z-index:9999;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;background:#3b2314;color:#fff;box-shadow:0 -2px 12px rgba(0,0,0,.4);font-family:'Inter',Arial,sans-serif;font-size:.9rem;line-height:1.35}
-#printBarText{flex:1 1 auto}
-#printBar span.pb-actions{white-space:nowrap;flex:0 0 auto}
-#printBar button{border:0;border-radius:6px;padding:11px 16px;font-weight:bold;font-size:1rem;cursor:pointer;font-family:inherit}
-#printBarPrint{background:#009b65;color:#fff}
-#printBarClose{background:#7a6552;color:#fff;margin-left:6px}
+#printBar{display:none;position:fixed;inset:0;z-index:99999;align-items:center;justify-content:center;padding:20px;background:rgba(0,0,0,.55);font-family:'Inter',Arial,sans-serif}
+#printBar .pb-card{background:#fff;color:#222;border-radius:14px;padding:22px 18px 18px;max-width:340px;width:100%;text-align:center;box-shadow:0 12px 44px rgba(0,0,0,.45)}
+#printBarText{font-size:1rem;line-height:1.45;margin-bottom:16px}
+#printBar .pb-actions{display:flex;gap:8px;justify-content:center}
+#printBar button{border:0;border-radius:8px;padding:15px 20px;font-weight:bold;font-size:1.05rem;cursor:pointer;font-family:inherit}
+#printBarPrint{background:#009b65;color:#fff;flex:1 1 auto}
+#printBarClose{background:#ececec;color:#444;flex:0 0 auto;margin-left:0}
 @media print{
   html,body{background:#FFFFFF !important}
   #printBar{display:none !important}
@@ -223,7 +224,7 @@ input,select,textarea{width:100%;padding:7px;border:1px solid #ccc;border-radius
             Calle 127B 52-68, Bl. 2, Apto 207<br>
             Bogotá / Niza IX, 111111<br>
             <a href="tel:+576013932392">+57 601 3932392</a> / <a href="tel:+573106798988">+57 310 679 89 88</a><br>
-            <a href="/cdn-cgi/l/email-protection#6e05052e0c0f1c1c071f1b0b400d0108080b0b"><span class="__cf_email__" data-cfemail="90fbfbd0f2f1e2e2f9e1e5f5bef3fff6f6f5f5">[email&#160;protected]</span></a><br>
+            <a href="/cdn-cgi/l/email-protection#442f2f04262536362d3531216a272b22222121"><span class="__cf_email__" data-cfemail="9ff4f4dffdfeededf6eeeafab1fcf0f9f9fafa">[email&#160;protected]</span></a><br>
             <a href="https://www.barrique.coffee" target="_blank">www.barrique.coffee</a>
         </div>
     </div>
@@ -372,7 +373,7 @@ input,select,textarea{width:100%;padding:7px;border:1px solid #ccc;border-radius
 
 <div id="pdf-container"></div>
 
-<div id="printBar"><span id="printBarText"></span><span class="pb-actions"><button type="button" id="printBarPrint" style="display:none" onclick="window.print()">🖨️ Imprimir</button><button type="button" id="printBarClose" onclick="closePrintPreview()">✕</button></span></div>
+<div id="printBar"><div class="pb-card"><div id="printBarText"></div><div class="pb-actions"><button type="button" id="printBarPrint" style="display:none" onclick="window.print()">🖨️ Imprimir</button><button type="button" id="printBarClose" onclick="closePrintPreview()">✕</button></div></div></div>
 
 <div class="modal" id="guideModal">
 <div class="modal-content">
@@ -838,6 +839,7 @@ var pa=document.getElementById('pdf-container');
 pa.innerHTML='<div class="pdf-wrapper">'+htmlContent+'</div>';
 pa.style.display='block';
 document.title=filename;
+try{window.scrollTo(0,0)}catch(e){}
 }
 function printNeedsTap(){var ua=navigator.userAgent||'';return /iPad|iPhone|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1)}
 function printArea(htmlContent,filename){
