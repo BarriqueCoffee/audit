@@ -137,6 +137,7 @@ input,select,textarea{width:100%;padding:7px;border:1px solid #ccc;border-radius
 #printBarPrint{background:#009b65;color:#fff}
 #printBarClose{background:#7a6552;color:#fff;margin-left:6px}
 @media print{
+  html,body{background:#FFFFFF !important}
   #printBar{display:none !important}
   body > *:not(#pdf-container){display:none !important}
   #pdf-container{display:block !important}
@@ -145,7 +146,7 @@ input,select,textarea{width:100%;padding:7px;border:1px solid #ccc;border-radius
   @page{size:A4;margin:10mm}
 }
 
-.pdf-wrapper{font-family:'Inter',Arial,sans-serif;color:#222;padding:10mm;box-sizing:border-box;width:100%}
+.pdf-wrapper{font-family:'Inter',Arial,sans-serif;color:#222;background:#FFFFFF;padding:10mm;box-sizing:border-box;width:100%}
 .pdf-wrapper .header{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:2px solid #c88a36;padding-bottom:12px;margin-bottom:18px;page-break-inside:avoid}
 .pdf-wrapper .header-left{display:flex;align-items:center;gap:12px}
 .pdf-wrapper .header-left img{height:65px}
@@ -177,6 +178,18 @@ input,select,textarea{width:100%;padding:7px;border:1px solid #ccc;border-radius
 .pdf-wrapper .photos{display:flex;flex-wrap:wrap;gap:8px}
 .pdf-wrapper .photos img{width:140px;height:140px;object-fit:cover;border-radius:6px;page-break-inside:avoid}
 .page-break{page-break-before:always;height:0;margin:0}
+/* ===== Briefkopf im PDF (bk-) ===== */
+.bk-kopf{width:160mm;max-width:100%;margin:0 0 9mm 0;padding:0;font-family:Arial,Helvetica,sans-serif;font-size:10pt;line-height:11.5pt;color:#000;box-sizing:border-box;page-break-inside:avoid;page-break-after:avoid;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+.bk-logo{text-align:center;margin:0 0 5mm 0;}
+.bk-logo img{height:16mm;}
+.bk-adr{margin:0;padding:0;text-align:center;font-size:10pt;line-height:11.5pt;color:#000;}
+.bk-adr span{display:block;margin:0;padding:0;}
+.bk-linie{height:0;margin:4mm 0 0 0;padding:0;border:0;border-bottom:0.5pt solid #000;font-size:0;line-height:0;}
+.bk-reihe{display:flex;justify-content:center;align-items:center;margin:3mm 0 0 0;padding:0;gap:6mm;}
+.bk-reihe a{display:block;margin:0;padding:0;border:0;line-height:0;text-decoration:none;}
+.bk-reihe img{display:block;width:11mm;height:11mm;margin:0;padding:0;border:0;}
+.bk-audit{margin:9mm 0 0 0;padding:0;font-family:Helvetica,Arial,sans-serif;font-weight:bold;font-style:italic;font-size:18pt;line-height:1;color:#06795E;}
+.bk-linie2{height:0;margin:4mm 0 0 0;padding:0;border:0;border-bottom:1.5pt solid #A0A0A0;font-size:0;line-height:0;}
 </style>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" onerror="window.LEAFLET_FAILED=true"></script>
 </head>
@@ -209,7 +222,7 @@ input,select,textarea{width:100%;padding:7px;border:1px solid #ccc;border-radius
             <strong>Café Export Colombia</strong><br>
             Calle 127B 52-68, Bl. 2, Apto 207<br>
             Bogotá / Niza IX, 111111<br>
-            <a href="tel:+576017325887">+57 601 7325887</a> / <a href="tel:+573106798988">+57 310 679 89 88</a><br>
+            <a href="tel:+576013932392">+57 601 3932392</a> / <a href="tel:+573106798988">+57 310 679 89 88</a><br>
             <a href="mailto:kk@barrique.coffee">kk@barrique.coffee</a><br>
             <a href="https://www.barrique.coffee" target="_blank">www.barrique.coffee</a>
         </div>
@@ -863,9 +876,21 @@ var IMG_LOGO='<img src="logo.jpg" style="height:65px" onerror="imgFallback(this,
 var KLAUS_SIGN_IMG='<img src="unterschrift.jpg" style="height:40px;mix-blend-mode:multiply" onerror="imgFallback(this,PRINT_SIGN_FALLBACK)">';
 var SOCIAL_LINKS='<div class="social-links"><a href="https://www.linkedin.com/company/26251589/" target="_blank" style="text-decoration:none;margin-left:0"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAADTElEQVR42j3Tz4tVZRzH8c/3eZ7z+577w5mud2ZKTUQtFLJfFtQmYtoURDW5CNoF0SqIwI0JtQ5BgmgTQZClEG1CaBYDtZjAJKLIymYmdUxnRufec8859/x6nufbQuz1B7x3bwKYAOKlpSX19Ur8dK5Nqsrx5rOzw+sLCwv2zIV/Hgqd1oNZUfhE4tC997T+OLBTrg7ieBEAaOEsy3Ovknnzk59OpNp/X1eZDlw5AWF9/+6u7XfDg54fqaJoYC3QiQQOzEXoufVHQtr3CAAxs3rt1PLVWxkPXGFZei5FvofZfhtTLQEJa6vGAgR2BWhmOuD5x2alTtLTEgDS+156fruWb5RlYXttn0JXICsr7oSSA1fCMIlxqckyiYaZjGXud1ocUHNFAMC41m9HrQh+4PE7L+ynT996hKbagXBdJZSSJAmoKo1JUaOsDNJCY1gYaYWaqJNfXJxdT+gImQqDHaG4dCPHqNBoxz7SQiMrDVxXYispoQhohQoMF5tJhZ4Lo2qjHmBQt6wqjjoBKSnQWKAbOnju8DTWNnIc2dPBKK/x1fI6RnkDSQLjQkPA2RZ5YfZEUYDAUzbJajy8u435Q1MQzDi6t4OXH59B1Wgc3dfDsSfmMExr1MYgmTR2VDT3Cyi503EUBjtCGGYkRYO0NKgbA8uM879s4N0vf8fGuEK/44EBFLWmvLTi9ri5KNot3ws9Bd9z0G35UELAWkZRazADVWOhiFDWFmwZk7K20vWE0OnlwwN8JlxHamagrjRcRyDyJQJXoG4spCA4xLi5mcJThFboICtrZggMk8nJfTMzm6rny3zYCGulRM9XWF4d48e/hxhlNT7+bhUX/tpCWhQ4/e2f6PdC7J3riTzPeOvav5fATCoKxK+JJaEtWTasf7uWyu1RQZVhfL60glvDDFPdAIs/30TLdbBrJtaeH6oq7JxiomfEYFJ9n42G54QTCieIlec45DnE1hoj2Jpdg46JPc+0iazUBsPEOqbWFPnuD+LOiXccP3v5SSHFsXFev5IVeq6sGWvXt9CfjsE1IR/n0HVVBYGzGvr6g29OzJ8BQP8H7nrx+OJU2I+fko56dO3KDSS3h9txHB2sLK84jjwfi3R18cPX87sX/wccMKqiq5i7PAAAAABJRU5ErkJggg==" alt="" style="height:16px;width:16px;vertical-align:middle;margin:0 8px 0 0;border:0"></a><a href="https://www.youtube.com/@CafeExportColombia" target="_blank" style="text-decoration:none;margin-left:0"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAADOUlEQVR42m2QTWhcVRiG3+8759yf+cmd5se0Ta2gtrQaKJKFSoWApJVa3VhitRXFCiKtoFBQwUITcCFoEETddC2iQhdWVGwXTcVoXaiNlVL/TWrMTDLOJJM7c+fee87nIou68Nm/vA8PycmTTJOTbvmF516XhYU4qzfOUCkctnCCNEkkSdeylv2l97EHa5VjLzcgDv+FBOCfDx8ubciac/1GR/Usd0XFLCSQzCJPusiM16E0awS33vJbsm//S2/OfPvVxARANOk0Ae5qrXZzWJTonzTJmZWOHTuAIBBQqUimUA5dnoWF6sLmtXOf75l87e0vJzCqATj6877dt0eeOcVJ966ktSbIUobRgNGwcQdUKkMNDAhZOJ8dOp5/ZXn4zr07T5xYhADaaPN8FMd3VxuxRdxW3sgdCPY/AHg+XDcDGQOuRGTn5lXn7Bk74Klhqc29QsBT8vC40rTSGmnGbYcsJyqXEb3xDnhwI/4P26jR6sy06A037P3++PEiTU3FzJVKykIsuQX19IAHNyK7egWNo0eQzX53fe0cOOolcSBmKgciIQBopN1FZTSkDZHcAdaCtEH6xXk0f5qFf+8+hA89CrPjNoAA53kA67AnCIsAlhket0gzhAEwrb8xAaUyXHMFyfmzyH78YV0ibsN2OqIBTdVqSUSIpVC+xn1lISYABBABeQZoQuHQEfS//wkKBw4CzoGEyNYbtoycYVuPEJHoFO5i6gcE37BYCxBBDd2I/vc+gtqy9XoDZsBZSJKolcWqeKyO/fXs0++qx8d2L3p/154MSApZrS6kFZlt20BeALfSgMQxEMfI//gVycenwUyUp2neE/hFF0VEADB/z8iLmwivLrWTFOyMKpZJMgeOQsA6kDGgIAR8H87lTsdtrkQRljZtmVIfjEP1Y9c3ndXVPUMDpZvS3l4SY4SVOBAExgcZ4ygMRODQ5xleq7cuN1gdlaHiKQ2MY/tnH3Z/f+LQMytL197K250dvkifIaWIGBQGIKUgrRYybVBvxl/Pt92BkXOfLuA0QAAg6+0FAC6PjW2tdNZ2uXa8k5xs58HKZuV5HTRXZy2rmUsXLl64H+jK6Kim6en8X75YfM7Tro8wAAAAAElFTkSuQmCC" alt="" style="height:16px;width:16px;vertical-align:middle;margin:0 8px 0 0;border:0"></a><a href="https://api.whatsapp.com/send/?phone=573106798988" target="_blank" style="text-decoration:none;margin-left:0"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAADRklEQVR42kWTbWiVdRjGf/f/OXv2/iZtzk3Ml4bTmGID25eBRRZq9SXxQ0kfdBHIpNcZSVD0RuxTL1BhjBFCFhZFBAVOyTlppEfIiUPSbe3Mk7mzc9Z5P+f5/5+7D7n6fbrhvu6L+8N1AaCqwh1y5Vyvqo6o6qyqBqpqVTWmql8UgsKOZd3yjSwP0Wg00rOtZwjDoQRJfyJ1kVhuHkXpqGln+4oeVtEaAsNx4s93SEdeVUVU1TsWPWb6t/V/Z4zZ/fHcsI4mx8KSKxoRIwI4DbXCVIR9Tb3m5XUDQsh49Fb0kZ72npIAqNMhDIOvXHuz/EvqV7+xopEqU4mIAAoIqsqS/Zuu2s7yR5vf84FhEek3yUyyG8MLI/ET7szCuYrHW3fxTudRfPHJBXnKzlKyZcouoNFrZDI95b8/+6kDDibzyT7TXNN8KE8xcjL2PSv9VnmyfS9bGu5lV8tDZIM8YajY0GFDR8EWqTN1/HBrlMUwRXN182GDYcelzGVdLKXEwyMiHk4dvviEqgTOYkOHC0Oss4SqZMs5M5GKAvQZoH0uMy+qmNvFBD8nzuOJx+jtsxRtCRQCF5APCqiC/ddQ/kjHAFoMEBoMZRtopVTyyfTnzBf+5I2uQVoq7iKWiyNqaPVbWCguUr7zkScegBogtrHpHrWhVVVIB1me++01arxqTt7/GY+1PczA+oOM9HzAkc4BRIWyDbSrqVOBuASFYMirigzuGd/v4sVbXo1XTcbmWF29itc3v0TvivuWw0fG5tg5to+IeO7MA994kZI37O155onrq5vanhZPak7Fx7TKq5KIeCRLKb69+SPnExdYLCX5PTvNu1Mfcjk1pW91H9Huhk3hzOLMgYjvh1nAXctM81choYFzRIwntZEaKozPpdQkE4koBVfEhU5f3PRssLfjUT+bz769oW3DpFhr9+HJVwMXj9q1DWsi6+vu5viNr93k0lUpuUAMhqpIpXbWr9PDXQe83SsfJJPLfNlQ1/CUqgrOuRP6P2lVTaqqzgQxHU2M66mFc3q9NLu8Ty6l068ut1FVRQqFwgURuWGt/enK/JWzgQ3c1jVb99fX1u/EsBYQQuZyhdzpqzenj2/fuGX6vyqL6D+8L+PI8eNWzwAAAABJRU5ErkJggg==" alt="" style="height:16px;width:16px;vertical-align:middle;margin:0 8px 0 0;border:0"></a></div>';
 var SOCIAL_ADDR='<div class="social-addr">linkedin.com/company/26251589<br>youtube.com/@CafeExportColombia<br>wa.me/573106798988</div>';
-var HEADER_RIGHT='<div class="header-right"><strong>Café Export Colombia</strong><br>Calle 127B 52-68, Bl. 2, Apto 207<br>Bogotá / Niza IX, 111111<br><a href="tel:+576017325887">+57 601 7325887</a> / <a href="tel:+573106798988">+57 310 679 89 88</a><br><a href="mailto:kk@barrique.coffee">kk@barrique.coffee</a><br><a href="https://www.barrique.coffee/" target="_blank">www.barrique.coffee</a>'+SOCIAL_LINKS+'</div>';
+var HEADER_RIGHT='<div class="header-right"><strong>Café Export Colombia</strong><br>Calle 127B 52-68, Bl. 2, Apto 207<br>Bogotá / Niza IX, 111111<br><a href="tel:+576013932392">+57 601 3932392</a> / <a href="tel:+573106798988">+57 310 679 89 88</a><br><a href="mailto:kk@barrique.coffee">kk@barrique.coffee</a><br><a href="https://www.barrique.coffee/" target="_blank">www.barrique.coffee</a>'+SOCIAL_LINKS+'</div>';
 var FOOTER_RIGHT='<div class="footer-right">'+IMG_LOGO.replace('65px','45px')+'<div style="margin-top:8px">'+KLAUS_SIGN_IMG+'</div><div style="border-top:1px solid #333;padding-top:4px"><strong>KLAUS KLEIN</strong><br>CEO Café Export Colombia</div></div>';
 
+var BRIEFKOPF='<div class="bk-kopf">'
+ +'<div class="bk-logo">'+IMG_LOGO+'</div>'
+ +'<div class="bk-adr"><span>Café Export Colombia</span><span>Calle 127B 52 - 68, Bl. 2, Apto 207</span><span>Bogotá / Niza IX, 111111</span><span>Tel. +57 601 3932392 / Móvil +57 310 679 89 88</span><span>kk@Barrique.Coffee</span></div>'
+ +'<div class="bk-linie"></div>'
+ +'<div class="bk-reihe">'
+ +'<a href="https://www.linkedin.com/company/26251589/" target="_blank"><img src="https://barrique.coffee/gallery/bq-icon-linkedin.png" alt="LinkedIn"></a>'
+ +'<a href="https://www.youtube.com/@CafeExportColombia" target="_blank"><img src="https://barrique.coffee/gallery/bq-icon-youtube.png" alt="YouTube"></a>'
+ +'<a href="https://www.barrique.coffee/" target="_blank"><img src="https://barrique.coffee/gallery/bq-icon-globe.png" alt="Website"></a>'
+ +'</div>'
+ +'<div class="bk-audit">Auditoría</div>'
+ +'<div class="bk-linie2"></div>'
+ +'</div>';
 function buildFullHTML(d){
 var pass=(parseFloat(d.scaTot)>=83&&countAns(d.answers)>=360);
 var concl=pass?TR[lang].cert_pass:TR[lang].cert_fail;
@@ -886,7 +911,7 @@ for (let i = 1; i <= 60; i++) {
     if (i >= 57 && i <= 60) sumRecursos += score;
 }
 
-var h='<div class="header"><div class="header-left">'+IMG_LOGO+'</div>'+HEADER_RIGHT+'</div>';
+var h=BRIEFKOPF;
 h+='<h1>'+TR[lang].cert_title+'</h1>';
 h+='<div class="info"><strong>Finca:</strong> '+(d.nombreFinca||'-')+'<br><strong>Productor(a):</strong> '+(d.nombre||'-')+'<br><strong>Cédula:</strong> '+(d.cedula||'-')+'<br><strong>Region:</strong> '+(d.ciudad||'-')+', '+(d.departamento||'-')+'<br><strong>Altitud:</strong> '+(d.altitud||'-')+' m<br><strong>Variedad:</strong> '+(variedad||'-')+'<br><strong>Proceso:</strong> '+(d.fermentacion||'-')+'<br><strong>Cosecha:</strong> '+(d.cosecha||'-')+'<br><strong>Fecha:</strong> '+(d.auditDate||getToday())+'<br><strong>Audit ID:</strong> '+(d.auditId||'-')+'</div>';
 
@@ -932,7 +957,7 @@ for(var i=0;i<QUES.length;i++){var n=i+1;h+='<tr><td>'+n+'</td><td>'+QUES[i][lan
 h+='</tbody></table>';
 h+='<div class="page-break"></div>';
 h+='<h2>Photos</h2><div class="photos">'+photosHtml+'</div>';
-h+='<div class="footer"><div class="footer-left"><strong>Café Export Colombia</strong><br>Calle 127B 52-68, Bl. 2, Apto 207<br>Bogotá / Niza IX, 111111<br><a href="tel:+576017325887">+57 601 7325887</a> / <a href="tel:+573106798988">+57 310 679 89 88</a><br><a href="mailto:kk@barrique.coffee">kk@barrique.coffee</a><br><a href="https://www.barrique.coffee/" target="_blank">www.barrique.coffee</a>'+SOCIAL_LINKS+SOCIAL_ADDR+'</div>'+FOOTER_RIGHT+'</div>';
+h+='<div class="footer"><div class="footer-left"><strong>Café Export Colombia</strong><br>Calle 127B 52-68, Bl. 2, Apto 207<br>Bogotá / Niza IX, 111111<br><a href="tel:+576013932392">+57 601 3932392</a> / <a href="tel:+573106798988">+57 310 679 89 88</a><br><a href="mailto:kk@barrique.coffee">kk@barrique.coffee</a><br><a href="https://www.barrique.coffee/" target="_blank">www.barrique.coffee</a>'+SOCIAL_LINKS+SOCIAL_ADDR+'</div>'+FOOTER_RIGHT+'</div>';
 return h}
 
 function buildBuyerHTML(d){
@@ -952,7 +977,7 @@ var variedad=d.variedades==='Blend'?d.variedades+' ('+(d.blendDetails||'')+')':d
 var photosHtml='';
 if(d.photoBase64s&&d.photoBase64s.length>0){for(var i=0;i<d.photoBase64s.length;i++){photosHtml+='<img src="'+d.photoBase64s[i]+'">'}}
 
-var h='<div class="header"><div class="header-left">'+IMG_LOGO+'</div>'+HEADER_RIGHT+'</div>';
+var h=BRIEFKOPF;
 h+='<h1>'+TR[lang].cert_title+'</h1>';
 
 // Req 5: Added Audit ID, Date, and Harvest to info block
@@ -984,7 +1009,7 @@ h+='<h2>Cupping Profile</h2>'+cuppingTable;
 h+='<div class="notes"><strong>Notas de Cata:</strong> '+(d.cuppingNotes||'-')+'<br><strong>Humedad:</strong> '+(d.humedad||'-')+'%</div>';
 h+='<div class="page-break"></div>';
 h+='<h2>Fotos</h2><div class="photos">'+photosHtml+'</div>';
-h+='<div class="footer"><div class="footer-left"><strong>Café Export Colombia</strong><br>Calle 127B 52-68, Bl. 2, Apto 207<br>Bogotá / Niza IX, 111111<br><a href="tel:+576017325887">+57 601 7325887</a> / <a href="tel:+573106798988">+57 310 679 89 88</a><br><a href="mailto:kk@barrique.coffee">kk@barrique.coffee</a><br><a href="https://www.barrique.coffee/" target="_blank">www.barrique.coffee</a>'+SOCIAL_LINKS+SOCIAL_ADDR+'</div>'+FOOTER_RIGHT+'</div>';
+h+='<div class="footer"><div class="footer-left"><strong>Café Export Colombia</strong><br>Calle 127B 52-68, Bl. 2, Apto 207<br>Bogotá / Niza IX, 111111<br><a href="tel:+576013932392">+57 601 3932392</a> / <a href="tel:+573106798988">+57 310 679 89 88</a><br><a href="mailto:kk@barrique.coffee">kk@barrique.coffee</a><br><a href="https://www.barrique.coffee/" target="_blank">www.barrique.coffee</a>'+SOCIAL_LINKS+SOCIAL_ADDR+'</div>'+FOOTER_RIGHT+'</div>';
 return h}
 
 function countAns(a){var s=0;for(var n in a)s+=a[n];return s}
