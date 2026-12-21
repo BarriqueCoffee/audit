@@ -531,6 +531,7 @@ de:{t:"Barrique Coffee - Finca-Audit & EUDR",g:"Speichern",n:"Neu",p:"Zertifikat
 };
 
 function updateCosecha(){var depto=document.getElementById('departamento').value;var cosechaField=document.getElementById('cosecha');var mitacaField=document.getElementById('mitaca');if(HARVEST[depto]){cosechaField.value=HARVEST[depto].main;mitacaField.value=HARVEST[depto].between}else{cosechaField.value='';mitacaField.value=''}}
+function fmtDate(iso){if(!iso)return '';var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(iso);if(!m)return iso;var y=m[1],mo=parseInt(m[2],10),dy=parseInt(m[3],10);var mn=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];if(typeof lang!=='undefined'&&lang==='en')return dy+' '+mn[mo-1]+' '+y;return ('0'+dy).slice(-2)+'.'+('0'+mo).slice(-2)+'.'+y}
 function getToday(){var d=new Date();var y=d.getFullYear();var m=('0'+(d.getMonth()+1)).slice(-2);var day=('0'+d.getDate()).slice(-2);return y+'-'+m+'-'+day}
 function updateAuditId(){var name=document.getElementById('nombre').value.trim();if(name){document.getElementById('auditId').value='AUD-2026-001-'+name.replace(/\s+/g,'')}}
 function fillSelect(id,arr){var sel=document.getElementById(id);sel.innerHTML="";for(var i=0;i<arr.length;i++){var o=document.createElement('option');o.value=arr[i];o.textContent=arr[i];sel.appendChild(o)}}
@@ -773,9 +774,9 @@ calcSCA();calcYield();updateDeclText();
 document.getElementById('msg').textContent="✓ Geladen: "+(d.nombreFinca||'');
 }
 
-function saveFinca(){var name=document.getElementById('nombreFinca').value||'Sin Nombre';var d=collectData();try{localStorage.setItem('audit_'+Date.now(),JSON.stringify(d));document.getElementById('msg').textContent="✓ Guardado: "+name;loadSavedList();localStorage.removeItem('autosave_'+d.auditId);updateStorageInfo()}catch(e){var m=(e.name==='QuotaExceededError')?TR[lang].err_quota:e.message;document.getElementById('msg').textContent="✗ "+m;document.getElementById('msg').style.color="#c62828"}}
+function saveFinca(){var name=document.getElementById('nombreFinca').value||'Sin Nombre';var d=collectData();try{localStorage.setItem('audit_'+Date.now(),JSON.stringify(d));var _sv=(typeof lang!=="undefined"&&lang==="en")?"✓ Saved: ":((typeof lang!=="undefined"&&lang==="de")?"✓ Gespeichert: ":"✓ Guardado: ");document.getElementById('msg').textContent=_sv+name;loadSavedList();localStorage.removeItem('autosave_'+d.auditId);updateStorageInfo()}catch(e){var m=(e.name==='QuotaExceededError')?TR[lang].err_quota:e.message;document.getElementById('msg').textContent="✗ "+m;document.getElementById('msg').style.color="#c62828"}}
 
-function loadSavedList(){var sel=document.getElementById('savedSel');var cur=sel.value;sel.innerHTML="<option value=''>-- Nueva Auditoria --</option>";for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k.startsWith('audit_')){var d=JSON.parse(localStorage.getItem(k)),o=document.createElement('option');o.value=k;o.textContent=(d.nombreFinca||'Sin Nombre')+" ("+(d.auditDate||'')+")";sel.appendChild(o)}}sel.value=cur}
+function loadSavedList(){var sel=document.getElementById('savedSel');var cur=sel.value;sel.innerHTML="<option value=''>-- Nueva Auditoria --</option>";for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k.startsWith('audit_')){var d=JSON.parse(localStorage.getItem(k)),o=document.createElement('option');o.value=k;o.textContent=(d.nombreFinca||'Sin Nombre')+" ("+fmtDate(d.auditDate||'')+")";sel.appendChild(o)}}sel.value=cur}
 var STORAGE_LIMIT=5*1048576;
 function usedStorageBytes(){var total=0;for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(!k)continue;if(k.indexOf('audit_')===0||k.indexOf('autosave_')===0){var v=localStorage.getItem(k);total+=(k.length+(v?v.length:0))*2}}return total}
 function fmtNum(s){return lang==='en'?String(s):String(s).replace('.',',')}
