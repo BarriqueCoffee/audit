@@ -224,7 +224,7 @@ input,select,textarea{width:100%;padding:7px;border:1px solid #ccc;border-radius
             Calle 127B 52-68, Bl. 2, Apto 207<br>
             Bogotá / Niza IX, 111111<br>
             <a href="tel:+576013932392">+57 601 3932392</a> / <a href="tel:+573106798988">+57 310 679 89 88</a><br>
-            <a href="/cdn-cgi/l/email-protection#442f2f04262536362d3531216a272b22222121"><span class="__cf_email__" data-cfemail="9ff4f4dffdfeededf6eeeafab1fcf0f9f9fafa">[email&#160;protected]</span></a><br>
+            <a href="mailto:kk@barrique.coffee">kk@barrique.coffee</a><br>
             <a href="https://www.barrique.coffee" target="_blank">www.barrique.coffee</a>
         </div>
     </div>
@@ -410,7 +410,7 @@ input,select,textarea{width:100%;padding:7px;border:1px solid #ccc;border-radius
 </div>
 </div>
 
-<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+<script>
 var photoDB=null;
 function openPhotoDB(){return new Promise(function(resolve,reject){if(photoDB){resolve(photoDB);return}try{var req=indexedDB.open('barrique_photos',1);req.onupgradeneeded=function(e){var db=e.target.result;if(!db.objectStoreNames.contains('photos')){db.createObjectStore('photos',{keyPath:'id'})}};req.onsuccess=function(e){photoDB=e.target.result;resolve(photoDB)};req.onerror=function(e){reject(e)}}catch(err){reject(err)}})}
 function savePhoto(id,blob){return openPhotoDB().then(function(db){return new Promise(function(resolve,reject){var tx=db.transaction('photos','readwrite');tx.objectStore('photos').put({id:id,blob:blob});tx.oncomplete=function(){resolve()};tx.onerror=function(e){reject(e)}})})}
@@ -525,7 +525,7 @@ var ans={},coords=[],photos=[],lang="es",signData=null,map=null,markers=[];
 var SAVE_IDS=["auditId","auditDate","fincaNum","nombre","cedula","nombreFinca","ciudad","departamento","altitud","hectareas","variedades","blendDetails","plantas","fermentacion","fermHoras","loteSacos","cosecha","mitaca","trabFijo","trabTemp","administrador","propioMarca","telefono","prodCPS","prodUnit","factorRend","geoStatus","geoType","whispResult","mejora","cuppingNotes","humedad","factorTrill","declCheck"];
 
 var TR={
-es:{t:"Barrique Coffee - Auditoria & EUDR",g:"Guardar",n:"Nueva",p:"Certificado / PDF",s1:"1. Datos Generales, Produccion y Rendimiento",s2:"2. Geolocalizacion EUDR & Importador UE",s3:"3. Protocolo Catacion SCA",s4:"4. Cuestionario de 60 Preguntas",s5:"5. Fotos, Plan de Mejora, Declaracion & Ley 1581",spec:"✓ ¡ESPECIALTY COFFEE!",nospec:"✗ No alcanza estandar Specialty",gestion:"Gestion & Respaldo (Offline)",tp:"Total Preguntas",sc:"SCA",gt:"GRAND TOTAL",scaTot:"Puntaje SCA",firma:"Firma del Productor",mejora:"Plan de Mejora / Observaciones",geoStatus:"Verificacion",geoType:"Geometria",whispResult:"Deforestacion",auditId:"Codigo",auditDate:"Fecha",fincaNum:"Finca Nr.",nombre:"Productor(a)",cedula:"Cédula",nombreFinca:"Nombre Finca",ciudad:"Ciudad / Municipio",departamento:"Departamento",altitud:"Altitud (m)",hectareas:"Hectareas en Cafe",variedades:"Variedades",blendDet:"Detalles Blend",plantas:"Plantas",fermentacion:"Proceso",fermHoras:"Horas Fermentacion",loteSacos:"Lote / Sacos",cosecha:"Cosecha",mitaca:"Mitaca",trabFijo:"Trabajadores Fijos",trabTemp:"Trabajadores Temp.",administrador:"Administrador",propioMarca:"Marca Propia",telefono:"Telefono",prodCPS:"Produccion CPS",prodUnit:"Unidad",factorRend:"Factor Rendimiento",humedad:"Humedad (%)",defects:"Defectos (restar)",notes:"Notas de Cata (Aroma & Sabor)",totalDefects:"Total Defectos (restar):",dh_cups:"# tazas",dh_int:"Intensidad",dh_tot:"= Total",b_geo:"GeoJSON",b_finca:"📄 Export Finca",b_buyer:"📦 Export Comprador",b_bak:"Backup",b_imp:"Importar",b_csv:"CSV",b_gps:"📍 Capturar GPS",b_gpsmanual:"✏️ Manual",b_gpsundo:"Deshacer",b_gpsclear:"Borrar",b_photo:"📷 Agregar Fotos",b_clearsign:"Borrar Firma",b_guide:"📖 Guía Geo",trilladora:"Trilladora presente en la finca",trill_title:"🏭 Trilladora presente:",factorTrill:"Factor Trilladora",cafeVerde:"Cafe Verde (kg)",trill_formula:"Formula: (kg Pergamino × 70) / Factor",ley1581:"Acepto tratamiento de datos segun Ley 1581 de 2012 (Colombia)",decl:"Declaración de datos de la finca",declTitle:"Declaración de datos de la finca",nocoord:"Sin coordenadas.",mapph:"Aún no hay coordenadas",yield:"Produccion: {a} kg CPS → {b} kg Cafe Excelso ({c})",f_lbl:"Total:",f_pdf:"📄 PDF",f_wa:"📱 WhatsApp",f_em:"✉️ Email",cert_title:"Certificado de auditoria de finca cafetera",cert_intro:"DESPUES DE UNA EXHAUSTIVA AUDITORIA DE LA",cert_pass:"LLEGUE A LA CONCLUSION DE QUE SU FINCA EN ESTE MOMENTO ESTA LISTA PARA EL MERCADO INTERNACIONAL. SE ADJUNTA UN RESUMEN DETALLADO.",cert_fail:"Resultado de la evaluacion interna: los criterios de calidad no fueron alcanzados. Se adjunta el detalle para su mejora.",cert_pts:"POSIBLES PUNTOS: 700 - SUS PUNTOS: ",cert_fecha:"Fecha",err_nocoord:"No hay coordenadas capturadas, export abortado.",err_quota:"Almacenamiento lleno. Exporta un backup y borra auditorias antiguas.",saco:"saco",sacos:"sacos",auditHeader:"Auditoría de 60 Preguntas",qNum:"#",qText:"Pregunta",qScore:"Puntaje",declProducer:"Firma del productor:",declPlace:"Lugar y fecha:",declKlaus:"Yo, Klaus Klein, Barrique Coffee (Café Export Colombia), confirmo que recolecté estos datos personalmente en la finca el",declKlausSign:"Firma:",declIntro:"Yo, {nombre}, con cédula No. {cedula}, declaro que los datos de mi finca {finca}, ubicada en {ciudad}, {depto}, son correctos:",declCoords:"- Coordenadas GPS:\n{coords}",declArea:"- Área del lote: {area} hectáreas",declVar:"- Variedad(es) de café: {variedad}",declHarvest:"- Épocas de cosecha: {cosecha}",statusPass:"✅ Auditoría aprobada",statusFail:"⚠️ Auditoría no aprobada",noAudit:"Sin auditoría realizada",eudrData:"Datos EUDR",noGeoData:"Sin datos de geolocalización",geoInfo:"Tipo: {type}, Puntos: {points}, Fecha: {date}",blockCultivo:"Cultivo, procesamiento, almacenamiento (1-34)",blockTransporte:"¿Cómo guardas y transportas tu café? (28-33)",blockMedioAmbiente:"Medio ambiente (35-45)",blockLimpieza:"Limpieza y Orden (46-56)",blockRecursos:"Recursos personales y financieros (57-60)",b_del:"Eliminar",del_confirm:"¿Eliminar la auditoría {name}? También se borran sus fotos.",storage:"Almacenamiento: {used} de {total} MB",gpsOk:"GPS capturado:",gpsErr:"GPS no disponible. Bitte manuell eingeben.",waMsg:"Auditoria {nombre} - Total: {total} / 700 | SCA: {sca} / 100 | Barrique Coffee",emailSubject:"Auditoría {nombre} - Barrique Coffee",emailBody:"Auditoría de finca cafetera\n\nFinca: {finca}\nProductor(a): {productor}\nRegión: {ciudad}, {depto}\nVariedad: {variedad}\nProceso: {proceso}\n\nSCA: {sca} / 100\nTotal: {total} / 700\nEstado: {status}\n\nBarrique Coffee\nwww.Barrique.Coffee\n+57 310 679 89 88"},
+es:{t:"Barrique Coffee - Auditoria & EUDR",g:"Guardar",n:"Nueva",p:"Certificado / PDF",s1:"1. Datos Generales, Produccion y Rendimiento",s2:"2. Geolocalizacion EUDR & Importador UE",s3:"3. Protocolo Catacion SCA",s4:"4. Cuestionario de 60 Preguntas",s5:"5. Fotos, Plan de Mejora, Declaracion & Ley 1581",spec:"✓ ¡ESPECIALTY COFFEE!",nospec:"✗ No alcanza estandar Specialty",gestion:"Gestion & Respaldo (Offline)",tp:"Total Preguntas",sc:"SCA",gt:"GRAND TOTAL",scaTot:"Puntaje SCA",firma:"Firma del Productor",mejora:"Plan de Mejora / Observaciones",geoStatus:"Verificacion",geoType:"Geometria",whispResult:"Deforestacion",auditId:"Codigo",auditDate:"Fecha",fincaNum:"Finca Nr.",nombre:"Productor(a)",cedula:"Cédula",nombreFinca:"Nombre Finca",ciudad:"Ciudad / Municipio",departamento:"Departamento",altitud:"Altitud (m)",hectareas:"Hectareas en Cafe",variedades:"Variedades",blendDet:"Detalles Blend",plantas:"Plantas",fermentacion:"Proceso",fermHoras:"Horas Fermentacion",loteSacos:"Lote / Sacos",cosecha:"Cosecha",mitaca:"Mitaca",trabFijo:"Trabajadores Fijos",trabTemp:"Trabajadores Temp.",administrador:"Administrador",propioMarca:"Marca Propia",telefono:"Telefono",prodCPS:"Produccion CPS",prodUnit:"Unidad",factorRend:"Factor Rendimiento",humedad:"Humedad (%)",defects:"Defectos (restar)",notes:"Notas de Cata (Aroma & Sabor)",totalDefects:"Total Defectos (restar):",dh_cups:"# tazas",dh_int:"Intensidad",dh_tot:"= Total",b_geo:"GeoJSON",b_finca:"📄 Export Finca",b_buyer:"📦 Export Comprador",b_bak:"Backup",b_imp:"Importar",b_csv:"CSV",b_gps:"📍 Capturar GPS",b_gpsmanual:"✏️ Manual",b_gpsundo:"Deshacer",b_gpsclear:"Borrar",b_photo:"📷 Agregar Fotos",b_clearsign:"Borrar Firma",b_guide:"📖 Guía Geo",trilladora:"Trilladora presente en la finca",trill_title:"🏭 Trilladora presente:",factorTrill:"Factor Trilladora",cafeVerde:"Cafe Verde (kg)",trill_formula:"Formula: (kg Pergamino × 70) / Factor",ley1581:"Acepto tratamiento de datos segun Ley 1581 de 2012 (Colombia)",decl:"Declaración de datos de la finca",declTitle:"Declaración de datos de la finca",nocoord:"Sin coordenadas.",mapph:"Aún no hay coordenadas",yield:"Produccion: {a} kg CPS → {b} kg Cafe Excelso ({c})",f_lbl:"Total:",f_pdf:"📄 PDF",f_wa:"📱 WhatsApp",f_em:"✉️ Email",cert_title:"Certificado de auditoria de finca cafetera",cert_intro:"DESPUES DE UNA EXHAUSTIVA AUDITORIA DE LA",cert_pass:"LLEGUE A LA CONCLUSION DE QUE SU FINCA EN ESTE MOMENTO ESTA LISTA PARA EL MERCADO INTERNACIONAL. SE ADJUNTA UN RESUMEN DETALLADO.",cert_fail:"Resultado de la evaluacion interna: los criterios de calidad no fueron alcanzados. Se adjunta el detalle para su mejora.",cert_pts:"POSIBLES PUNTOS: 700 - SUS PUNTOS: ",cert_fecha:"Fecha",err_nocoord:"No hay coordenadas capturadas, export abortado.",err_quota:"Almacenamiento lleno. Exporta un backup y borra auditorias antiguas.",saco:"saco",sacos:"sacos",auditHeader:"Auditoría de 60 Preguntas",qNum:"#",qText:"Pregunta",qScore:"Puntaje",declProducer:"Firma del productor:",declPlace:"Lugar y fecha:",declKlaus:"Yo, Klaus Klein, Barrique Coffee (Café Export Colombia), confirmo que recolecté estos datos personalmente en la finca el",declKlausSign:"Firma:",declIntro:"Yo, {nombre}, con cédula No. {cedula}, declaro que los datos de mi finca {finca}, ubicada en {ciudad}, {depto}, son correctos:",declCoords:"- Coordenadas GPS:\n{coords}",declArea:"- Área del lote: {area} hectáreas",declVar:"- Variedad(es) de café: {variedad}",declHarvest:"- Épocas de cosecha: {cosecha}",statusPass:"✅ Auditoría aprobada",statusFail:"⚠️ Auditoría no aprobada",noAudit:"Sin auditoría realizada",eudrData:"Datos EUDR",noGeoData:"Sin datos de geolocalización",geoInfo:"Tipo: {type}, Puntos: {points}, Fecha: {date}",blockCultivo:"Cultivo, procesamiento, almacenamiento (1-34)",blockTransporte:"¿Cómo guardas y transportas tu café? (28-33)",blockMedioAmbiente:"Medio ambiente (35-45)",blockLimpieza:"Limpieza y Orden (46-56)",blockRecursos:"Recursos personales y financieros (57-60)",b_del:"Eliminar",del_confirm:"¿Eliminar la auditoría {name}? También se borran sus fotos.",storage:"Almacenamiento: {used} de {total} MB",gpsOk:"GPS capturado:",gpsErr:"GPS no disponible. Ingrese manualmente.",waMsg:"Auditoria {nombre} - Total: {total} / 700 | SCA: {sca} / 100 | Barrique Coffee",emailSubject:"Auditoría {nombre} - Barrique Coffee",emailBody:"Auditoría de finca cafetera\n\nFinca: {finca}\nProductor(a): {productor}\nRegión: {ciudad}, {depto}\nVariedad: {variedad}\nProceso: {proceso}\n\nSCA: {sca} / 100\nTotal: {total} / 700\nEstado: {status}\n\nBarrique Coffee\nwww.Barrique.Coffee\n+57 310 679 89 88"},
 en:{t:"Barrique Coffee - Farm Audit & EUDR",g:"Save",n:"New",p:"Certificate / PDF",s1:"1. General Farm Data, Yield & Conversion",s2:"2. EUDR Geolocation & EU Importer",s3:"3. SCA Cupping Protocol",s4:"4. 60-Question Audit",s5:"5. Photos, Action Plan, Declaration & Legal",spec:"✓ SPECIALTY COFFEE!",nospec:"✗ Does not meet Specialty standard",gestion:"Management & Backup (Offline)",tp:"Total Questions",sc:"SCA",gt:"GRAND TOTAL",scaTot:"SCA Score",firma:"Producer Signature",mejora:"Action Plan / Notes",geoStatus:"Verification",geoType:"Geometry",whispResult:"Deforestation",auditId:"Code",auditDate:"Date",fincaNum:"Farm No.",nombre:"Producer",cedula:"ID Number",nombreFinca:"Farm Name",ciudad:"City / Municipality",departamento:"Department",altitud:"Altitude (m)",hectareas:"Coffee Hectares",variedades:"Varieties",blendDet:"Blend Details",plantas:"Plants",fermentacion:"Process",fermHoras:"Fermentation Hours",loteSacos:"Lot / Bags",cosecha:"Harvest",mitaca:"Second Harvest",trabFijo:"Permanent Workers",trabTemp:"Temporary Workers",administrador:"Administrator",propioMarca:"Own Brand",telefono:"Phone",prodCPS:"Production CPS",prodUnit:"Unit",factorRend:"Yield Factor",humedad:"Moisture (%)",defects:"Defects (subtract)",notes:"Cupping Notes (Aroma & Flavor)",totalDefects:"Total Defects (subtract):",dh_cups:"# cups",dh_int:"Intensity",dh_tot:"= Total",b_geo:"GeoJSON",b_finca:"📄 Farm Export",b_buyer:"📦 Buyer Export",b_bak:"Backup",b_imp:"Import",b_csv:"CSV",b_gps:"📍 Capture GPS",b_gpsmanual:"✏️ Manual",b_gpsundo:"Undo",b_gpsclear:"Clear",b_photo:"📷 Add Photos",b_clearsign:"Clear Signature",b_guide:"📖 Geo Guide",trilladora:"Trilladora present on the farm",trill_title:"🏭 Trilladora present:",factorTrill:"Trilladora Factor",cafeVerde:"Green Coffee (kg)",trill_formula:"Formula: (parchment kg × 70) / Factor",ley1581:"I accept data processing according to Law 1581 of 2012 (Colombia)",decl:"Declaration of farm data",declTitle:"Declaration of farm data",nocoord:"No coordinates.",mapph:"No coordinates captured yet",yield:"Production: {a} kg CPS → {b} kg Green Coffee ({c})",f_lbl:"Total:",f_pdf:"📄 PDF",f_wa:"📱 WhatsApp",f_em:"✉️ Email",cert_title:"Coffee farm audit certificate",cert_intro:"AFTER A THOROUGH AUDIT OF THE",cert_pass:"WE CONCLUDE THAT YOUR FARM IS CURRENTLY READY FOR THE INTERNATIONAL MARKET. A DETAILED SUMMARY IS ATTACHED.",cert_fail:"Result of internal evaluation: quality criteria were not met. Details attached for improvement.",cert_pts:"POSSIBLE POINTS: 700 - YOUR POINTS: ",cert_fecha:"Date",err_nocoord:"No coordinates captured, export aborted.",err_quota:"Storage full. Please export a backup and delete old audits.",saco:"sack",sacos:"sacks",auditHeader:"60-Question Audit",qNum:"#",qText:"Question",qScore:"Score",declProducer:"Producer's signature:",declPlace:"Place and date:",declKlaus:"I, Klaus Klein, Barrique Coffee (Café Export Colombia), confirm that I collected this data personally at the farm on",declKlausSign:"Signature:",declIntro:"I, {nombre}, ID No. {cedula}, declare that the data for my farm {finca}, located in {ciudad}, {depto}, is correct:",declCoords:"- GPS coordinates:\n{coords}",declArea:"- Plot area: {area} hectares",declVar:"- Coffee variety/varieties: {variedad}",declHarvest:"- Harvest seasons: {cosecha}",statusPass:"✅ Audit passed",statusFail:"⚠️ Audit failed",noAudit:"No audit performed",eudrData:"EUDR Data",noGeoData:"No geolocation data",geoInfo:"Type: {type}, Points: {points}, Date: {date}",blockCultivo:"Cultivation, processing, storage (1-34)",blockTransporte:"How do you store and transport your coffee? (28-33)",blockMedioAmbiente:"Environment (35-45)",blockLimpieza:"Cleanliness and Order (46-56)",blockRecursos:"Personal and financial resources (57-60)",b_del:"Delete",del_confirm:"Delete audit {name}? Its photos will be deleted too.",storage:"Storage: {used} of {total} MB",gpsOk:"GPS captured:",gpsErr:"GPS not available. Please enter manually.",waMsg:"Audit {nombre} - Total: {total} / 700 | SCA: {sca} / 100 | Barrique Coffee",emailSubject:"Audit {nombre} - Barrique Coffee",emailBody:"Coffee farm audit\n\nFarm: {finca}\nProducer: {productor}\nRegion: {ciudad}, {depto}\nVariety: {variedad}\nProcess: {proceso}\n\nSCA: {sca} / 100\nTotal: {total} / 700\nStatus: {status}\n\nBarrique Coffee\nwww.Barrique.Coffee\n+57 310 679 89 88"},
 de:{t:"Barrique Coffee - Finca-Audit & EUDR",g:"Speichern",n:"Neu",p:"Zertifikat / PDF",s1:"1. Stammdaten, Ertrag & Umrechnung",s2:"2. EUDR-Geolokalisierung & EU-Importeur",s3:"3. SCA-Cupping-Protokoll",s4:"4. 60-Fragen-Katalog",s5:"5. Fotos, Verbesserungsplan, Erklärung & Datenschutz",spec:"✓ SPECIALTY COFFEE!",nospec:"✗ Erreicht Specialty-Standard nicht",gestion:"Verwaltung & Backup (Offline)",tp:"Fragen gesamt",sc:"SCA",gt:"GESAMT",scaTot:"SCA-Punktzahl",firma:"Unterschrift Produzent",mejora:"Verbesserungsplan / Notizen",geoStatus:"Verifikation",geoType:"Geometrie",whispResult:"Entwaldung",auditId:"Code",auditDate:"Datum",fincaNum:"Finca Nr.",nombre:"Produzent(in)",cedula:"Ausweis Nr.",nombreFinca:"Finca-Name",ciudad:"Stadt / Gemeinde",departamento:"Departamento",altitud:"Hoehe (m)",hectareas:"Ha in Cafe",variedades:"Varietaeten",blendDet:"Blend Details",plantas:"Pflanzen",fermentacion:"Prozess",fermHoras:"Fermentationsstunden",loteSacos:"Lot / Saecke",cosecha:"Ernte",mitaca:"Zweiternte",trabFijo:"Feste Arbeiter",trabTemp:"Temp. Arbeiter",administrador:"Verwalter",propioMarca:"Eigene Marke",telefono:"Telefon",prodCPS:"Produktion CPS",prodUnit:"Einheit",factorRend:"Ertragsfaktor",humedad:"Feuchtigkeit (%)",defects:"Defekte (abzug)",notes:"Cuppingnotizen (Aroma & Geschmack)",totalDefects:"Total Defekte (abzug):",dh_cups:"# Tassen",dh_int:"Intensitaet",dh_tot:"= Total",b_geo:"GeoJSON",b_finca:"📄 Finca Export",b_buyer:"📦 Käufer Export",b_bak:"Backup",b_imp:"Importieren",b_csv:"CSV",b_gps:"📍 GPS erfassen",b_gpsmanual:"✏️ Manuell",b_gpsundo:"Rueckgaengig",b_gpsclear:"Loeschen",b_photo:"📷 Fotos hinzufuegen",b_clearsign:"Unterschrift loeschen",b_guide:"📖 Geo Anleitung",trilladora:"Trilladora auf der Finca vorhanden",trill_title:"🏭 Trilladora vorhanden:",factorTrill:"Trilladora-Faktor",cafeVerde:"Gruener Kaffee (kg)",trill_formula:"Formel: (kg Pergament × 70) / Faktor",ley1581:"Ich akzeptiere die Datenverarbeitung gemaess Gesetz 1581 von 2012 (Kolumbien)",decl:"Erklärung zu den Finca-Daten",declTitle:"Erklärung zu den Finca-Daten",nocoord:"Keine Koordinaten.",mapph:"Noch keine Koordinaten erfasst",yield:"Produktion: {a} kg CPS → {b} kg Cafe Excelso ({c})",f_lbl:"Gesamt:",f_pdf:"📄 PDF",f_wa:"📱 WhatsApp",f_em:"✉️ Email",cert_title:"Kaffeefarm-Audit-Zertifikat",cert_intro:"NACH EINER GRUENDLICHEN AUDITIERUNG DER",cert_pass:"KOMMEN WIR ZU DEM ERGEBNIS, DASS IHRE FINCA DERZEIT FUER DEN INTERNATIONALEN MARKT BEREIT IST. EINE DETAILLIERTE ZUSAMMENFASSUNG IST BEIGEFUEGT.",cert_fail:"Ergebnis der internen Bewertung: Die Qualitätskriterien wurden nicht erreicht. Details zur Verbesserung sind beigefuegt.",cert_pts:"MÖGLICHE PUNKTE: 700 - IHRE PUNKTE: ",cert_fecha:"Datum",err_nocoord:"Keine Koordinaten erfasst, Export abgebrochen.",err_quota:"Speicher voll. Bitte Backup exportieren und alte Audits löschen.",saco:"Sack",sacos:"Saecke",auditHeader:"60-Fragen-Audit",qNum:"#",qText:"Frage",qScore:"Punkte",declProducer:"Unterschrift des Produzenten:",declPlace:"Ort und Datum:",declKlaus:"Ich, Klaus Klein, Barrique Coffee (Café Export Colombia), bestätige, dass ich diese Daten am",declKlausSign:"Unterschrift:",declIntro:"Ich, {nombre}, Ausweis Nr. {cedula}, erkläre, dass die Angaben zu meiner Finca {finca} in {ciudad}, {depto} korrekt sind:",declCoords:"- GPS-Koordinaten:\n{coords}",declArea:"- Fläche der Parzelle: {area} Hektar",declVar:"- Kaffeevarietät(en): {variedad}",declHarvest:"- Erntezeiten: {cosecha}",statusPass:"✅ Audit positiv abgeschlossen",statusFail:"⚠️ Audit nicht bestanden",noAudit:"Kein Audit durchgeführt",eudrData:"EUDR-Daten",noGeoData:"Keine Geolokalisierungsdaten",geoInfo:"Typ: {type}, Punkte: {points}, Datum: {date}",blockCultivo:"Anbau, Verarbeitung, Lagerung (1-34)",blockTransporte:"Wie lagerst und transportierst du deinen Kaffee? (28-33)",blockMedioAmbiente:"Umwelt (35-45)",blockLimpieza:"Sauberkeit und Ordnung (46-56)",blockRecursos:"Personelle und finanzielle Ressourcen (57-60)",b_del:"Löschen",del_confirm:"Audit {name} löschen? Die Fotos werden mitgelöscht.",storage:"Speicher: {used} von {total} MB",gpsOk:"GPS erfasst:",gpsErr:"GPS nicht verfügbar. Bitte manuell eingeben.",waMsg:"Audit {nombre} - Total: {total} / 700 | SCA: {sca} / 100 | Barrique Coffee",emailSubject:"Audit {nombre} - Barrique Coffee",emailBody:"Kaffeefarm-Audit\n\nFinca: {finca}\nProduzent(in): {productor}\nRegion: {ciudad}, {depto}\nVarietät: {variedad}\nProzess: {proceso}\n\nSCA: {sca} / 100\nTotal: {total} / 700\nStatus: {status}\n\nBarrique Coffee\nwww.Barrique.Coffee\n+57 310 679 89 88"}
 };
@@ -614,7 +614,13 @@ var cedula=document.getElementById('cedula').value||'[número]';
 var finca=document.getElementById('nombreFinca').value||'[nombre de la finca]';
 var ciudad=document.getElementById('ciudad').value||'[municipio]';
 var depto=document.getElementById('departamento').value||'[departamento]';
-var coordsText=coords.length>0?coords.map(function(c,i){return "P"+(i+1)+": "+c.lat.toFixed(6)+", "+c.lng.toFixed(6)}).join("\n"):'[coordenadas]';
+var coordsText=coords.length>0?coords.map(function(c,i){
+    var str = "P"+(i+1)+": "+c.lat.toFixed(6)+", "+c.lng.toFixed(6);
+    if(c.altitude !== null && c.altitude !== undefined) {
+        str += " (Alt: "+c.altitude+"m)";
+    }
+    return str;
+}).join("\n"):'[coordenadas]';
 var hectareas=document.getElementById('hectareas').value||'[área]';
 var variedad=document.getElementById('variedades').value;
 if(variedad==='Blend')variedad+=' ('+(document.getElementById('blendDetails').value||'')+')';
@@ -668,10 +674,21 @@ html+='</pre>';
 fb.innerHTML=html;
 }
 
-var PIN_SVG='<svg xmlns="http://www.w3.org/2000/svg" width="28" height="40" viewBox="0 0 28 40"><path d="M14 0C6.3 0 0 6.3 0 14c0 10 14 26 14 26s14-16 14-26C28 6.3 21.7 0 14 0z" fill="#009b65"/><circle cx="14" cy="14" r="5.5" fill="#ffffff"/></svg>';
+// === ÄNDERUNG 1: Eigener Karten-Pin als Inline-SVG ===
+var PIN_SVG='<svg xmlns="http://www.w3.org/2000/svg" width="32" height="40" viewBox="0 0 32 40"><path d="M16 0C7.2 0 0 7.2 0 16c0 12 16 24 16 24s16-12 16-24C32 7.2 24.8 0 16 0z" fill="#009b65"/><circle cx="16" cy="16" r="6" fill="#ffffff"/></svg>';
 var PIN_URL='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(PIN_SVG);
 var PIN_ICON=null;
-function getPinIcon(){if(PIN_ICON)return PIN_ICON;PIN_ICON=window.L.icon({iconUrl:PIN_URL,iconSize:[28,40],iconAnchor:[14,40],popupAnchor:[0,-36]});return PIN_ICON}
+function getPinIcon(){
+    if(!PIN_ICON){
+        PIN_ICON=window.L.icon({
+            iconUrl:PIN_URL,
+            iconSize:[32,40],
+            iconAnchor:[16,40], // Ankerpunkt unten in der Mitte
+            popupAnchor:[0,-36]
+        });
+    }
+    return PIN_ICON;
+}
 
 function updateMap(){
 if(window.LEAFLET_FAILED||typeof window.L==='undefined'){showOfflineMapFallback();return}
@@ -682,7 +699,11 @@ for(var i=0;i<markers.length;i++)map.removeLayer(markers[i]);
 markers=[];
 if(coords.length===0){ph.style.display='flex';return}
 ph.style.display='none';
-if(coords.length===1){markers.push(window.L.marker([coords[0].lat,coords[0].lng],{icon:getPinIcon()}).addTo(map));map.setView([coords[0].lat,coords[0].lng],15)}
+if(coords.length===1){
+    // === ÄNDERUNG 1: Benutzerdefinierter Pin wird verwendet ===
+    markers.push(window.L.marker([coords[0].lat,coords[0].lng],{icon:getPinIcon()}).addTo(map));
+    map.setView([coords[0].lat,coords[0].lng],15)
+}
 else{var ll=coords.map(function(c){return[c.lat,c.lng]});markers.push(window.L.polygon(ll,{color:'#009b65',fillColor:'#009b65',fillOpacity:0.3}).addTo(map));map.fitBounds(window.L.polygon(ll).getBounds())}
 }catch(e){showOfflineMapFallback()}
 }
@@ -698,10 +719,32 @@ var lat=pos.coords.latitude;
 var lng=pos.coords.longitude;
 var acc=(pos.coords.accuracy!==undefined&&pos.coords.accuracy!==null)?pos.coords.accuracy:null;
 var ts=(pos.coords.timestamp)?new Date(pos.coords.timestamp).toISOString():new Date().toISOString();
-coords.push({lat:lat,lng:lng,timestamp:ts,accuracy:acc});
-try{var aM=pos.coords.altitude;var aAcc=(pos.coords.altitudeAccuracy===null||pos.coords.altitudeAccuracy===undefined)?null:pos.coords.altitudeAccuracy;
-if(aM!==null&&aM!==undefined&&!isNaN(aM)&&(aAcc===null||aAcc<=50)){var af=document.getElementById('altitud');
-if(af&&!af.value){var v=Math.round(aM);if(confirm('GPS-Hoehe: '+v+' m (GPS, unkorrigiert). In das Feld Altitud uebernehmen?'))af.value=v}}}catch(e){}
+
+// === ÄNDERUNG 2: Höhe (Altitude) auslesen und validieren ===
+var alt = pos.coords.altitude;
+var altAcc = pos.coords.altitudeAccuracy;
+var altValid = (alt !== null && alt !== undefined && !isNaN(alt) && (altAcc === null || altAcc === undefined || altAcc <= 30));
+
+coords.push({
+    lat:lat,
+    lng:lng,
+    timestamp:ts,
+    accuracy:acc,
+    altitude: altValid ? Math.round(alt) : null
+});
+
+// Höhe als Vorschlag: nur ins leere Feld, und vorher bestätigen lassen
+if(altValid) {
+    var altField = document.getElementById('altitud');
+    if(altField && !altField.value) {
+        var vAlt = Math.round(alt);
+        var msgAlt = (lang==='en') ? 'GPS altitude: '+vAlt+' m (uncorrected). Use it for the Altitud field?'
+                   : (lang==='de') ? 'GPS-Höhe: '+vAlt+' m (unkorrigiert). In das Feld Altitud übernehmen?'
+                   : 'Altitud GPS: '+vAlt+' m (sin corregir). ¿Usarla en el campo Altitud?';
+        if(confirm(msgAlt)) altField.value = vAlt;
+    }
+}
+
 showGPS();updateMap();updateDeclText();reset();
 alert(TR[lang].gpsOk+' '+lat.toFixed(6)+', '+lng.toFixed(6)+(acc!==null?' (±'+Math.round(acc)+'m)':''));
 }
@@ -721,7 +764,7 @@ if(ln===null||ln==='')return;
 var lat=parseFloat(la);
 var lng=parseFloat(ln);
 if(isNaN(lat)||isNaN(lng)){alert('Coordenadas inválidas. Formato: 4.123456  /  -74.123456');return}
-coords.push({lat:lat,lng:lng,timestamp:new Date().toISOString(),accuracy:null});
+coords.push({lat:lat,lng:lng,timestamp:new Date().toISOString(),accuracy:null, altitude:null});
 showGPS();updateMap();updateDeclText();
 alert('✓ '+lat.toFixed(6)+', '+lng.toFixed(6));
 }
@@ -730,7 +773,15 @@ function showGPS(){
 var o=document.getElementById('gpsOut');
 if(coords.length===0){o.textContent=TR[lang].nocoord;return}
 var t="";
-for(var i=0;i<coords.length;i++){t+="P"+(i+1)+": "+coords[i].lat.toFixed(6)+", "+coords[i].lng.toFixed(6);if(coords[i].accuracy!==null&&coords[i].accuracy!==undefined)t+=" (±"+Math.round(coords[i].accuracy)+"m)";t+="\n"}
+for(var i=0;i<coords.length;i++){
+    t+="P"+(i+1)+": "+coords[i].lat.toFixed(6)+", "+coords[i].lng.toFixed(6);
+    // === ÄNDERUNG 2: Höhe in der Koordinatenliste anzeigen ===
+    if(coords[i].altitude !== null && coords[i].altitude !== undefined) {
+        t += " | Alt: "+coords[i].altitude+"m";
+    }
+    if(coords[i].accuracy!==null&&coords[i].accuracy!==undefined)t+=" (±"+Math.round(coords[i].accuracy)+"m)";
+    t+="\n"
+}
 if(coords.length>=3){t+="\nÁrea: "+calcGeodeticArea(coords).toFixed(4)+" ha"}
 o.textContent=t;
 }
@@ -805,7 +856,7 @@ var ring=coords.map(function(c){return[c.lng,c.lat]});
 if(coords.length>2){var first=ring[0],last=ring[ring.length-1];if(first[0]!==last[0]||first[1]!==last[1])ring.push([first[0],first[1]]);geom={type:"Polygon",coordinates:[ring]}}
 else{geom={type:"Point",coordinates:[ring[0][0],ring[0][1]]}}
 var props={name:val('nombreFinca'),auditId:val('auditId'),date:val('auditDate')};
-props.points=coords.map(function(c,i){return{index:i,lat:c.lat,lng:c.lng,timestamp:c.timestamp||null,accuracy_m:c.accuracy||null}});
+props.points=coords.map(function(c,i){return{index:i,lat:c.lat,lng:c.lng,timestamp:c.timestamp||null,accuracy_m:c.accuracy||null, altitude_m: c.altitude||null}});
 if(coords.length>=3)props.area_ha=parseFloat(calcGeodeticArea(coords).toFixed(4));
 var g={type:"FeatureCollection",features:[{type:"Feature",properties:props,geometry:geom}]};
 download(JSON.stringify(g,null,2),'eudr_'+val('auditId')+'.geojson','application/json');
